@@ -12,7 +12,7 @@
     <meta name="description" content="HopeYouth, grupul de tineret al Bisericii Speranța Perg. Ne întâlnim vinerea la 19:00 în Perg, Austria. Vino să faci parte din comunitate!" />
     <link rel="canonical" href="https://sperantaperg.at/hopeyouth" />
     <meta name="theme-color" content="#170a03" />
-    <link rel="stylesheet" href="assets/css/hopeyouth.css?v=6" />
+    <link rel="stylesheet" href="assets/css/hopeyouth.css?v=8" />
     <link rel="stylesheet" href="assets/css/layout_hopeyouth.css?v=5" />
     <link rel="stylesheet" href="assets/css/nav_footer_hopeyouth.css?v=5" />
     <link rel="stylesheet" href="assets/css/cookie_hopeyouth.css?v=5" />
@@ -274,78 +274,8 @@
         </div>
       </div>
       <div class="container">
-        <div class="leader-wrapper">
-          <div class="team-card-dark">
-            <img
-              src="assets/img/echipa_speranta/florin_radu.webp"
-              alt="Florin Radu"
-              loading="lazy"
-            />
-            <div class="team-card-text">
-              <h3>Florin Radu</h3>
-              <p>Diacon / Coordonator HopeYouth</p>
-              <div class="contact-items">
-                <a
-                  href="mailto:raduflorin860@gmail.com"
-                  class="contact dark-contact"
-                  ><svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    height="24px"
-                    viewBox="0 -960 960 960"
-                    width="24px"
-                    fill="#3888bc"
-                  >
-                    <path
-                      d="M162.87-151.87q-37.78 0-64.39-26.61t-26.61-64.39v-474.26q0-37.78 26.61-64.39t64.39-26.61h634.26q37.78 0 64.39 26.61t26.61 64.39v474.26q0 37.78-26.61 64.39t-64.39 26.61H162.87ZM480-429.72l-317.13-200v386.85h634.26v-386.85L480-429.72Zm0-87.41 317.13-200H162.87l317.13 200ZM162.87-629.72v-87.41 474.26-386.85Z"
-                    />
-                  </svg>
-                </a>
-                <a class="contact dark-contact" href="tel:+436609113444"
-                  ><svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    height="24px"
-                    viewBox="0 -960 960 960"
-                    width="24px"
-                    fill="#3888bc"
-                  >
-                    <path
-                      d="M798.48-111.87q-126.44 0-249.87-55.1-123.44-55.1-224.87-156.29Q222.3-424.7 167.21-548.25q-55.1-123.55-55.1-249.99 0-21.35 14.15-35.62 14.15-14.27 35.5-14.27h161.76q19.5 0 33.37 11.53 13.87 11.53 17.31 29.56l25.76 134.97q2.95 19.59-.88 33.22-3.84 13.63-14.71 23.78l-98.44 96.09q19.05 34.37 45.11 66.96 26.07 32.59 58.11 63.63 29.81 29.8 61.42 54.63 31.6 24.83 66.26 44.91l95.67-94.95q11.63-11.4 28.52-16.37 16.89-4.98 34.48-2.03l131.54 27.29q19.03 5.43 30.06 18.44 11.03 13.01 11.03 31.04v163.67q0 21.35-14.27 35.62-14.27 14.27-35.38 14.27Z"
-                    />
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="team-card-dark">
-            <img
-              src="assets/img/echipa_speranta/gheorghe_radu.webp"
-              alt="Gheorghe Radu"
-              loading="lazy"
-            />
-            <div class="team-card-text">
-              <h3>Gheorghe Radu</h3>
-              <p>Coordonator HopeYouth</p>
-              <div class="contact-items">
-                <a
-                  href="mailto:raduisaia133@gmail.com"
-                  class="contact dark-contact"
-                  ><svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    height="24px"
-                    viewBox="0 -960 960 960"
-                    width="24px"
-                    fill="#3888bc"
-                  >
-                    <path
-                      d="M162.87-151.87q-37.78 0-64.39-26.61t-26.61-64.39v-474.26q0-37.78 26.61-64.39t64.39-26.61h634.26q37.78 0 64.39 26.61t26.61 64.39v474.26q0 37.78-26.61 64.39t-64.39 26.61H162.87ZM480-429.72l-317.13-200v386.85h634.26v-386.85L480-429.72Zm0-87.41 317.13-200H162.87l317.13 200ZM162.87-629.72v-87.41 474.26-386.85Z"
-                    />
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+        <!-- Cardurile sunt generate din /echipa/echipa.json -->
+        <div class="leader-wrapper" data-lideri="florin-radu, gheorghe-radu"></div>
       </div>
     </section>
 
@@ -820,6 +750,7 @@
       </div>
     </div>
 
+    <script src="/echipa/lideri.js?v=2" defer></script>
     <script src="assets/js/navigation.js?v=5" defer></script>
     <script src="assets/js/effects.js?v=5" defer></script>
     <script src="assets/js/carousel.js?v=6" defer></script>

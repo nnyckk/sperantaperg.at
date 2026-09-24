@@ -51,39 +51,52 @@
   gap: 0.75rem;
   margin-top: 0.5rem;
 }
+
+/* Fiecare contact vine intr-un <p>; ii scoatem marginile implicite ca
+   `gap` sa fie singurul care distanteaza butoanele. */
+.pastor-contact-items p {
+  margin: 0;
+}
+
+/* Acelasi buton ca pe carduri, dar mai mare, pe masura blocului
+   pastorului. Pe fundal deschis conturul e intunecat in loc de alb. */
 .email-pastor {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.6rem 1rem;
-  background-color: rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 0.5rem;
-  transition: all 0.3s ease;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 0.625rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
   cursor: pointer;
 }
 .email-pastor:hover {
   background-color: var(--first-accent-color);
   border-color: var(--first-accent-color);
 }
+.email-pastor:focus-visible {
+  outline: 2px solid var(--first-accent-color);
+  outline-offset: 2px;
+}
 .email-pastor svg {
-  opacity: 0.7;
+  width: 26px;
+  height: 26px;
   fill: var(--small-text-color-light);
-  transition: fill 0.3s ease;
+  transition: fill 0.25s ease;
 }
 .email-pastor:hover svg {
   fill: var(--white-text-color);
-  opacity: 1;
 }
 
 /* ===========
     Spiritual
    =========== */
 .team-title .title {
-  font-size: var(--fs-h3);
+  font-size: var(--fs-h2);
   text-align: center;
   text-transform: uppercase;
-  margin-bottom: 1em;
+  margin-bottom: 0.8em;
 }
 
 .spiritual-grid {
@@ -96,119 +109,104 @@
   margin: 0 auto;
 }
 
+/* Cardurile se intind pe toata inaltimea randului, iar zona de text creste
+   ca sa umple diferenta: cu text aliniat stanga, iconitele trebuie sa cada
+   la acelasi nivel chiar daca un rol se rupe pe doua randuri.
+   Fundalul e cu cateva procente mai deschis decat al sectiunii, altfel
+   cardul s-ar topi in pagina si nu i s-ar mai vedea marginile. */
 .team-card {
-  color: var(--background-color-dark);
-  background-color: var(--background-color-light);
-  border: 2px solid var(--background-color-light);
+  color: var(--background-color-light);
+  background-color: hsl(202, 42%, 17%);
+  border: 2px solid hsl(202, 42%, 17%);
 
-  border-top-left-radius: 0.5em;
-  border-top-right-radius: 0.5em;
-  border-bottom-left-radius: 0.5em;
-  border-bottom-right-radius: 0.5em;
-  text-align: center;
-  padding-bottom: 1em;
-  transition: 0.2s;
+  border-radius: 0.75em;
+  text-align: left;
+  padding-bottom: 1.5em;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .team-card img {
   width: 100%;
   object-fit: cover;
   aspect-ratio: 11 / 10;
-  transition: 0.3s ease-in-out;
+  transition: 0.4s ease-in-out;
+  display: block;
 }
 .team-card:hover img {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
 .team-card-text {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 0em 1em;
-  background-color: var(--background-color-light);
+  align-items: flex-start;
+  flex: 1;
+  padding: 0em 1.25em;
+  background-color: inherit;
   position: relative;
   z-index: 10;
 }
 
 .team-card-text h3 {
-  margin: 0.5rem 0 0.2rem;
+  margin: 1.25rem 0 0.4rem;
   font-size: var(--fs-h5);
+  line-height: var(--lh-heading-small);
 }
+
+/* Rolurile au lungimi foarte diferite; `balance` imparte rândurile egal
+   ca sa nu ramana un cuvant singur pe al doilea rand. */
 .team-card-text p {
-  color: var(--first-accent-color-hover);
-  font-size: var(--fs-body);
+  color: hsl(204, 60%, 64%);
+  font-size: var(--fs-small);
   font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: var(--lh-body);
+  margin: 0;
+  text-wrap: balance;
 }
 
 /* Contact Styling */
+/* `auto` impinge contactele in josul cardului: raman la acelasi nivel pe
+   tot randul, chiar daca un rol se rupe pe doua randuri. */
 .contact-items {
   display: flex;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
+  gap: 0.625rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
 }
 .contact {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.6rem 1rem;
-  background-color: rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(0, 0, 0, 0.2);
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 0.5rem;
-  transition: all 0.3s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
   cursor: pointer;
 }
 
+/* La hover se umple cu accentul: confirma ca suprafata e apasabila. */
 .contact:hover {
   background-color: var(--first-accent-color);
   border-color: var(--first-accent-color);
 }
 
+.contact:focus-visible {
+  outline: 2px solid var(--first-accent-color);
+  outline-offset: 2px;
+}
+
 .contact svg {
-  width: 24px;
-  height: 24px;
-  opacity: 0.7;
-  fill: var(--small-text-color-light);
-  transition: fill 0.3s ease;
+  width: 20px;
+  height: 20px;
+  fill: var(--small-text-color-dark);
+  transition: fill 0.25s ease;
 }
 .contact:hover svg {
   fill: var(--white-text-color);
-  opacity: 1;
-}
-
-/* Dark Mode Card Styling */
-.dark-mode-card .team-card-text {
-  background-color: var(--background-color-dark);
-}
-
-.dark-mode-card {
-  color: var(--background-color-light);
-  background-color: var(--background-color-dark);
-  border: 2px solid var(--background-color-dark);
-}
-
-.dark-mode-card p {
-  color: var(--first-accent-color);
-}
-
-.dark-contact {
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.dark-contact:hover {
-  background-color: var(--first-accent-color);
-  border-color: var(--first-accent-color);
-}
-
-.dark-contact svg {
-  opacity: 0.7;
-  fill: var(--small-text-color-dark);
-  transition: fill 0.3s ease;
-}
-.dark-contact:hover svg {
-  fill: var(--white-text-color);
-  opacity: 1;
 }
 
 @media (max-width: 1025px) {
@@ -233,11 +231,63 @@
 }
 
 @media (max-width: 600px) {
-  .team-card-text h3 {
-    font-size: var(--fs-h3);
+  /* Pe mobil cardul se intoarce pe orizontala: poza in stanga, textul in
+     dreapta. Vertical ocupa tot ecranul si ar cere mult derulat pentru 14
+     persoane. */
+  .team-card {
+    flex-direction: row;
+    align-items: stretch;
+    padding-bottom: 0;
+    min-height: 9.5rem;
   }
+
+  /* Inaltimea cardului o da textul; poza se intinde ca sa o umple, fara
+     proportie proprie. */
+  .team-card img {
+    width: 38%;
+    flex-shrink: 0;
+    aspect-ratio: auto;
+    align-self: stretch;
+    object-fit: cover;
+    min-height: 100%;
+  }
+
+  /* Zoom-ul la hover nu are sens pe touch si taie din poza ingusta. */
+  .team-card:hover img {
+    transform: none;
+  }
+
+  .team-card-text {
+    justify-content: center;
+    padding: 1rem 1.1rem;
+    min-width: 0;
+  }
+
+  .team-card-text h3 {
+    font-size: var(--fs-h6);
+    margin: 0 0 0.3rem;
+  }
+
+  /* Fara `auto`: textul e centrat vertical, deci contactele stau lipite
+     sub rol, nu impinse in josul cardului. */
+  .contact-items {
+    margin-top: 0.75rem;
+    padding-top: 0;
+  }
+
+  .contact {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .contact svg {
+    width: 18px;
+    height: 18px;
+  }
+
   .spiritual-grid {
     grid-template-columns: repeat(1, 1fr);
+    gap: 1.75rem;
   }
   .spiritual-grid-small {
     grid-template-columns: repeat(1, 1fr);
@@ -248,8 +298,12 @@
   #pastor-img img {
     width: 100%;
   }
+  .email-pastor {
+    width: 3rem;
+    height: 3rem;
+  }
   .email-pastor svg {
-    width: 42px;
-    height: 42px;
+    width: 24px;
+    height: 24px;
   }
 }

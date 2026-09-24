@@ -1,0 +1,155 @@
+{
+  "pastor": {
+    "id": "doru-mircea",
+    "nume": "Doru Mircea",
+    "rol": "Pastor",
+    "poza": "assets/img/echipa_speranta/doru_mircea.webp",
+    "email": "doru_mircea_65@yahoo.com",
+    "telefon": "+436769447929",
+    "bio": [
+      "Pastorul Doru Mircea este născut în județul Timiș, România. Ulterior, s-a mutat în Austria, unde a început slujirea ca pastor, dedicându-se lucrării spirituale și comunității de credincioși.",
+      "În prezent, păstorește două biserici: Speranța Linz și Speranța Perg, implicându-se activ în predicare, îndrumare și sprijin pastoral. Prin chemarea și devotamentul său, contribuie la creșterea și întărirea credinței în viața celor pe care îi slujește."
+    ]
+  },
+  "sectiuni": [
+    {
+      "id": "conducere",
+      "titlu": "Conducere",
+      "membri": [
+        {
+          "id": "ion-cuceru",
+          "nume": "Ion Cuceru",
+          "rol": "Diacon / Coordonator Kids",
+          "poza": "assets/img/echipa_speranta/ion_cuceru.webp",
+          "email": "ioncuceru88@icloud.com",
+          "telefon": "+436604605085",
+          "bio": ""
+        },
+        {
+          "id": "florin-radu",
+          "nume": "Florin Radu",
+          "rol": "Diacon / Coordonator HopeYouth",
+          "poza": "assets/img/echipa_speranta/florin_radu.webp",
+          "email": "raduflorin860@gmail.com",
+          "telefon": "+436609113444",
+          "bio": ""
+        },
+        {
+          "id": "vasile-radu",
+          "nume": "Vasile Radu",
+          "rol": "Diacon / Coordonator Adolescenți",
+          "poza": "assets/img/echipa_speranta/vasile_radu.webp",
+          "email": "vradu6456@gmail.com",
+          "telefon": "+436608272371",
+          "bio": ""
+        },
+        {
+          "id": "danut-falca",
+          "nume": "Dănuț Falcă",
+          "rol": "Coordonator Caserie",
+          "poza": "assets/img/echipa_speranta/danut_falca.webp",
+          "email": "falcadanutionel@gmail.com",
+          "telefon": "+436766232891",
+          "bio": ""
+        },
+        {
+          "id": "anastasiu-cuceru",
+          "nume": "Anastasiu Cuceru",
+          "rol": "Coordonator Secretariat",
+          "poza": "assets/img/echipa_speranta/anastasiu_cuceru.webp",
+          "email": "anastasiudumitrucuceru@gmail.com",
+          "telefon": "+436605853351",
+          "bio": ""
+        },
+        {
+          "id": "luca-dumitru",
+          "nume": "Luca Dumitru",
+          "rol": "Coordonator Echipa de BunVenit",
+          "poza": "assets/img/echipa_speranta/luca_dumitru.webp",
+          "email": "luca659099@icloud.com",
+          "telefon": "",
+          "bio": ""
+        },
+        {
+          "id": "florin-craciun",
+          "nume": "Florin Crăciun",
+          "rol": "Coordonator Administrare Local",
+          "poza": "assets/img/echipa_speranta/florin_craciun.webp",
+          "email": "craciunflorin13091993@gmail.com",
+          "telefon": "",
+          "bio": ""
+        },
+        {
+          "id": "gheorghe-radu",
+          "nume": "Gheorghe Radu",
+          "rol": "Coordonator HopeYouth",
+          "poza": "assets/img/echipa_speranta/gheorghe_radu.webp",
+          "email": "raduisaia133@gmail.com",
+          "telefon": "",
+          "bio": ""
+        }
+      ]
+    },
+    {
+      "id": "echipa-extinsa",
+      "titlu": "Echipa extinsă",
+      "membri": [
+        {
+          "id": "sica-savu",
+          "nume": "Sică Savu",
+          "rol": "Coordonator Misiune și Ajutorare",
+          "poza": "assets/img/echipa_speranta/sica_savu.webp",
+          "email": "vasilesica11@icloud.com",
+          "telefon": "+436766560960",
+          "bio": ""
+        },
+        {
+          "id": "andra-falca",
+          "nume": "Andra Falcă",
+          "rol": "Coordonator Asistent Kids",
+          "poza": "assets/img/echipa_speranta/andra_falca.webp",
+          "email": "falcaandra31@gmail.com",
+          "telefon": "",
+          "bio": ""
+        },
+        {
+          "id": "nick-neagoe",
+          "nume": "Nick Neagoe",
+          "rol": "Coordonator Închinare prin Muzică",
+          "poza": "assets/img/echipa_speranta/nick_neagoe.webp",
+          "email": "neagoe.nick@gmail.com",
+          "telefon": "",
+          "bio": "",
+          "activ": false
+        },
+        {
+          "id": "lucas-geana",
+          "nume": "Lucas Geană",
+          "rol": "Coordonator Media / LiveStream",
+          "poza": "assets/img/echipa_speranta/lucas_geana.webp",
+          "email": "geanaluki@hotmail.com",
+          "telefon": "",
+          "bio": ""
+        },
+        {
+          "id": "mario-pragai",
+          "nume": "Mario Pragai",
+          "rol": "Coordonator Librărie",
+          "poza": "assets/img/echipa_speranta/mario_pragai.webp",
+          "email": "mpragai242@gmail.com",
+          "telefon": "",
+          "bio": ""
+        },
+        {
+          "id": "cipi-stanciu",
+          "nume": "Cipi Stanciu",
+          "rol": "Coordonator Întreținere și Igienă",
+          "poza": "assets/img/echipa_speranta/cipi_stanciu.webp",
+          "email": "predeleanucipi@gmail.com",
+          "telefon": "",
+          "bio": ""
+        }
+      ]
+    }
+  ]
+}
