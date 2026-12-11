@@ -73,6 +73,45 @@
           .trim();
       }
 
+      // ── Elemente refolosite ───────────────────────────────────
+      // Fiecare card se construieste o singura data si apoi doar se muta,
+      // se scoate sau se pune inapoi in pagina. Inainte, la fiecare litera
+      // tastata in cautare, toate cardurile erau refacute de la zero: porneau
+      // din nou invizibile, refaceau fade-ul si isi reafisau pozele, asa ca
+      // lista clipea. Un card refolosit isi pastreaza starea (vizibil, poza
+      // incarcata); doar cardurile aparute prima oara fac fade-ul.
+      const carduriCreate = new Map();
+      const featuredCreate = new Map();
+
+      function dinHtml(html) {
+        const tpl = document.createElement('template');
+        tpl.innerHTML = html.trim();
+        return tpl.content.firstElementChild;
+      }
+
+      function elementCard(art) {
+        if (!carduriCreate.has(art.id)) carduriCreate.set(art.id, dinHtml(renderCard(art)));
+        return carduriCreate.get(art.id);
+      }
+
+      function elementFeatured(art) {
+        if (!featuredCreate.has(art.id)) featuredCreate.set(art.id, dinHtml(renderFeatured(art)));
+        return featuredCreate.get(art.id);
+      }
+
+      // Aduce containerul la exact lista `elemente`, in ordine, atingand
+      // doar ce s-a schimbat (cele deja la locul lor nu se misca deloc).
+      function afiseaza(container, elemente) {
+        elemente.forEach((el, i) => {
+          if (container.children[i] !== el) {
+            container.insertBefore(el, container.children[i] || null);
+          }
+        });
+        while (container.children.length > elemente.length) {
+          container.lastElementChild.remove();
+        }
+      }
+
       // ── Render page ───────────────────────────────────────────
       function renderPage() {
         const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
@@ -93,16 +132,16 @@
         });
 
         // Featured: cel mai recent articol cu featured:true
-        const featuredEl = document.getElementById('stiriFeatured');
         const featured = filteredArticole
           .filter(a => a.featured)
           .sort((a, b) => new Date(b.data) - new Date(a.data))[0];
-        featuredEl.innerHTML = featured ? renderFeatured(featured) : '';
+        afiseaza(document.getElementById('stiriFeatured'),
+          featured ? [elementFeatured(featured)] : []);
 
         // Cards: toate articolele care NU sunt featured-ul ales (inclusiv alte featured:true)
         const cards = filteredArticole.filter(a => a !== featured);
         const toShow = cards.slice(0, visibleCount);
-        document.getElementById('stiriGrid').innerHTML = toShow.map(renderCard).join('');
+        afiseaza(document.getElementById('stiriGrid'), toShow.map(elementCard));
 
         // Load more button
         document.getElementById('loadMoreBtn').style.display =
