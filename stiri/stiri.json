@@ -58,7 +58,7 @@
   },
   {
     "id": 3,
-    "featured": true,
+    "featured": false,
     "titlu": "Întâlnirile de tineret reîncep!",
     "categorie": "anunturi",
     "data": "2026-09-15",
@@ -67,6 +67,34 @@
     "poze": [],
     "rezumat": "Întâlnirile de tineret reîncep la Biserica Speranța Perg. Te așteptăm pe 18 septembrie, de la ora 19:00, având ca temă „Dezvoltare personală și viziune”.",
     "text": "<p>După o vacanță plină de experiențe, <strong>ne revedem la seara de tineret!</strong></p><p>Vineri, <strong>18 septembrie, de la ora 19:00</strong>, dăm startul unui nou an de întâlniri, iar anul acesta ne vom concentra pe tema <strong>„Dezvoltare personală și viziune”</strong>.</p><p>Prima seară va fi una relaxată, în care ne vom revedea, vom povesti și vom împărtăși <strong>despre experiențele pe care le-am avut în vacanță</strong>. Ne dorim să fie un timp în care fiecare să se simtă binevenit, să poată vorbi deschis și să se bucure de părtășia cu ceilalți.</p><p>Iar pentru că o seară bună nu se termină fără ceva bun de mâncat, <strong>la final ne așteaptă gustări și un timp de părtășie</strong>.</p><p><strong>Vineri, 18 septembrie</strong> | <strong>Ora 19:00</strong> | <strong>Biserica Speranța Perg</strong><br> <a href='https://sperantaperg.at/hopeyouth' target='_blank' rel='noopener noreferrer'>▶ Descoperă mai multe despre întâlnirile HopeYouth Perg</a></p>",
+    "nou": false,
+    "link": "#"
+  },
+  {
+    "id": 4,
+    "featured": false,
+    "titlu": "Seri de Evanghelizare - Octombrie 2026",
+    "categorie": "anunturi",
+    "data": "2026-10-05",
+    "autor": "Ion Cuceru",
+    "poza": "/assets/img/stiri/id04/cover01.webp",
+    "poze": ["/assets/img/stiri/id04/img01.webp"],
+    "rezumat": "Pe 24 și 25 octombrie, vă invităm la o serie de servicii de evanghelizare la Biserica Speranța Perg. Vino să descoperi mântuirea oferită prin Isus.",
+    "text": "<p>În zilele de <strong>24 și 25 octombrie</strong>, vă invităm la o serie de servicii de evanghelizare la Biserica Speranța Perg.</p><p>Vor fi două zile în care ne vom îndrepta atenția spre <strong>mesajul Evangheliei</strong> și spre mântuirea pe care Dumnezeu vrea să o lucreze în viețile noastre.</p><blockquote><p><strong> Sâmbătă, 24 octombrie, de la ora 18:00</strong>, vom avea primul serviciu de evanghelizare.</p><p><strong>Duminică, 25 octombrie</strong>, ne vom întâlni la <strong>09:00 și 18:00</strong> pentru cele două servicii de duminică.</p></blockquote><p>Ne dorim ca aceste întâlniri să fie un timp în care oamenii care Îl cunosc deja pe Dumnezeu să fie încurajați, iar cei care încă Îl caută să poată auzi mesajul despre Isus într-un mod simplu și clar.</p><p>Te încurajăm să vii și să inviți o persoană dragă, un prieten, un coleg sau pe cineva care are nevoie să audă despre Dumnezeu. Poate fi un pas simplu, dar important.</p>",
+    "nou": false,
+    "link": "#"
+  },
+  {
+    "id": 5,
+    "featured": true,
+    "titlu": "Bucuria are un Nume",
+    "categorie": "evenimente",
+    "data": "2026-12-12",
+    "autor": "Lucas Geană",
+    "poza": "/assets/img/stiri/id05/cover01.jpg",
+    "poze": ["/assets/img/stiri/id05/img01.jpg"],
+    "rezumat": "Duminică, 20 decembrie, de la ora 18:00, vă invităm la Seara de Colinde de la Biserica Speranța Perg, cu colinde și poezii pregătite de tineri și copii.",
+    "text": "<p>Crăciunul ne amintește în fiecare an că <strong>bucuria are un Nume: Isus.</strong> Vrem să sărbătorim împreună vestea nașterii Lui și vă invităm la o seară dedicată acestei bucurii.</p><p>Duminică, <strong>20 decembrie, de la ora 18:00</strong>, vă așteptăm la <strong>Seara de Colinde</strong> de la Biserica Speranța Perg.</p><p>Tinerii și copiii bisericii au pregătit <strong>colinde și poezii</strong> despre nașterea Domnului Isus, pe care le vor prezenta în această seară.</p><blockquote><p>„Nu vă temeți, căci vă aduc o veste bună, care va fi o mare bucurie pentru tot norodul: astăzi, în cetatea lui David, vi S-a născut un Mântuitor, care este Hristos, Domnul.”</p><p><strong> Luca 2:10-11</strong></p></blockquote><p>La final, <strong>copiii vor primi cadouri din partea bisericii</strong>, ca un mic semn al bucuriei pe care o aduce Crăciunul.</p><p>Te încurajăm să vii împreună cu familia și să inviți prieteni, vecini sau colegi. Este o seară potrivită pentru toate vârstele.</p><p><strong>Duminică, 20 decembrie</strong> | <strong>Ora 18:00</strong> | <strong>Biserica Speranța Perg</strong></p>",
     "nou": true,
     "link": "#"
   }

@@ -42,7 +42,12 @@ if ($art) {
     // The mtime param busts the crawler cache when the photo is replaced.
     if (!empty($art['poza'])) {
         $srcPath = $ROOT . '/' . ltrim($art['poza'], '/');
-        $stamp   = is_file($srcPath) ? filemtime($srcPath) : 0;
+        // og-image.php prefers card01.* from the same folder when present.
+        foreach (['webp', 'jpg', 'jpeg', 'png'] as $cardExt) {
+            $card = dirname($srcPath) . '/card01.' . $cardExt;
+            if (is_file($card)) { $srcPath = $card; break; }
+        }
+        $stamp   = is_file($srcPath) ? crc32(basename($srcPath) . filemtime($srcPath)) : 0;
         $ogImage = $SITE . '/stiri/og-image.php?id=' . $id . '&v=' . $stamp;
     }
 }

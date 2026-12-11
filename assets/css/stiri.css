@@ -284,10 +284,13 @@
   color: inherit;
 }
 
+/* Proportia thumbnail-ului de anunt (card01, 1200x630, vezi
+   assets/img/stiri/FORMATE-POZE.md): afisul se vede intreg pe orice ecran,
+   in loc sa fie taiat de o inaltime fixa. */
 .stiri-card-image {
   position: relative;
   width: 100%;
-  height: 200px;
+  aspect-ratio: 1200 / 630;
   background: var(--background-color-dark);
   overflow: hidden;
 }
@@ -296,6 +299,46 @@
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* ── Aparitia cardurilor ──
+   .stiri-card si .stiri-featured isi declara propriul `transition`
+   (pentru hover), care il suprascrie pe cel din .fadeIn (layout.css):
+   opacitatea sarea instant si doar translatia se anima, de aici efectul
+   sacadat. Aici animam explicit opacitatea; dupa ce cardul a aparut,
+   JS-ul pune .ready si revenim la tranzitia scurta de hover. */
+.stiri-card.fadeIn,
+.stiri-featured.fadeIn {
+  transition: opacity 0.6s ease,
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease;
+}
+.stiri-card.fadeIn.ready {
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+.stiri-featured.fadeIn.ready {
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+/* Poza intra lin cand s-a incarcat, in loc sa apara brusc in card */
+.stiri-card-image img,
+.stiri-featured-image img {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.stiri-card-image img.loaded,
+.stiri-featured-image img.loaded {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stiri-card.fadeIn,
+  .stiri-featured.fadeIn,
+  .stiri-card-image img,
+  .stiri-featured-image img {
+    transition: none;
+    transform: none;
+  }
 }
 
 .stiri-card-content {
@@ -434,8 +477,11 @@
   .stiri-featured {
     grid-template-columns: 1fr;
   }
+  /* Pe o singura coloana poza ocupa toata latimea: pastram proportia
+     lui card01, altfel o inaltime fixa ar taia jumatate din afis. */
   .stiri-featured-image {
-    min-height: 260px;
+    min-height: 0;
+    aspect-ratio: 1200 / 630;
   }
   .stiri-featured-content {
     padding: 1.75em;
@@ -466,9 +512,6 @@
 @media (max-width: 600px) {
   .stiri-grid {
     grid-template-columns: 1fr;
-  }
-  .stiri-featured-image {
-    min-height: 200px;
   }
   .stiri-featured-content {
     padding: 1.35em;

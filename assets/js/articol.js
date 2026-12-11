@@ -21,9 +21,30 @@
       }
 
       // ── Fade observer ─────────────────────────────────────────
+      // Acelasi comportament ca effects.js pe restul siteului: elementul
+      // apare abia dupa ce a urcat 130px in ecran (altfel fade-ul se termina
+      // cat e inca lipit de marginea de jos si nu se observa), iar cele care
+      // intra deodata apar pe rand, la 100ms unul de altul.
+      // Dupa fade, .ready readuce tranzitia scurta de hover pe carduri
+      // (vezi "Aparitia cardurilor" in stiri.css).
+      const FADE_OFFSET_PX = 130;
+      const FADE_STAGGER_MS = 100;
+
       const fadeObs = new IntersectionObserver((entries) => {
-        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-      }, { threshold: 0.08 });
+        let i = 0;
+        entries.forEach(e => {
+          // Sub ecran: asteapta. Deasupra (pagina reincarcata mai jos): apare.
+          if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+          const el = e.target;
+          fadeObs.unobserve(el);
+          el.addEventListener('transitionend', function onEnd(ev) {
+            if (ev.target !== el || ev.propertyName !== 'opacity') return;
+            el.classList.add('ready');
+            el.removeEventListener('transitionend', onEnd);
+          });
+          setTimeout(() => el.classList.add('visible'), i++ * FADE_STAGGER_MS);
+        });
+      }, { rootMargin: `0px 0px -${FADE_OFFSET_PX}px 0px` });
 
       function observeFade() {
         document.querySelectorAll('.fadeIn:not(.visible), .fadeInDelay:not(.visible)')
@@ -38,8 +59,9 @@
         // Hero
         const hero = document.getElementById('articolHero');
         if (art.poza) {
-          hero.style.backgroundImage =
-            `linear-gradient(rgba(8,20,27,0.80), rgba(8,20,27,0.65)), url('${art.poza}')`;
+          // Varianta potrivita ecranului, facuta de stiri/img.php (vezi poze-stiri.js)
+          PozeStiri.fundal(hero, art.poza,
+            'linear-gradient(rgba(8,20,27,0.80), rgba(8,20,27,0.65))');
           hero.style.backgroundSize = 'cover';
           hero.style.backgroundPosition = 'center';
         }
@@ -77,23 +99,22 @@
           galerieHtml = `
             <div class="articol-galerie fadeIn">
               <div class="galerie-single">
-                <img src="${poze[0]}" alt="${art.titlu}" loading="eager" onerror="this.parentElement.style.display='none'" />
+                <img ${PozeStiri.attrs(poze[0], 'galerie', 'parinte')} alt="${art.titlu}" loading="eager" decoding="async" />
               </div>
             </div>`;
         } else if (poze.length >= 2) {
-          // Strip uses small thumbnails from a /thumbs/ subfolder; falls back
-          // to the full image if a thumbnail is missing.
-          const thumbSrc = p => p.replace(/([^/]+)$/, 'thumbs/$1');
+          // Miniaturile se fac automat din fiecare poza (stiri/img.php);
+          // folderele thumbs/ facute de mana nu mai sunt folosite.
           const thumbsHtml = poze.map((p, i) => `
             <div class="galerie-thumb ${i === 0 ? 'active' : ''}" data-index="${i}">
-              <img src="${thumbSrc(p)}" alt="${art.titlu} ${i+1}" loading="lazy" onerror="this.onerror=null;this.src='${p}'" />
+              <img ${PozeStiri.attrs(p, 'miniatura', 'nimic')} alt="${art.titlu} ${i+1}" loading="lazy" decoding="async" />
             </div>`).join('');
 
           galerieHtml = `
             <div class="articol-galerie fadeIn">
               <div class="galerie-stack">
                 <div class="galerie-cover" id="galeriecover">
-                  <img id="galerieCoverImg" src="${poze[0]}" alt="${art.titlu}" loading="eager" onerror="this.style.display='none'" />
+                  <img id="galerieCoverImg" ${PozeStiri.attrs(poze[0], 'galerie')} alt="${art.titlu}" loading="eager" decoding="async" />
                   <div class="galerie-cover-overlay">
                     <span class="galerie-count-badge">
                       <svg xmlns="http://www.w3.org/2000/svg" height="14" viewBox="0 -960 960 960" width="14"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm40-80h480L570-480 450-320l-90-120-120 160Z"/></svg>
@@ -161,7 +182,7 @@
 
         function lbShow(index) {
           lbIndex = ((index % poze.length) + poze.length) % poze.length;
-          lbImg.src = poze[lbIndex];
+          PozeStiri.mare(lbImg, poze[lbIndex]);
           lbCounter.textContent = (lbIndex + 1) + ' / ' + poze.length;
           lbPrev.style.display = poze.length > 1 ? 'flex' : 'none';
           lbNext.style.display = poze.length > 1 ? 'flex' : 'none';
@@ -220,7 +241,10 @@
             if (thumbStrip._dragging) return;
             const idx = parseInt(thumb.dataset.index);
             const coverImg = document.getElementById('galerieCoverImg');
-            if (coverImg) coverImg.src = poze[idx];
+            if (coverImg) {
+              coverImg.style.display = '';
+              PozeStiri.aplica(coverImg, poze[idx], 'galerie');
+            }
             document.querySelectorAll('.galerie-thumb').forEach(t => t.classList.remove('active'));
             thumb.classList.add('active');
           });
@@ -274,7 +298,7 @@
           <article class="stiri-card fadeIn">
             <a href="/articol.html?id=${art.id}" class="stiri-card-link">
               <div class="stiri-card-image">
-                ${art.poza ? `<img src="${art.poza}" alt="${art.titlu}" loading="lazy" onerror="this.style.display='none'" />` : ''}
+                ${art.poza ? `<img ${PozeStiri.attrs(art.poza, 'card')} alt="${art.titlu}" loading="lazy" decoding="async" onload="this.classList.add('loaded')" />` : ''}
                 ${art.nou ? `<span class="stiri-badge-nou badge-new">Nou</span>` : ''}
               </div>
               <div class="stiri-card-content">
@@ -335,6 +359,8 @@
             <p class="paragraph">Ne pare rău, articolul căutat nu există sau a fost șters.</p>
             <a href="/stiri" class="btn" style="margin-top:1.5em;">← Înapoi la Noutăți</a>
           </div>`;
+        // Fara asta, titlul si mesajul raman invizibile (opacity 0 din .fadeIn)
+        observeFade();
       }
 
       // ── Init ──────────────────────────────────────────────────

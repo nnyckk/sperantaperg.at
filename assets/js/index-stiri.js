@@ -17,7 +17,7 @@
           document.getElementById('indexFeaturedStire').innerHTML = `
             <article class="index-stire-card fadeIn">
               ${featured.poza ? `<div class="index-stire-img">
-                <img src="${featured.poza}" alt="${featured.titlu}" loading="lazy" onerror="this.parentElement.style.display='none'" />
+                <img ${PozeStiri.attrs(featured.poza, 'cardMare', 'parinte')} alt="${featured.titlu}" loading="lazy" decoding="async" />
               </div>` : ''}
               <div class="index-stire-content">
                 <span class="index-stire-tag badge-${featured.categorie}">${CATEGORII_LABEL[featured.categorie] || featured.categorie}</span>

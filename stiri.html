@@ -15,8 +15,9 @@
     <link rel="stylesheet" href="/assets/css/layout.css?v=5" />
     <link rel="stylesheet" href="/assets/css/nav_footer.css?v=5" />
     <link rel="stylesheet" href="/assets/css/cookie.css?v=5" />
-    <link rel="stylesheet" href="/assets/css/stiri.css?v=7" />
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/stiri.css?v=9" />
+    <!-- Lista de stiri porneste odata cu pagina, nu abia dupa ce se incarca scripturile -->
+    <link rel="preload" href="/stiri/stiri.json" as="fetch" crossorigin />
     <script src="https://js.churchcenter.com/modal/v1" defer></script>
      <!-- Favicons -->
      <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -267,8 +268,8 @@
     </div>
 
     <script src="/assets/js/cookie.js?v=5" defer></script>
-    <script src="/stiri/stiri.js?v=7" defer></script>
+    <script src="/assets/js/poze-stiri.js?v=2" defer></script>
+    <script src="/stiri/stiri.js?v=10" defer></script>
     <script src="/assets/js/navigation.js?v=5" defer></script>
-    <script src="/assets/js/effects.js?v=5" defer></script>
   </body>
 </html>

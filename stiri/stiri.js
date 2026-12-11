@@ -20,7 +20,7 @@
         return `
           <div class="stiri-featured fadeIn" data-category="${art.categorie}" data-id="${art.id}">
             <div class="stiri-featured-image">
-              ${art.poza ? `<img src="${art.poza}" alt="${art.titlu}" loading="lazy" onerror="this.style.display='none'" />` : ''}
+              ${art.poza ? `<img ${PozeStiri.attrs(art.poza, 'cardMare')} alt="${art.titlu}" loading="eager" fetchpriority="high" decoding="async" onload="this.classList.add('loaded')" />` : ''}
               ${art.nou ? `<span class="stiri-badge-nou badge-new">Nou</span>` : ''}
             </div>
             <div class="stiri-featured-content">
@@ -39,7 +39,7 @@
           <article class="stiri-card fadeIn" data-category="${art.categorie}" data-id="${art.id}">
             <a href="/articol.html?id=${art.id}" class="stiri-card-link">
               <div class="stiri-card-image">
-                ${art.poza ? `<img src="${art.poza}" alt="${art.titlu}" loading="lazy" onerror="this.style.display='none'" />` : ''}
+                ${art.poza ? `<img ${PozeStiri.attrs(art.poza, 'card')} alt="${art.titlu}" loading="lazy" decoding="async" onload="this.classList.add('loaded')" />` : ''}
                 ${art.nou ? `<span class="stiri-badge-nou badge-new">Nou</span>` : ''}
               </div>
               <div class="stiri-card-content">
@@ -155,9 +155,34 @@
       }
 
       // ── Fade-in observer ──────────────────────────────────────
+      // Acelasi comportament ca effects.js pe restul siteului: elementul
+      // apare abia dupa ce a urcat 130px in ecran (altfel fade-ul se termina
+      // cat e inca lipit de marginea de jos si nu se observa), iar cele care
+      // intra deodata apar pe rand, la 100ms unul de altul.
+      // Dupa ce s-a terminat fade-ul, .ready readuce tranzitia scurta de
+      // hover (vezi stiri.css).
+      const FADE_OFFSET_PX = 130;
+      const FADE_STAGGER_MS = 100;
+
+      function markReady(el) {
+        el.addEventListener('transitionend', function onEnd(ev) {
+          if (ev.target !== el || ev.propertyName !== 'opacity') return;
+          el.classList.add('ready');
+          el.removeEventListener('transitionend', onEnd);
+        });
+      }
+
       const fadeObs = new IntersectionObserver((entries) => {
-        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-      }, { threshold: 0.1 });
+        let i = 0;
+        entries.forEach(e => {
+          // Sub ecran: asteapta. Deasupra (pagina reincarcata mai jos): apare.
+          if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+          const el = e.target;
+          fadeObs.unobserve(el);
+          markReady(el);
+          setTimeout(() => el.classList.add('visible'), i++ * FADE_STAGGER_MS);
+        });
+      }, { rootMargin: `0px 0px -${FADE_OFFSET_PX}px 0px` });
 
       document.querySelectorAll('.fadeInDelay').forEach(el => fadeObs.observe(el));
 
@@ -285,9 +310,17 @@
       updateFilterBarTop();
       window.addEventListener('resize', updateFilterBarTop);
 
+      // Cel mult o data pe cadru: evenimentul de scroll vine de zeci de ori
+      // pe secunda, iar fiecare citire de dimensiuni forteaza un recalcul.
+      let filterBarTicking = false;
       window.addEventListener('scroll', () => {
-        updateFilterBarTop();
-        const navHeight = getNavHeight();
-        const filterTop = filterBar.getBoundingClientRect().top;
-        filterBar.classList.toggle('compact', filterTop <= navHeight + 1);
-      });
+        if (filterBarTicking) return;
+        filterBarTicking = true;
+        requestAnimationFrame(() => {
+          filterBarTicking = false;
+          const navHeight = getNavHeight();
+          filterBar.style.top = navHeight + 'px';
+          const filterTop = filterBar.getBoundingClientRect().top;
+          filterBar.classList.toggle('compact', filterTop <= navHeight + 1);
+        });
+      }, { passive: true });

@@ -6,3 +6,6 @@ api/config.local.php
 
 # Imagini OG generate automat de stiri/og-image.php (se refac singure)
 stiri/og-cache/
+
+# Variante de poze generate automat de stiri/img.php (se refac singure)
+stiri/img-cache/

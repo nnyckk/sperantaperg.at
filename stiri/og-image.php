@@ -3,6 +3,9 @@
  * Serves article covers as JPEG 1200x630 for social previews.
  * Sources are WebP 5333x3000, which WhatsApp won't preview and Facebook
  * would downscale badly. Converted once, then cached on disk.
+ *
+ * If the article folder has card01.* (the 1200x630 announcement thumbnail,
+ * see assets/img/stiri/FORMATE-POZE.md), that one is used instead of the cover.
  */
 
 $OG_W      = 1200;
@@ -41,8 +44,14 @@ if (strpos($rel, '..') !== false) fallback_and_exit();
 $src = $ROOT . '/' . $rel;
 if (!is_file($src)) fallback_and_exit();
 
-// mtime in the filename invalidates the cache when the photo is replaced.
-$cacheFile = $CACHE_DIR . '/' . $id . '-' . filemtime($src) . '.jpg';
+foreach (['webp', 'jpg', 'jpeg', 'png'] as $cardExt) {
+    $card = dirname($src) . '/card01.' . $cardExt;
+    if (is_file($card)) { $src = $card; break; }
+}
+
+// mtime in the filename invalidates the cache when the photo is replaced;
+// the file name too, so adding a card01 next to the cover also counts.
+$cacheFile = $CACHE_DIR . '/' . $id . '-' . pathinfo($src, PATHINFO_FILENAME) . '-' . filemtime($src) . '.jpg';
 
 if (is_file($cacheFile)) {
     header('Content-Type: image/jpeg');
