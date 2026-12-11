@@ -9,3 +9,6 @@ stiri/og-cache/
 
 # Variante de poze generate automat de stiri/img.php (se refac singure)
 stiri/img-cache/
+
+# Fisiere create de Finder pe Mac (nu sunt folosite de site)
+.DS_Store

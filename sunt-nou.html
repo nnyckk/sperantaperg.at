@@ -1,19 +1,14 @@
 <!DOCTYPE html>
 <html lang="ro">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-KE98B3X7E5"
-    ></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sunt nou - Biserica Speranța Perg</title>
     <meta name="description" content="Vii prima dată la Biserica Speranța Perg? Află ce te așteaptă, programul serviciilor și cum te poți conecta. Te așteptăm cu drag!" />
     <link rel="canonical" href="https://sperantaperg.at/sunt-nou" />
     <meta name="theme-color" content="#08141b" />
-    <link rel="stylesheet" href="assets/css/sunt-nou.css?v=5" />
-    <link rel="stylesheet" href="assets/css/layout.css?v=5" />
+    <link rel="stylesheet" href="assets/css/sunt-nou.css?v=6" />
+    <link rel="stylesheet" href="assets/css/layout.css?v=6" />
     <link rel="stylesheet" href="assets/css/nav_footer.css?v=5" />
     <link rel="stylesheet" href="assets/css/cookie.css?v=5">
     <script src="https://js.churchcenter.com/modal/v1" defer></script>
@@ -355,18 +350,24 @@
       </div>
     </section>
 
-    <!-- Map -->
+    <!-- Map: harta Google se incarca doar la click (assets/js/harta.js),
+         ca browserul sa nu contacteze Google fara acordul vizitatorului (GDPR) -->
     <section class="">
-      <div class="map-container" style="width: 100%; height: 400px">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2656.7925386738566!2d14.639181676592568!3d48.24912094338874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4773b35f4d540583%3A0xb11bf4e4609db5ee!2sHoffnungskirche%20-%20Speran%C8%9Ba%20Perg!5e0!3m2!1sen!2sat!4v1753178118597!5m2!1sen!2sat"
-          width="100%"
-          height="100%"
-          style="border: 0"
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
+      <div
+        class="map-container dark"
+        id="hartaGoogle"
+        style="width: 100%; height: 400px"
+        data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2656.7925386738566!2d14.639181676592568!3d48.24912094338874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4773b35f4d540583%3A0xb11bf4e4609db5ee!2sHoffnungskirche%20-%20Speran%C8%9Ba%20Perg!5e0!3m2!1sen!2sat!4v1753178118597!5m2!1sen!2sat"
+      >
+        <div class="map-placeholder">
+          <p class="map-placeholder-adresa">Greiner Straße 2, 4320 Perg</p>
+          <button class="btn" type="button" id="hartaBtn">Afișează harta</button>
+          <p class="small-text map-placeholder-nota">
+            Harta este oferită de Google. Când o afișezi, Google primește date
+            precum adresa ta IP.
+            <a href="https://www.google.com/maps/place/Greiner+Str.+2,+4320+Perg/@48.2491209,14.6391817,17z/data=!3m1!4b1!4m6!3m5!1s0x4773b21e19716ae1:0x6db6d5fdc4988fae!8m2!3d48.2491174!4d14.6417566!16s%2Fg%2F11c1z3_g_q?entry=ttu&g_ep=EgoyMDI1MDcxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Deschide în Google Maps</a>
+          </p>
+        </div>
       </div>
     </section>
 
@@ -629,6 +630,7 @@
 
     <script src="assets/js/navigation.js?v=5" defer></script>
     <script src="assets/js/effects.js?v=6" defer></script>
-    <script src="assets/js/cookie.js?v=5" defer></script>
+    <script src="assets/js/cookie.js?v=6" defer></script>
+    <script src="assets/js/harta.js?v=1" defer></script>
   </body>
 </html>
