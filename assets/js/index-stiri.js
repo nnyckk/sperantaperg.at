@@ -1,34 +1,98 @@
-// Featured news on index
-      fetch('/stiri/stiri.json')
-        .then(r => r.json())
-        .then(data => {
-          const featured = data
-            .filter(a => a.featured)
-            .sort((a, b) => new Date(b.data) - new Date(a.data))[0];
-          if (!featured) return;
+// ── Noutati pe prima pagina ──────────────────────────────────
+// Un rand de carduri sub hero, din stiri/stiri.json: stirea featured
+// prima (aceeasi marime, doar cu contur albastru), apoi cele mai noi, cel
+// mult NR_STIRI. Sub rand e butonul „Vezi toate stirile”
+// (in HTML). Pe telefon randul se trage cu degetul (scroll-snap), pe
+// calculator se folosesc sagetile (ca la predici, vezi sermons.js).
+(function () {
+  const NR_STIRI = 6;
+  const CATEGORII_LABEL = {
+    anunturi: 'Anunțuri', evenimente: 'Evenimente',
+    misiuni: 'Misiuni', departamente: 'Departamente'
+  };
 
-          const CATEGORII_LABEL = {
-            anunturi: 'Anunțuri', evenimente: 'Evenimente',
-            misiuni: 'Misiuni', departamente: 'Departamente'
-          };
-          const d = new Date(featured.data);
-          const dataFormatata = d.toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });
+  const track = document.getElementById('indexStiriTrack');
+  const sectiune = track && track.closest('.index-stiri');
+  if (!track) return;
 
-          document.getElementById('indexFeaturedStire').innerHTML = `
-            <article class="index-stire-card fadeIn">
-              ${featured.poza ? `<div class="index-stire-img">
-                <img ${PozeStiri.attrs(featured.poza, 'cardMare', 'parinte')} alt="${featured.titlu}" loading="lazy" decoding="async" />
-              </div>` : ''}
-              <div class="index-stire-content">
-                <span class="index-stire-tag badge-${featured.categorie}">${CATEGORII_LABEL[featured.categorie] || featured.categorie}</span>
-                <h3 class="index-stire-title">${featured.titlu}</h3>
-                <p class="index-stire-meta"><svg xmlns="http://www.w3.org/2000/svg" height="13px" viewBox="0 -960 960 960" width="13px" fill="currentColor"><path d="M367-527q-47-47-47-113t47-113q47-47 113-47t113 47q47 47 47 113t-47 113q-47 47-113 47t-113-47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Z"/></svg> ${featured.autor} &nbsp;·&nbsp; ${dataFormatata}</p>
-                <p class="index-stire-rezumat">${featured.rezumat}</p>
-                <a href="/articol.html?id=${featured.id}" class="btn btn-filled">Citește mai mult</a>
-              </div>
-            </article>
-          `;
-        })
-        .catch(() => {
-          document.querySelector('.index-featured-stire').style.display = 'none';
-        });
+  function formatData(dataStr) {
+    return new Date(dataStr).toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  // Cardurile din rand: acelasi limbaj ca la „Mesaje anterioare” (predici):
+  // poza, titlu, eticheta si data, apoi rezumatul scurt. Stirea featured
+  // are doar conturul albastru (.index-stiri-card--featured in index.css).
+  function card(art, featured) {
+    const categorie = CATEGORII_LABEL[art.categorie] || art.categorie;
+    return `
+      <a class="index-stiri-card${featured ? ' index-stiri-card--featured' : ''}" role="listitem" href="/articol.html?id=${art.id}">
+        <span class="index-stiri-img">
+          ${art.poza ? `<img ${PozeStiri.attrs(art.poza, 'card', 'parinte')} alt="${art.titlu}" decoding="async" />` : ''}
+          <span class="index-stiri-badges">
+            ${art.nou ? `<span class="stiri-badge-nou badge-new index-stiri-nou">Nou</span>` : ''}
+          </span>
+        </span>
+        <span class="index-stiri-text">
+          <span class="index-stiri-titlu">${art.titlu}</span>
+          <span class="index-stiri-meta">
+            ${categorie ? `<span class="index-stiri-tag badge-${art.categorie}">${categorie}</span>` : ''}
+            <span class="index-stiri-data">${formatData(art.data)}</span>
+          </span>
+          ${art.rezumat ? `<span class="index-stiri-rezumat">${art.rezumat}</span>` : ''}
+        </span>
+      </a>`;
+  }
+
+  fetch('/stiri/stiri.json')
+    .then(r => r.json())
+    .then(data => {
+      const dupaData = (a, b) => new Date(b.data) - new Date(a.data);
+      const principala = data.filter(a => a.featured).sort(dupaData)[0];
+      const restul = data.filter(a => a !== principala).sort(dupaData);
+      const alese = (principala ? [principala, ...restul] : restul).slice(0, NR_STIRI);
+      if (!alese.length) { sectiune.hidden = true; return; }
+
+      // Fara fade pe carduri (ca la predici): tot randul e gata de la inceput,
+      // si cand derulezi. Pozele nu sunt lazy din acelasi motiv: sunt putine
+      // si sus pe pagina.
+      track.innerHTML = alese.map((art, i) => card(art, i === 0 && art === principala)).join('');
+      initSageti();
+    })
+    .catch(() => { sectiune.hidden = true; });
+
+  // Sagetile, ca la predici (sermons.js): un pas = cardul urmator (sau
+  // anterior); la capat, „inainte” sare inapoi la primul card, iar „inapoi”
+  // la ultimul. Daca toate cardurile incap pe ecran, sagetile nu apar.
+  function initSageti() {
+    const sageti = sectiune.querySelector('.index-stiri-arrows');
+    const prev = sectiune.querySelector('.index-stiri-prev');
+    const next = sectiune.querySelector('.index-stiri-next');
+    if (!sageti || !prev || !next) return;
+
+    const max = () => track.scrollWidth - track.clientWidth;
+    // Unde incepe fiecare card, masurat de la inceputul randului
+    function pozitii() {
+      const carduri = [...track.querySelectorAll('.index-stiri-card')];
+      const start = carduri.length ? carduri[0].offsetLeft : 0;
+      return carduri.map(c => Math.min(c.offsetLeft - start, max()));
+    }
+    const mergiLa = left => track.scrollTo({ left, behavior: 'smooth' });
+
+    next.addEventListener('click', () => {
+      const acum = track.scrollLeft;
+      if (acum >= max() - 1) return mergiLa(0);
+      const urm = pozitii().find(p => p > acum + 1);
+      mergiLa(urm === undefined ? max() : urm);
+    });
+    prev.addEventListener('click', () => {
+      const acum = track.scrollLeft;
+      if (acum <= 1) return mergiLa(max());
+      const ant = pozitii().filter(p => p < acum - 1).pop();
+      mergiLa(ant === undefined ? 0 : ant);
+    });
+
+    const verifica = () => { sageti.hidden = max() <= 1; };
+    window.addEventListener('resize', verifica);
+    verifica();
+  }
+})();

@@ -1,7 +1,5 @@
+/* Pe aceasta pagina marcajul (.marked din layout.css) e rosu, ca donatiile. */
 .marked {
-  display: inline-block;
-  line-height: 0em;
-  padding-bottom: 0.5em;
   background-color: var(--donation-color);
 }
 
@@ -14,6 +12,8 @@
       rgba(8, 20, 27, 0.92) 0%, rgba(8, 20, 27, 0.55) 100%
     ),
     url("../img//backgrounds/daruieste_background.webp") center / cover no-repeat;
+  /* Sub poza (cat se incarca): culoarea inchisa a sectiunii. */
+  background-color: var(--background-color-dark);
   align-items: flex-start !important;
   padding-bottom: 2.5em;
 }
@@ -50,15 +50,7 @@
 /* ===========
     Neighbour
    =========== */
-.neighbour .youtube-btn {
-  background-color: transparent;
-  border: 2px solid var(--first-accent-color);
-  color: var(--first-accent-color);
-}
-.neighbour .youtube-btn:hover {
-  border: 2px solid var(--first-accent-color-hover);
-  color: var(--white-text-color);
-}
+/* Butonul „Vezi mai multe” e .btn-transparent (layout.css). */
 .neighbour-grid-item {
   grid-template-columns: repeat(10, 1fr);
   grid-template-rows: repeat(11, 1fr);
@@ -110,22 +102,12 @@
   margin-top: 2em;
 }
 
-.oportunity-card {
-  display: flex;
+/* Cardurile sunt .card-transparent (layout.css); aici sunt pe coloana,
+   centrate, cu iconita mare deasupra. */
+.oportunity-grid .card-transparent {
   flex-direction: column;
-  align-items: center;
   text-align: center;
-  gap: 1em;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 0.75em;
   padding: 1.75em 1.25em;
-  transition: background 0.25s, border-color 0.25s;
-}
-
-.oportunity-card:hover {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.18);
 }
 
 .oportunity-icon {
@@ -145,19 +127,8 @@
   fill: var(--donation-color);
 }
 
-.oportunity-card-text h3 {
+.oportunity-grid .card-transparent h3 {
   font-size: var(--fs-h6);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  margin-bottom: 0.3em;
-  color: var(--white-text-color);
-}
-
-.oportunity-card-text p {
-  font-size: var(--fs-small);
-  line-height: var(--lh-body);
-  color: var(--small-text-color-dark);
 }
 
 @media (max-width: 1025px) {
@@ -167,7 +138,7 @@
   .oportunity-grid {
     grid-template-columns: 1fr;
   }
-  .oportunity-card {
+  .oportunity-grid .card-transparent {
     flex-direction: row;
     text-align: left;
   }

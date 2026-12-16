@@ -1,16 +1,3 @@
-.marked {
-  display: inline-block;
-  line-height: 0em;
-  padding-bottom: 0.5em;
-  background-color: var(--third-accent-color);
-}
-.marked-dark {
-  display: inline-block;
-  line-height: 0em;
-  padding-bottom: 0.5em;
-  background-color: var(--third-accent-color-hover);
-}
-
 /* ==============
     Hero Section
    ============== */
@@ -20,6 +7,8 @@
       rgba(12, 24, 14, 0.92) 0%, rgba(12, 24, 14, 0.55) 100%
     ),
     url("../img//backgrounds/kids_background.webp") center / cover no-repeat;
+  /* Sub poza (cat se incarca): culoarea inchisa a sectiunii. */
+  background-color: var(--background-color-dark);
   align-items: flex-start !important;
   padding-bottom: 2.5em;
 }
@@ -87,103 +76,10 @@
   z-index: 3;
 }
 
-/* dark mode card */
-/* Acelasi design ca pe pagina de echipa: text la stanga, fundal cu cateva
-   procente mai deschis decat sectiunea, fara umbra si fara ridicare. */
-.team-card-dark {
+/* Cardurile de lider sunt .card-persoana (layout.css), in culorile temei.
+   Aici doar cate incap pe rand: doua. */
+.leader-wrapper .card-persoana {
   flex: 0 1 calc(50% - 1rem);
-
-  color: var(--background-color-light);
-  background-color: hsl(130, 20%, 13%);
-  border: 2px solid hsl(130, 20%, 13%);
-
-  border-radius: 0.75em;
-  text-align: left;
-  padding-bottom: 1.5em;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.team-card-dark img {
-  width: 100%;
-  object-fit: cover;
-  aspect-ratio: 11 / 10;
-  transition: 0.4s ease-in-out;
-  display: block;
-}
-.team-card-dark:hover img {
-  transform: scale(1.04);
-}
-
-.team-card-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  flex: 1;
-  padding: 0em 1.25em;
-  background-color: inherit;
-  position: relative;
-  z-index: 10;
-}
-
-.team-card-text h3 {
-  margin: 1.25rem 0 0.4rem;
-  font-size: var(--fs-h5);
-  line-height: var(--lh-heading-small);
-}
-
-.team-card-text p {
-  color: var(--third-accent-color);
-  font-size: var(--fs-small);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  line-height: var(--lh-body);
-  margin: 0;
-  text-wrap: balance;
-}
-
-/* Contact Styling */
-/* Contur subtire in loc de fundal plin: acelasi buton ca pe pagina de
-   echipa, doar ca hover-ul preia verdele paginii. */
-.contact-items {
-  display: flex;
-  gap: 0.625rem;
-  margin-top: auto;
-  padding-top: 1.25rem;
-}
-
-.contact {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 0.5rem;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
-  cursor: pointer;
-}
-
-.contact:hover {
-  background-color: var(--third-accent-color);
-  border-color: var(--third-accent-color);
-}
-
-.contact:focus-visible {
-  outline: 2px solid var(--third-accent-color);
-  outline-offset: 2px;
-}
-
-.contact svg {
-  width: 20px;
-  height: 20px;
-  fill: var(--small-text-color-dark);
-  transition: fill 0.25s ease;
-}
-
-.contact:hover svg {
-  fill: var(--white-text-color);
 }
 
 /* ==================
@@ -300,47 +196,14 @@
   gap: 0.6em;
 }
 
-.carousel-btn {
+/* Sagetile sunt .btn-sageata (layout.css), in culoarea temei. Aici doar
+   apasarea: le inchide in nuanta mai inchisa a temei. */
+.carousel-nav-buttons {
+  --sageata-apasat: var(--accent-hover);
+}
+.carousel-nav-buttons .btn-sageata {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.4em;
-  height: 2.6em;
-  padding: 0;
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 0.25rem;
   transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.08s ease;
-  cursor: pointer;
-}
-
-@media (hover: hover) {
-  .carousel-btn:hover {
-    background-color: var(--third-accent-color);
-    border-color: var(--third-accent-color);
-  }
-}
-
-/* Press feedback (works on touch too) */
-.carousel-btn:active {
-  background-color: var(--third-accent-color-hover);
-  border-color: var(--third-accent-color-hover);
-  transform: scale(0.94);
-}
-
-.carousel-btn span {
-  width: 0.6em;
-  height: 0.6em;
-  border-top: 2px solid #fff;
-  border-right: 2px solid #fff;
-}
-.carousel-btn-prev span {
-  transform: rotate(-135deg);
-  margin-left: 0.2em;
-}
-.carousel-btn-next span {
-  transform: rotate(45deg);
-  margin-right: 0.2em;
 }
 
 /* ==================
@@ -356,10 +219,6 @@
       max-width: 100%;
     }
   
-    .team-card-dark {
-      flex: 0 1 calc(50% - 1rem);
-    }
-  
     .gallery-title-section h2 {
       font-size: var(--fs-h2);
     }
@@ -369,7 +228,7 @@
     }
   
     /* Larger touch target on mobile */
-    .carousel-btn {
+    .carousel-nav-buttons .btn-sageata {
       width: 4rem;
       height: 3rem;
     }
@@ -388,57 +247,10 @@
   }
   
   @media (max-width: 600px) {
-    /* Pe mobil cardul se intoarce pe orizontala: poza in stanga, textul in
-       dreapta. Acelasi layout ca pe pagina de echipa. */
-    .team-card-dark {
+    /* Pe telefon un singur card pe rand (cardul se intoarce pe orizontala
+       din layout.css). */
+    .leader-wrapper .card-persoana {
       flex: 0 1 100%;
-      flex-direction: row;
-      align-items: stretch;
-      padding-bottom: 0;
-      min-height: 9.5rem;
-    }
-
-    /* Inaltimea cardului o da textul; poza se intinde ca sa o umple. */
-    .team-card-dark img {
-      width: 38%;
-      flex-shrink: 0;
-      aspect-ratio: auto;
-      align-self: stretch;
-      object-fit: cover;
-      min-height: 100%;
-    }
-
-    /* Zoom-ul la hover nu are sens pe touch si taie din poza ingusta. */
-    .team-card-dark:hover img {
-      transform: none;
-    }
-
-    .team-card-text {
-      justify-content: center;
-      padding: 1rem 1.1rem;
-      min-width: 0;
-    }
-
-    .team-card-text h3 {
-      font-size: var(--fs-h6);
-      margin: 0 0 0.3rem;
-    }
-
-    /* Fara `auto`: textul e centrat vertical, deci contactele stau lipite
-       sub rol, nu impinse in josul cardului. */
-    .contact-items {
-      margin-top: 0.75rem;
-      padding-top: 0;
-    }
-
-    .contact {
-      width: 2.25rem;
-      height: 2.25rem;
-    }
-
-    .contact svg {
-      width: 18px;
-      height: 18px;
     }
 
     .leader-wrapper {

@@ -141,8 +141,8 @@
   transition: box-shadow 0.3s, transform 0.3s;
 }
 .stiri-featured:hover {
-  box-shadow: 0 8px 48px rgba(0, 0, 0, 0.13);
-  transform: translateY(-2px);
+  box-shadow: var(--card-hover-shadow);
+  transform: var(--card-hover-lift);
 }
 
 .stiri-featured-image {
@@ -222,28 +222,7 @@
   text-decoration: none;
 }
 
-/* ── Culori badge/tag ── */
-.badge-new {
-  background: var(--donation-color);
-  color: #fff;
-}
-.badge-anunturi {
-  background: var(--first-accent-color);
-  color: #fff;
-}
-.badge-evenimente {
-  background: var(--third-accent-color);
-  color: var(--background-color-dark);
-}
-.badge-misiuni {
-  background: var(--fourth-accent-color);
-  color: #fff;
-}
-.badge-departamente {
-  background: var(--second-accent-color);
-  color: #fff;
-}
-
+/* Culorile (.badge-*) sunt in layout.css. */
 .stiri-card-content .stiri-tag,
 .stiri-featured-content .stiri-tag {
   align-self: flex-start;
@@ -273,8 +252,8 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .stiri-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.11);
+  transform: var(--card-hover-lift);
+  box-shadow: var(--card-hover-shadow);
 }
 
 .stiri-card-link {
@@ -313,11 +292,9 @@
               transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 0.28s ease;
 }
-.stiri-card.fadeIn.ready {
-  transition: transform 0.28s ease, box-shadow 0.28s ease;
-}
+.stiri-card.fadeIn.ready,
 .stiri-featured.fadeIn.ready {
-  transition: box-shadow 0.3s, transform 0.3s;
+  transition: var(--card-hover-transition);
 }
 
 /* Poza intra lin cand s-a incarcat, in loc sa apara brusc in card */
@@ -460,17 +437,7 @@
   text-align: center;
   margin-top: 3em;
 }
-.stiri-load-more .btn {
-  background: transparent;
-  border: 2px solid var(--first-accent-color);
-  color: var(--first-accent-color);
-  transition: background 0.2s, color 0.2s, transform 0.15s;
-}
-.stiri-load-more .btn:hover {
-  background: var(--first-accent-color);
-  color: #fff;
-  transform: translateY(-2px);
-}
+/* Butonul e .btn-transparent standard (layout.css). */
 
 /* ── Responsive ── */
 @media (max-width: 1025px) {

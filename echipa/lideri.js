@@ -8,8 +8,8 @@
 // Se cauta dupa `id`, nu dupa nume: numele afisat se poate schimba oricand
 // in JSON fara sa rupa paginile care il cer.
 //
-// Culorile NU sunt aici: fiecare pagina isi pastreaza tema din CSS-ul ei
-// (verde pe kids, portocaliu pe hopeyouth), prin aceleasi clase ca pana acum.
+// Culorile NU sunt aici: cardul (.card-persoana din layout.css) ia culoarea
+// temei paginii (verde pe kids, portocaliu pe hopeyouth), din <html class="tema-...">.
 
 (function () {
   const MAIL_ICON = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"><path d="M162.87-151.87q-37.78 0-64.39-26.61t-26.61-64.39v-474.26q0-37.78 26.61-64.39t64.39-26.61h634.26q37.78 0 64.39 26.61t26.61 64.39v474.26q0 37.78-26.61 64.39t-64.39 26.61H162.87ZM480-429.72l-317.13-200v386.85h634.26v-386.85L480-429.72Zm0-87.41 317.13-200H162.87l317.13 200ZM162.87-629.72v-87.41 474.26-386.85Z"/></svg>`;
@@ -24,17 +24,17 @@
 
   function renderCard(m) {
     const contacte = [
-      m.email ? `<a href="mailto:${esc(m.email)}" class="contact dark-contact" aria-label="Scrie-i lui ${esc(m.nume)}">${MAIL_ICON}</a>` : '',
-      m.telefon ? `<a href="tel:${esc(m.telefon)}" class="contact dark-contact" aria-label="Sună-l pe ${esc(m.nume)}">${PHONE_ICON}</a>` : ''
+      m.email ? `<a href="mailto:${esc(m.email)}" class="card-persoana-contact" aria-label="Scrie-i lui ${esc(m.nume)}">${MAIL_ICON}</a>` : '',
+      m.telefon ? `<a href="tel:${esc(m.telefon)}" class="card-persoana-contact" aria-label="Sună-l pe ${esc(m.nume)}">${PHONE_ICON}</a>` : ''
     ].filter(Boolean).join('');
 
     return `
-      <div class="team-card-dark">
+      <div class="card-persoana">
         <img src="${esc(m.poza)}" alt="${esc(m.nume)}" loading="lazy" />
-        <div class="team-card-text">
+        <div class="card-persoana-text">
           <h3>${esc(m.nume)}</h3>
           <p>${esc(m.rol)}</p>
-          ${contacte ? `<div class="contact-items">${contacte}</div>` : ''}
+          ${contacte ? `<div class="card-persoana-contacte">${contacte}</div>` : ''}
         </div>
       </div>`;
   }

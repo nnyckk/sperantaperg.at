@@ -1,20 +1,6 @@
-.marked {
-  display: inline-block;
-  line-height: 0em;
-  padding-bottom: 0.5em;
-  background-color: var(--first-accent-color);
-}
+/* Marcaj verde (ca /kids), langa .marked: <span class="marked marked-kids"> */
 .marked-kids {
-  display: inline-block;
-  line-height: 0em;
-  padding-bottom: 0.5em;
   background-color: var(--third-accent-color);
-}
-.kids-btn {
-  background-color: var(--third-accent-color) !important;
-}
-.kids-btn:hover {
-  background-color: var(--third-accent-color-hover) !important;
 }
 
 /* ==============
@@ -26,6 +12,8 @@
       rgba(8, 20, 27, 0.92) 0%, rgba(8, 20, 27, 0.55) 100%
     ),
     url("../img//backgrounds/sunt_nou_background.webp") center / cover no-repeat;
+  /* Sub poza (cat se incarca): culoarea inchisa a sectiunii. */
+  background-color: var(--background-color-dark);
   align-items: flex-start !important;
   padding-bottom: 2.5em;
 }
@@ -139,9 +127,10 @@
   font-size: var(--fs-h6);
   font-weight: 700;
 }
+/* Fara margin: 0 aici. Pana acum nu se aplica pe margin-bottom (castiga
+   .small-text din layout.css, 1em), iar nota s-a vazut asa. */
 .map-placeholder-nota {
   max-width: 34em;
-  margin: 0;
 }
 .map-placeholder-nota a {
   color: inherit;

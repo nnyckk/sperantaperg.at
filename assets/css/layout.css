@@ -87,6 +87,18 @@ html {
   --third-accent-color-hover: hsl(130, 52%, 38%);
   --fourth-accent-color-hover: hsl(270, 50%, 45%);
 
+  /* Culoarea temei: albastru pe site, portocaliu pe /hopeyouth, verde pe
+     /kids (vezi html.tema-* mai jos). Componentele (butoane, marcaje,
+     carduri) folosesc doar --accent, niciodata culorile de mai sus direct,
+     asa ca acelasi HTML ia singur culoarea paginii. */
+  --accent: var(--first-accent-color);
+  --accent-hover: var(--first-accent-color-hover);
+
+  /* Cardul de persoana (.card-persoana): fundalul e cu cateva procente mai
+     deschis decat sectiunea, altfel cardul s-ar topi in pagina. */
+  --card-persoana-fundal: hsl(202, 42%, 17%);
+  --card-persoana-rol: hsl(204, 60%, 64%);
+
   /* Base font sizes (clamp for responsiveness) */
   --fs-h1: clamp(2.5rem, 6vw, 4rem); /* 40–64px */
   --fs-h2: clamp(2rem, 5vw, 3rem); /* 32–48px */
@@ -102,6 +114,36 @@ html {
   --lh-heading-small: 1.05;
   --lh-body: 1.4;
   --lh-big-text: 1.7;
+
+  /* Hover-ul standard al cardurilor (stiri pe prima pagina, /stiri, cardurile
+     de sub articol): o ridicare mica si o umbra fina. Schimbat aici, se
+     schimba peste tot. */
+  --card-hover-lift: translateY(-4px);
+  --card-hover-shadow: 0 6px 18px rgba(8, 20, 27, 0.08);
+  --card-hover-transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+/* =========================
+    Teme: /hopeyouth si /kids
+   =========================
+   Pagina isi alege tema pe <html>: <html lang="ro" class="tema-kids">.
+   Se schimba doar culorile; butoanele, cardurile si spatierile sunt
+   aceleasi pe tot site-ul. */
+html.tema-hopeyouth {
+  --background-color-dark: hsl(21, 77%, 5%);
+  --background-color-light: hsl(24, 20%, 95%);
+  --accent: var(--second-accent-color);
+  --accent-hover: var(--second-accent-color-hover);
+  --card-persoana-fundal: hsl(23, 18%, 14%);
+  --card-persoana-rol: var(--second-accent-color);
+}
+html.tema-kids {
+  --background-color-dark: hsl(130, 33%, 7%);
+  --background-color-light: hsl(28, 48%, 95%);
+  --accent: var(--third-accent-color);
+  --accent-hover: var(--third-accent-color-hover);
+  --card-persoana-fundal: hsl(130, 20%, 13%);
+  --card-persoana-rol: var(--third-accent-color);
 }
 
 /* Hamburger Menu Stlye */
@@ -180,9 +222,34 @@ html {
   left: 5.6px;
 }
 
-/* Button Style */
+/* =====================================================================
+    COMPONENTE
+   =====================================================================
+   Blocuri gata facute, aceleasi pe toate paginile. Culoarea o iau din
+   tema (--accent): acelasi HTML e albastru pe site, portocaliu pe
+   /hopeyouth si verde pe /kids.
+
+   Butoane   .btn                  buton plin, in culoarea temei
+             .btn .btn-transparent doar contur; la hover se umple
+             .btn .btn-donatie     rosu
+             .btn .btn-kids        verde, pentru link spre /kids de pe site
+             .btn-sageata          sageata de carusel; cu .btn-sageata-inapoi
+                                   sau -inainte, plus .btn-sageata-deschis
+                                   pe fundal deschis
+   Text      .marked               evidentiere sub cuvinte („marker”)
+             .marked-dark          la fel, in nuanta inchisa a temei
+             .badge-*              culorile etichetelor de categorie (stiri)
+   Carduri   .card-persoana        poza, nume, rol si contacte (echipa, lideri)
+             .card-transparent     card semi-transparent pe fundal inchis
+
+   Pe toate paginile layout.css se incarca inaintea CSS-ului paginii. Ca sa
+   schimbi o componenta doar pe o pagina, scrii regula in CSS-ul paginii
+   (cu aceeasi clasa sau cu sectiunea in fata) si castiga ea.
+   ===================================================================== */
+
+/* --- Buton normal --- */
 .btn {
-  background-color: var(--first-accent-color);
+  background-color: var(--accent);
   border-radius: 0.25rem;
   border: none;
   padding: calc(0.875rem - 1px) calc(1.5rem - 1px);
@@ -197,25 +264,273 @@ html {
 }
 .btn:hover,
 .btn:focus {
-  background-color: var(--first-accent-color-hover);
+  background-color: var(--accent-hover);
 }
 .btn:active {
-  background-color: var(--first-accent-color-hover);
+  background-color: var(--accent-hover);
 }
 
-.donation-btn {
-  background-color: var(--donation-color);
+/* --- Butoane in alta culoare decat tema: schimba doar --accent ---
+   <a class="btn btn-donatie">, <a class="btn btn-kids"> */
+.btn-donatie {
+  --accent: var(--donation-color);
+  --accent-hover: var(--donation-color-hover);
 }
-.donation-btn:hover {
-  background-color: var(--donation-color-hover);
+.btn-kids {
+  --accent: var(--third-accent-color);
+  --accent-hover: var(--third-accent-color-hover);
 }
 
-/* Badge/tag colors — disponibile pe tot site-ul */
+/* --- Buton transparent: doar contur si text in culoarea temei. La hover
+   si dupa click (focus) se umple, ca .btn, cu text alb (fundalul vine
+   din .btn:hover / .btn:focus) --- */
+.btn-transparent {
+  background-color: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+.btn-transparent:hover,
+.btn-transparent:focus {
+  border: 2px solid var(--accent-hover);
+  color: var(--white-text-color);
+}
+
+/* --- Sageata de carusel ‹ › ---
+   <button class="btn-sageata btn-sageata-inapoi" type="button" aria-label="...">
+     <span aria-hidden="true"></span>
+   </button>
+   Chevronul e desenat din doua borduri ale span-ului (nu SVG): ia culoarea
+   din border-color si creste odata cu butonul. Pe fundal inchis e alb.
+   O pagina poate schimba, pe containerul sagetilor, fundalul si conturul
+   in repaus (--sageata-fundal, --sageata-contur) si culoarea la apasare
+   (--sageata-apasat). */
+.btn-sageata {
+  width: 3.4em;
+  height: 2.6em;
+  padding: 0;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  background-color: var(--sageata-fundal, rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--sageata-contur, rgba(255, 255, 255, 0.18));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+/* `hover: hover`: fara el, pe telefon culoarea ar ramane „lipita” dupa tap */
+@media (hover: hover) {
+  .btn-sageata:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+}
+/* Apasarea (se vede si pe touch) */
+.btn-sageata:active {
+  background-color: var(--sageata-apasat, var(--accent));
+  border-color: var(--sageata-apasat, var(--accent));
+  transform: scale(0.94);
+}
+.btn-sageata[hidden] {
+  display: none;
+}
+.btn-sageata span {
+  width: 0.6em;
+  height: 0.6em;
+  border-top: 2px solid #fff;
+  border-right: 2px solid #fff;
+}
+.btn-sageata-inapoi span {
+  transform: rotate(-135deg);
+  margin-left: 0.2em;
+}
+.btn-sageata-inainte span {
+  transform: rotate(45deg);
+  margin-right: 0.2em;
+}
+/* Pe fundal deschis: contur gri si sageata inchisa, care se face alba
+   cand butonul se umple */
+.btn-sageata-deschis {
+  --sageata-fundal: rgba(0, 0, 0, 0.03);
+  --sageata-contur: rgba(0, 0, 0, 0.18);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.btn-sageata-deschis span {
+  border-top: 2px solid var(--dark-text-color);
+  border-right: 2px solid var(--dark-text-color);
+}
+@media (hover: hover) {
+  .btn-sageata-deschis:hover {
+    color: #fff;
+  }
+  .btn-sageata-deschis:hover span {
+    border-color: #fff;
+  }
+}
+.btn-sageata-deschis:active {
+  color: #fff;
+}
+.btn-sageata-deschis:active span {
+  border-color: #fff;
+}
+
+/* --- Evidentiere sub cuvinte („marker”), in culoarea temei ---
+   Ești liber <span class="marked">weekendul</span> acesta? */
+.marked,
+.marked-dark {
+  display: inline-block;
+  line-height: 0em;
+  padding-bottom: 0.5em;
+  background-color: var(--accent);
+}
+.marked-dark {
+  background-color: var(--accent-hover);
+}
+
+/* --- Culorile etichetelor de categorie (stiri) --- */
 .badge-new          { background: var(--donation-color);          color: #fff; }
 .badge-anunturi     { background: var(--first-accent-color);      color: #fff; }
 .badge-evenimente   { background: var(--third-accent-color);      color: var(--background-color-dark); }
 .badge-misiuni      { background: var(--fourth-accent-color);     color: #fff; }
 .badge-departamente { background: var(--second-accent-color);     color: #fff; }
+
+/* --- Card de persoana: pagina de echipa si liderii de pe /kids, /hopeyouth ---
+   <div class="card-persoana">
+     <img src="..." alt="..." />
+     <div class="card-persoana-text">
+       <h3>Nume</h3>
+       <p>Rol</p>
+       <div class="card-persoana-contacte">
+         <a class="card-persoana-contact" href="mailto:...">(svg)</a>
+       </div>
+     </div>
+   </div>
+   Text la stanga, fara umbra si fara ridicare: la hover doar poza se
+   mareste putin. Cardurile se intind pe toata inaltimea randului, iar zona
+   de text creste ca sa umple diferenta, ca iconitele sa cada la acelasi
+   nivel chiar daca un rol se rupe pe doua randuri. Pe telefon cardul se
+   intoarce pe orizontala (vezi @media de la final). */
+.card-persoana {
+  color: var(--background-color-light);
+  background-color: var(--card-persoana-fundal);
+  border: 2px solid var(--card-persoana-fundal);
+
+  border-radius: 0.75em;
+  text-align: left;
+  padding-bottom: 1.5em;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card-persoana img {
+  width: 100%;
+  object-fit: cover;
+  aspect-ratio: 11 / 10;
+  transition: 0.4s ease-in-out;
+  display: block;
+}
+.card-persoana:hover img {
+  transform: scale(1.04);
+}
+.card-persoana-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  padding: 0em 1.25em;
+  background-color: inherit;
+  position: relative;
+  z-index: 10;
+}
+.card-persoana-text h3 {
+  margin: 1.25rem 0 0.4rem;
+  font-size: var(--fs-h5);
+  line-height: var(--lh-heading-small);
+}
+/* Rolurile au lungimi foarte diferite; `balance` imparte randurile egal,
+   ca sa nu ramana un cuvant singur pe al doilea rand. */
+.card-persoana-text p {
+  color: var(--card-persoana-rol);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: var(--lh-body);
+  margin: 0;
+  text-wrap: balance;
+}
+/* Contactele: contur subtire fara fundal; la hover butonul se umple cu
+   culoarea temei. `auto` le impinge in josul cardului: raman la acelasi
+   nivel pe tot randul. */
+.card-persoana-contacte {
+  display: flex;
+  gap: 0.625rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+.card-persoana-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0.5rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+.card-persoana-contact:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+.card-persoana-contact:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.card-persoana-contact svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--small-text-color-dark);
+  transition: fill 0.25s ease;
+}
+.card-persoana-contact:hover svg {
+  fill: var(--white-text-color);
+}
+
+/* --- Card transparent, pe fundal inchis ---
+   <div class="card-transparent">
+     <div>(iconita)</div>
+     <div><h3>Titlu</h3><p>Text scurt</p></div>
+   </div>
+   Pe fundal inchis arata ca o sticla usoara, care se lumineaza la hover.
+   Pozitia continutului (rand/coloana, centrat) si padding-ul se pot
+   schimba din CSS-ul paginii. */
+.card-transparent {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75em;
+  padding: 1.25em 1em;
+  transition: background 0.25s, border-color 0.25s;
+}
+.card-transparent:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.card-transparent h3 {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 0.3em;
+  color: var(--white-text-color);
+}
+.card-transparent p {
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--small-text-color-dark);
+}
+/* ===================== sfarsit COMPONENTE ===================== */
 
 /* List design */
 li {
@@ -249,6 +564,10 @@ a {
   flex: 1;
 
   position: relative;
+}
+/* Doar pe /hopeyouth coloanele taie ce iese din ele (asa a fost mereu). */
+.tema-hopeyouth .container-item {
+  overflow: hidden;
 }
 .grid-item {
   display: grid;
@@ -410,13 +729,60 @@ img {
   }
 }
 @media (max-width: 600px) {
-    .hero-title {
-      font-size: var(--fs-h2);
-    }
-    .hero-subtitle {
-      font-size: var(--fs-h6);
-    }
-    .hero {
-        padding: 3em 0 !important;
-      }
+  .hero-title {
+    font-size: var(--fs-h2);
   }
+  .hero-subtitle {
+    font-size: var(--fs-h6);
+  }
+  .hero {
+    padding: 3em 0 !important;
+  }
+
+  /* Cardul de persoana se intoarce pe orizontala: poza in stanga, textul
+     in dreapta. Vertical ar ocupa tot ecranul si ar cere mult derulat pe
+     o echipa mare. */
+  .card-persoana {
+    flex-direction: row;
+    align-items: stretch;
+    padding-bottom: 0;
+    min-height: 9.5rem;
+  }
+  /* Inaltimea cardului o da textul; poza se intinde ca sa o umple, fara
+     proportie proprie. */
+  .card-persoana img {
+    width: 38%;
+    flex-shrink: 0;
+    aspect-ratio: auto;
+    align-self: stretch;
+    object-fit: cover;
+    min-height: 100%;
+  }
+  /* Zoom-ul la hover nu are sens pe touch si taie din poza ingusta. */
+  .card-persoana:hover img {
+    transform: none;
+  }
+  .card-persoana-text {
+    justify-content: center;
+    padding: 1rem 1.1rem;
+    min-width: 0;
+  }
+  .card-persoana-text h3 {
+    font-size: var(--fs-h6);
+    margin: 0 0 0.3rem;
+  }
+  /* Fara `auto`: textul e centrat vertical, deci contactele stau lipite
+     sub rol, nu impinse in josul cardului. */
+  .card-persoana-contacte {
+    margin-top: 0.75rem;
+    padding-top: 0;
+  }
+  .card-persoana-contact {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .card-persoana-contact svg {
+    width: 18px;
+    height: 18px;
+  }
+}

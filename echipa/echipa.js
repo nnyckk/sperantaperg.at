@@ -17,17 +17,17 @@ function esc(str) {
 // Toate cardurile sunt intunecate; doar blocul pastorului ramane deschis.
 function renderCard(m) {
   const contacte = [
-    m.email ? `<a href="mailto:${esc(m.email)}" class="contact" aria-label="Scrie-i lui ${esc(m.nume)}">${MAIL_ICON}</a>` : '',
-    m.telefon ? `<a href="tel:${esc(m.telefon)}" class="contact" aria-label="Sună-l pe ${esc(m.nume)}">${PHONE_ICON}</a>` : ''
+    m.email ? `<a href="mailto:${esc(m.email)}" class="card-persoana-contact" aria-label="Scrie-i lui ${esc(m.nume)}">${MAIL_ICON}</a>` : '',
+    m.telefon ? `<a href="tel:${esc(m.telefon)}" class="card-persoana-contact" aria-label="Sună-l pe ${esc(m.nume)}">${PHONE_ICON}</a>` : ''
   ].filter(Boolean).join('');
 
   return `
-    <div class="team-card">
+    <div class="card-persoana">
       <img src="${esc(m.poza)}" alt="${esc(m.nume)}" loading="lazy" />
-      <div class="team-card-text">
+      <div class="card-persoana-text">
         <h3>${esc(m.nume)}</h3>
         <p>${esc(m.rol)}</p>
-        ${contacte ? `<div class="contact-items">${contacte}</div>` : ''}
+        ${contacte ? `<div class="card-persoana-contacte">${contacte}</div>` : ''}
       </div>
     </div>`;
 }

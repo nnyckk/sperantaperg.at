@@ -436,6 +436,14 @@
   .nav-mobile-bar {
     display: flex;
   }
+  /* Pe telefon/tableta bara are mereu inaltimea mica (4em), fara efectul
+     de micsorare la scroll: cand urcai inapoi sus, bara crestea la loc si
+     se vedea un salt. Clasa .scrolled (navigation.js) nu mai schimba nimic. */
+  .nav-mobile-bar,
+  .nav-hamburger-slot {
+    height: 4em;
+    transition: none;
+  }
 }
 
 @media (max-width: 600px) {
