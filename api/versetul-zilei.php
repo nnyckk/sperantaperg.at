@@ -152,7 +152,7 @@ $raspuns = [
     'referinta'    => $referinta,
     'text'         => $text,
     'versiune'     => $BIBLE_COM_AB,
-    'copyright'    => 'Traducerea Dumitru Cornilescu',
+    'copyright'    => '', // fara atribuire afisata sub verset (gol = ascuns)
     'link'         => $bibleCom . rawurlencode($cache['passage_id']) . '.' . $BIBLE_COM_AB,
     'link_capitol' => $bibleCom . $carte . '.' . $cap . '.' . $BIBLE_COM_AB,
 ];

@@ -77,11 +77,11 @@
 .email-pastor svg {
   width: 26px;
   height: 26px;
-  fill: var(--small-text-color-light);
-  transition: fill 0.25s ease;
+  color: var(--small-text-color-light);
+  transition: color 0.25s ease;
 }
 .email-pastor:hover svg {
-  fill: var(--white-text-color);
+  color: var(--white-text-color);
 }
 
 /* ===========

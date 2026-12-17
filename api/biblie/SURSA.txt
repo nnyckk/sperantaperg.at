@@ -2,7 +2,7 @@ Biblia Cornilescu (VDC), cate un fisier pe carte, cu codurile USFM ale
 YouVersion (GEN, PSA, JHN ...): { "nume": "Ioan", "capitole": [[v1, v2, ...], ...] }.
 
 Sursa: https://github.com/thiagobodruk/bible (json/ro_vdc.json), curatat:
-spatii inainte de semne de punctuatie scoase, ghilimelele „..." -> „...”,
+spatii inainte de semne de punctuatie si inainte de ” scoase, ghilimelele „..." -> „...”,
 s/t cu sedila -> ș/ț, „Psalmul" -> „Psalmii", doua titluri lipite de
 versete scoase (Geneza 11:9, Apocalipsa 22:21).
 

@@ -17,6 +17,10 @@ DirectoryIndex index.html
 RewriteRule ^articol\.html$ stiri/articol.php [L,QSA]
 RewriteRule ^articol/?$ stiri/articol.php [L,QSA]
 
+# Poza de distribuire a unui articol, cu adresa de .jpg obisnuita
+# (/stiri/og/4-123.jpg), pentru WhatsApp/Facebook; o face og-image.php
+RewriteRule ^stiri/og/([0-9]+)-([0-9]+)\.jpg$ stiri/og-image.php?id=$1&v=$2 [L]
+
 # Needed because the /stiri folder exists: the generic rule below skips real
 # directories (!-d), which would break the news page.
 RewriteRule ^stiri/?$ stiri.html [L]
@@ -51,4 +55,10 @@ RewriteRule ^([a-zA-Z0-9_-]+)/?$ $1.html [L]
   <FilesMatch "\.(js|JS)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
+
+  # Service worker-ul aplicatiei: fara cache, ca telefoanele sa ia mereu
+  # varianta noua (altfel ar ramane un an pe cea veche, ca restul .js)
+  <Files "sw.js">
+    Header set Cache-Control "no-cache"
+  </Files>
 </IfModule>

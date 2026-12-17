@@ -54,7 +54,8 @@
     "rezumat": "Copiii de la școala duminicală au ieșit din nou în afara bisericii, la al patrulea picnic de acest fel. Joacă, lecții biblice și multă bucurie au marcat o zi pe care copiii și învățătoarele o vor ține minte.",
     "text": "<p>Încă de la început, copiii au fost entuziasmați de faptul că se vor întâlni cu învățătoarele lor și în afara bisericii. Aceasta nu a fost prima ieșire de acest gen, <strong>este al patrulea an</strong> în care Școala Duminicală organizează astfel de activități cu cei mici. Unul dintre motivele pentru care ele au loc este apropierea de copii și relaționarea cât mai strânsă cu ei, însă întâlnirile, chiar și în afara bisericii, au ca punct central <strong>învățătura spirituală</strong>, pe care echipa dorește, cu ajutorul lui Dumnezeu, să o implementeze în viața lor.</p><p>Unul dintre cele mai frumoase momente ale zilei a fost activitatea de la început, în care copiilor li s-a explicat procesul de formare și dezvoltare al fluturelui, printr-o povestire bazată pe un adevăr biblic: omul se uită la ceea ce vede cu ochii, dar Dumnezeu este Cel care se uită la inima noastră.</p><blockquote><p>„Omul se uită la ceea ce este înaintea ochilor, dar Domnul se uită la inimă.\"</p><p><strong> 1 Samuel 16:7</strong></p></blockquote><p>Acest verset a fost folosit pentru a le arăta copiilor că <strong>fiecare dintre ei a fost creat de Dumnezeu, cu un scop</strong>, și că toți sunt importanți și iubiți de El. La final, fiecare copil a primit un balon pe care a putut scrie o rugăciune, iar acesta „s-a înălțat la cer\", iar noi credem ca Dumnezeu ascultă rugăciunea.</p><p>Pregătirea picnicului a început cu o lună înainte de eveniment. Au existat întâlniri în care echipa a stabilit tema și programul, urmate de altele în care planurile au fost puse în practică. Cadourile și diplomele oferite copiilor au fost realizate tot de învățătoarele Școlii Duminicale, cu multă implicare și entuziasm. Toate activitățile au fost gândite și din punct de vedere spiritual, scopul fiecăreia fiind acela de a implementa în viața copiilor adevărul biblic că au fost creați cu un scop.</p><p>A fost o plăcere ca timpul petrecut cu copiii să aibă loc și în afara grupei, fără presiunea timpului, ceea ce a permis pregătirea unor activități imposibil de făcut în sala obișnuită. A fost <strong>un timp binecuvântat</strong>, iar experiența va rămâne o amintire frumoasă atât pentru învățătoare, cât și pentru copii. Mesajul transmis către alte biserici sau școli duminicale care nu au încercat încă astfel de ieșiri este simplu: <strong>merită încercat</strong>, este o experiență minunată, cu un impact pozitiv asupra copiilor, care vor fi cu siguranță entuziasmați și plăcut impresionați.</p>",
     "nou": false,
-    "link": "#"
+    "link": "#",
+    "departament": "kids"
   },
   {
     "id": 3,
@@ -66,9 +67,10 @@
     "poza": "/assets/img/stiri/id03/cover01.webp",
     "poze": [],
     "rezumat": "Întâlnirile de tineret reîncep la Biserica Speranța Perg. Te așteptăm pe 18 septembrie, de la ora 19:00, având ca temă „Dezvoltare personală și viziune”.",
-    "text": "<p>După o vacanță plină de experiențe, <strong>ne revedem la seara de tineret!</strong></p><p>Vineri, <strong>18 septembrie, de la ora 19:00</strong>, dăm startul unui nou an de întâlniri, iar anul acesta ne vom concentra pe tema <strong>„Dezvoltare personală și viziune”</strong>.</p><p>Prima seară va fi una relaxată, în care ne vom revedea, vom povesti și vom împărtăși <strong>despre experiențele pe care le-am avut în vacanță</strong>. Ne dorim să fie un timp în care fiecare să se simtă binevenit, să poată vorbi deschis și să se bucure de părtășia cu ceilalți.</p><p>Iar pentru că o seară bună nu se termină fără ceva bun de mâncat, <strong>la final ne așteaptă gustări și un timp de părtășie</strong>.</p><p><strong>Vineri, 18 septembrie</strong> | <strong>Ora 19:00</strong> | <strong>Biserica Speranța Perg</strong><br> <a href='https://sperantaperg.at/hopeyouth' target='_blank' rel='noopener noreferrer'>▶ Descoperă mai multe despre întâlnirile HopeYouth Perg</a></p>",
+    "text": "<p>După o vacanță plină de experiențe, <strong>ne revedem la seara de tineret!</strong></p><p>Vineri, <strong>18 septembrie, de la ora 19:00</strong>, dăm startul unui nou an de întâlniri, iar anul acesta ne vom concentra pe tema <strong>„Dezvoltare personală și viziune”</strong>.</p><p>Prima seară va fi una relaxată, în care ne vom revedea, vom povesti și vom împărtăși <strong>despre experiențele pe care le-am avut în vacanță</strong>. Ne dorim să fie un timp în care fiecare să se simtă binevenit, să poată vorbi deschis și să se bucure de părtășia cu ceilalți.</p><p>Iar pentru că o seară bună nu se termină fără ceva bun de mâncat, <strong>la final ne așteaptă gustări și un timp de părtășie</strong>.</p><p><strong>Vineri, 18 septembrie</strong> | <strong>Ora 19:00</strong> | <strong>Biserica Speranța Perg</strong></p>",
     "nou": false,
-    "link": "#"
+    "link": "#",
+    "departament": "hopeyouth"
   },
   {
     "id": 4,
@@ -96,6 +98,11 @@
     "rezumat": "Duminică, 20 decembrie, de la ora 18:00, vă invităm la Seara de Colinde de la Biserica Speranța Perg, cu colinde și poezii pregătite de tineri și copii.",
     "text": "<p>Crăciunul ne amintește în fiecare an că <strong>bucuria are un Nume: Isus.</strong> Vrem să sărbătorim împreună vestea nașterii Lui și vă invităm la o seară dedicată acestei bucurii.</p><p>Duminică, <strong>20 decembrie, de la ora 18:00</strong>, vă așteptăm la <strong>Seara de Colinde</strong> de la Biserica Speranța Perg.</p><p>Tinerii și copiii bisericii au pregătit <strong>colinde și poezii</strong> despre nașterea Domnului Isus, pe care le vor prezenta în această seară.</p><blockquote><p>„Nu vă temeți, căci vă aduc o veste bună, care va fi o mare bucurie pentru tot norodul: astăzi, în cetatea lui David, vi S-a născut un Mântuitor, care este Hristos, Domnul.”</p><p><strong> Luca 2:10-11</strong></p></blockquote><p>La final, <strong>copiii vor primi cadouri din partea bisericii</strong>, ca un mic semn al bucuriei pe care o aduce Crăciunul.</p><p>Te încurajăm să vii împreună cu familia și să inviți prieteni, vecini sau colegi. Este o seară potrivită pentru toate vârstele.</p><p><strong>Duminică, 20 decembrie</strong> | <strong>Ora 18:00</strong> | <strong>Biserica Speranța Perg</strong></p>",
     "nou": true,
-    "link": "#"
+    "link": "#",
+    "eveniment": {
+      "titlu": "Seara de Colinde",
+      "start": "2026-12-20T18:00",
+      "sfarsit": "2026-12-20T20:00"
+    }
   }
 ]

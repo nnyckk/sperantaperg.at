@@ -27,7 +27,11 @@ function pornesteAnalytics() {
 function handleCookieConsent(accepted) {
   localStorage.setItem("cookieConsent", accepted ? "accepted" : "refused");
   document.getElementById("cookie-banner").style.display = "none";
-  if (accepted) pornesteAnalytics();
+  if (accepted) {
+    pornesteAnalytics();
+    // Pentru ce mai asteapta acordul pe pagina (ex. harta de pe /sunt-nou)
+    window.dispatchEvent(new Event("cookie-acceptat"));
+  }
 }
 
 if (localStorage.getItem("cookieConsent") === "accepted") {

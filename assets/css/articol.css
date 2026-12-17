@@ -74,7 +74,208 @@ body {
 }
 .articol-hero-author svg {
   flex-shrink: 0;
-  fill: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── Distribuire (articol.js, shareHtml) ──
+   Sus in hero (fundal inchis) si la finalul articolului (fundal deschis,
+   .articol-share-deschis). Butoane ca sagetile de carusel (.btn-sageata):
+   contur subtire, colturi 0.25rem, la hover se umplu cu culoarea temei.
+   Pe telefon e doar „Distribuie”; pe calculator „Copiaza linkul” plus
+   WhatsApp si Facebook ca iconite. */
+.articol-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: 1.25em;
+}
+.articol-share[hidden] {
+  display: none;
+}
+/* Pe telefon hero-ul e deja plin (etichete, titlu, autor): butoanele de
+   sus dispar, raman cele de la finalul articolului */
+@media (max-width: 600px) {
+  .articol-hero .articol-share {
+    display: none;
+  }
+}
+.articol-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  height: 2.6rem;
+  min-width: 2.6rem;
+  padding: 0 0.75rem;
+  border-radius: 0.25rem;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.articol-share-btn svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+}
+@media (hover: hover) {
+  .articol-share-btn:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+}
+.articol-share-btn:active {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #fff;
+}
+/* Dupa „Copiaza linkul”: bifa si „Link copiat”, in culoarea temei */
+.articol-share-btn.copiat {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Finalul articolului, pe fundal deschis */
+.articol-share-final {
+  margin-top: 2em;
+  padding: 1.5em;
+  border-radius: 0.5em;
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+}
+.articol-share-final p {
+  font-weight: 700;
+  color: var(--dark-text-color);
+}
+.articol-share-final .articol-share {
+  margin-top: 0.9em;
+}
+.articol-share-deschis .articol-share-btn {
+  background-color: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.18);
+  color: var(--dark-text-color);
+}
+@media (hover: hover) {
+  .articol-share-deschis .articol-share-btn:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+}
+.articol-share-deschis .articol-share-btn:active {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #fff;
+}
+.articol-share-deschis .articol-share-btn.copiat {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ── Eveniment: data, ora, locul si „Adauga in calendar” (articol.js,
+   evenimentHtml). Card alb la inceputul textului, ca cardul de distribuire,
+   cu o bara in culoarea temei in stanga. */
+.articol-eveniment {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25em 2em;
+  margin-bottom: 2.5em;
+  padding: 1.5em;
+  border-radius: 0.5em;
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  border-left: 4px solid var(--accent);
+}
+.articol-eveniment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  color: var(--dark-text-color);
+}
+.articol-eveniment-info strong {
+  font-size: var(--fs-h6);
+  font-weight: 700;
+  margin-bottom: 0.2em;
+}
+.articol-eveniment-info span {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--small-text-color-light);
+}
+.articol-eveniment-info svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.articol-eveniment-butoane {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6em;
+}
+.articol-calendar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.articol-calendar-btn svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* ── Pasul urmator, in cardul de la final (articol.js, pasulUrmatorHtml) ──
+   Sub butoanele de distribuire, despartit de o linie fina: textul sus,
+   pe calculator butonul in dreapta; pe telefon dedesubt, pe toata latimea, in culoarea departamentului
+   (.btn-kids verde, .btn-hopeyouth portocaliu, .btn-donatie rosu). */
+.articol-pas-urmator {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+  margin-top: 1.5em;
+  padding-top: 1.5em;
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
+}
+/* Pe calculator: textul in stanga, butonul in dreapta, pe acelasi rand */
+.articol-pas-urmator {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.articol-pas-urmator .btn {
+  display: inline-block;
+  flex-shrink: 0;
+  text-align: center;
+}
+/* Pe toata latimea doar pe telefon */
+@media (max-width: 600px) {
+  .articol-pas-urmator {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .articol-pas-urmator .btn {
+    display: block;
+    width: 100%;
+  }
+}
+/* Butonul spre /hopeyouth, in portocaliul lor (ca .btn-kids din layout.css) */
+.btn-hopeyouth {
+  --accent: var(--second-accent-color);
+  --accent-hover: var(--second-accent-color-hover);
 }
 
 /* ── Body layout ── */
@@ -184,7 +385,7 @@ body {
   text-transform: uppercase;
 }
 .galerie-count-badge svg {
-  fill: #fff;
+  color: #fff;
   flex-shrink: 0;
 }
 .galerie-open-btn {
@@ -382,7 +583,7 @@ body {
   color: var(--small-text-color-light);
 }
 .articol-author-tag svg {
-  fill: var(--small-text-color-light);
+  color: var(--small-text-color-light);
   flex-shrink: 0;
 }
 

@@ -21,9 +21,14 @@
   margin-bottom: 0.5em;
 }
 .service-times .service-times-subtitle {
-  font-size: var(--fs-h4);
-  line-height: var(--lh-heading-small);
   margin-bottom: 0.3em;
+}
+/* Aceeasi marime ca „Cum poti darui” de pe /daruieste (24px pe telefon,
+   36px pe calculator) */
+.service-times .service-times-subtitle h2 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-heading-small);
+  font-weight: 700;
 }
 .service-times-grid-item {
   grid-template-columns: repeat(9, 1fr);
@@ -122,16 +127,16 @@
 }
 
 .icon-cf-orange { background: hsla(23, 79%, 57%, 0.18); }
-.icon-cf-orange svg { fill: var(--second-accent-color); }
+.icon-cf-orange svg { color: var(--second-accent-color); }
 
 .icon-cf-blue { background: hsla(204, 54%, 48%, 0.18); }
-.icon-cf-blue svg { fill: var(--first-accent-color); }
+.icon-cf-blue svg { color: var(--first-accent-color); }
 
 .icon-cf-purple { background: hsla(270, 50%, 65%, 0.18); }
-.icon-cf-purple svg { fill: var(--fourth-accent-color); }
+.icon-cf-purple svg { color: var(--fourth-accent-color); }
 
 .icon-cf-green { background: hsla(130, 52%, 58%, 0.18); }
-.icon-cf-green svg { fill: var(--third-accent-color); }
+.icon-cf-green svg { color: var(--third-accent-color); }
 
 @media (max-width: 1024px) {
   .ce-facem-grid {
@@ -143,130 +148,6 @@
   .ce-facem-grid {
     grid-template-columns: 1fr;
   }
-}
-
-/* ==================
-    Gallery Carousel
-   ==================*/
-
-/* Gallery Wrapper - Grid Layout */
-.gallery-wrapper {
-  display: grid;
-  grid-template-columns: 30% 1fr;
-  align-items: center;
-  gap: 2rem;
-  max-width: 1200px;
-  width: 88%;
-  margin: 0 auto;
-}
-
-.gallery-title-section h2 {
-  text-align: left;
-  margin-bottom: 0;
-  font-size: var(--fs-h2);
-  line-height: var(--lh-heading-small);
-  font-weight: 700;
-}
-
-/* Carousel Section (70%) */
-.gallery-carousel-section {
-  position: relative;
-}
-
-/* Carousel Container */
-.carousel-container {
-  position: relative;
-  width: 100%;
-  margin-left: 0;
-}
-
-.carousel-wrapper {
-  overflow: hidden;
-  width: 100%;
-  border-radius: 0.5rem;
-}
-
-/* Carousel Track */
-.carousel-track {
-  display: flex;
-  transition: transform 0.5s ease-in-out;
-  padding: 0;
-}
-
-.carousel-track.no-transition {
-  transition: none;
-}
-
-/* Carousel Slide */
-.carousel-slide {
-  flex: 0 0 48%;
-  padding: 0 0.5rem;
-}
-
-.carousel-slide:first-child {
-  padding-left: 0;
-}
-
-.carousel-slide img {
-  width: 100%;
-  height: 500px;
-  object-fit: cover;
-  border-radius: 0.5rem;
-  display: block;
-  box-shadow: none;
-}
-
-/* Navigation Controls Container */
-.carousel-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 2rem;
-  gap: 1rem;
-}
-
-/* Dots Indicators */
-.carousel-dots {
-  display: flex;
-  gap: 0.5rem;
-  flex: 1;
-  justify-content: center;
-}
-
-.carousel-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.3);
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.carousel-dot.active {
-  background-color: var(--second-accent-color);
-  width: 24px;
-  border-radius: 5px;
-}
-
-.carousel-dot:hover {
-  background-color: var(--second-accent-color-hover);
-}
-
-/* Navigation Buttons */
-.carousel-nav-buttons {
-  display: flex;
-  gap: 0.6em;
-}
-
-/* Sagetile sunt .btn-sageata (layout.css), in culoarea temei. Aici doar
-   apasarea: le inchide in nuanta mai inchisa a temei. */
-.carousel-nav-buttons {
-  --sageata-apasat: var(--accent-hover);
-}
-.carousel-nav-buttons .btn-sageata {
-  display: inline-flex;
-  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.08s ease;
 }
 
 /* ==================
@@ -293,32 +174,6 @@
 
   .leader-wrapper {
     max-width: 100%;
-  }
-
-  .gallery-title-section h2 {
-    font-size: var(--fs-h2);
-  }
-  .gallery-wrapper {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  /* Larger touch target on mobile */
-  .carousel-nav-buttons .btn-sageata {
-    width: 4rem;
-    height: 3rem;
-  }
-
-  .carousel-slide {
-    flex: 0 0 90%;
-  }
-
-  .carousel-slide img {
-    height: 650px;
-  }
-  .carousel-dot {
-    width: 12px;
-    height: 12px;
   }
 }
 
@@ -354,31 +209,5 @@
 
   .leader-wrapper {
     gap: 1.75rem;
-  }
-
-  .carousel-slide {
-    flex: 0 0 90%;
-    padding: 0 0.3rem;
-  }
-
-  .carousel-slide img {
-    height: 380px;
-  }
-
-  .carousel-dot {
-    width: 8px;
-    height: 8px;
-  }
-
-  .carousel-dot.active {
-    width: 20px;
-  }
-
-  .carousel-nav-buttons {
-    gap: 0.5rem;
-  }
-
-  .carousel-dots {
-    gap: 0.4rem;
   }
 }

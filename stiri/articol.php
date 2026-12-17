@@ -19,7 +19,10 @@ $CATEGORII = [
 // Defaults, also used when the id is missing or the article doesn't exist.
 $ogTitle = 'Articol - Biserica Speranța Perg';
 $ogDesc  = 'Noutăți și articole de la Biserica Speranța Perg.';
-$ogImage = $SITE . '/assets/icons/sperantaperglogo.webp';
+$ogImage = $SITE . '/web-app-manifest-512x512.png';
+$ogImgW  = 512;
+$ogImgH  = 512;
+$ogImgT  = 'image/png';
 $ogUrl   = $SITE . '/articol.html';
 $art     = null;
 
@@ -48,7 +51,13 @@ if ($art) {
             if (is_file($card)) { $srcPath = $card; break; }
         }
         $stamp   = is_file($srcPath) ? crc32(basename($srcPath) . filemtime($srcPath)) : 0;
-        $ogImage = $SITE . '/stiri/og-image.php?id=' . $id . '&v=' . $stamp;
+        // A plain .jpg address (rewritten to og-image.php in .htaccess):
+        // WhatsApp shows the big preview more reliably for a normal image URL
+        // than for a .php?query one.
+        $ogImage = $SITE . '/stiri/og/' . $id . '-' . $stamp . '.jpg';
+        $ogImgW  = 1200;
+        $ogImgH  = 630;
+        $ogImgT  = 'image/jpeg';
     }
 }
 
@@ -73,8 +82,10 @@ $meta = "\n"
     . '    <meta property="og:title" content="' . e($ogTitle) . '" />' . "\n"
     . '    <meta property="og:description" content="' . e($ogDescClean) . '" />' . "\n"
     . '    <meta property="og:image" content="' . e($ogImage) . '" />' . "\n"
-    . '    <meta property="og:image:width" content="1200" />' . "\n"
-    . '    <meta property="og:image:height" content="630" />' . "\n"
+    . '    <meta property="og:image:secure_url" content="' . e($ogImage) . '" />' . "\n"
+    . '    <meta property="og:image:type" content="' . $ogImgT . '" />' . "\n"
+    . '    <meta property="og:image:width" content="' . $ogImgW . '" />' . "\n"
+    . '    <meta property="og:image:height" content="' . $ogImgH . '" />' . "\n"
     . '    <meta property="og:image:alt" content="' . e($ogTitle) . '" />' . "\n"
     . '    <meta name="twitter:card" content="summary_large_image" />' . "\n"
     . '    <meta name="twitter:title" content="' . e($ogTitle) . '" />' . "\n"

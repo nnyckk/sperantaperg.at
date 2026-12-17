@@ -24,15 +24,87 @@
   margin-bottom: 0.4em;
   display: block;
 }
-.container-buttons-group p {
-  line-height: var(--lh-heading-small);
-  font-size: var(--fs-h3);
-  font-weight: 700;
-  margin-bottom: 0.5em;
+@media (min-width: 1026px) {
+  .welcome .container-item-wrapper {
+    gap: 4em;
+  }
 }
+
+/* „Cum poti darui”: doua carduri albe pe fundalul deschis, in limbajul
+   cardurilor de stiri de pe prima pagina (contur subtire, colturi 0.5em),
+   cu iconita in rosul donatiilor */
+.moduri-daruire {
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 1em;
+}
+.moduri-daruire-titlu {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-heading-small);
+  font-weight: 700;
+}
+.mod-daruire {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1em;
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0.5em;
+  padding: 1.5em;
+}
+.mod-daruire-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75em;
+  background: hsla(5, 71%, 54%, 0.12);
+  color: var(--donation-color);
+}
+.mod-daruire-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.mod-daruire-text h4 {
+  font-size: var(--fs-h6);
+  font-weight: 700;
+  margin-bottom: 0.3em;
+}
+.mod-daruire-text p {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--small-text-color-light);
+}
+.mod-daruire-text .btn {
+  display: inline-block;
+  margin-top: 1em;
+}
+.mod-daruire-sigur {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 0.75em;
+  font-size: var(--fs-small);
+  color: var(--small-text-color-light);
+}
+.mod-daruire-sigur svg {
+  width: 14px;
+  height: 14px;
+}
+.mod-daruire-adresa {
+  display: block;
+  margin-top: 0.5em;
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+/* „Implica-te” si „Vezi mai multe” stau unul langa altul si pe telefon;
+   trec unul sub altul doar daca nu incap deloc */
 .buttons-group {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   text-align: center;
   gap: 1em;
 }
@@ -51,6 +123,36 @@
     Neighbour
    =========== */
 /* Butonul „Vezi mai multe” e .btn-transparent (layout.css). */
+
+/* Cele trei actiuni: iconita de locatie (rosul donatiilor), localitatea
+   ca titlu mic, textul dedesubt */
+.impact-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  margin: 1.75em 0 0.5em;
+}
+.impact-loc {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9em;
+}
+.impact-loc svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-top: 0.1em;
+  color: var(--donation-color);
+}
+.impact-loc h3 {
+  font-size: var(--fs-h6);
+  font-weight: 700;
+  margin-bottom: 0.3em;
+}
+.impact-loc p {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
 .neighbour-grid-item {
   grid-template-columns: repeat(10, 1fr);
   grid-template-rows: repeat(11, 1fr);
@@ -90,10 +192,13 @@
 /* ===========
     Oportunity
    =========== */
+/* Titlu „Main”, ca „De ce e important sa daruim?” (--fs-main, layout.css) */
 .oportunity .oportunity-title {
-  font-size: var(--fs-h4);
-  line-height: var(--lh-heading);
   margin-bottom: 1em;
+}
+.oportunity .oportunity-title h2 {
+  font-size: var(--fs-main);
+  line-height: var(--lh-heading-small);
 }
 .oportunity-grid {
   display: grid;
@@ -110,10 +215,11 @@
   padding: 1.75em 1.25em;
 }
 
+/* Iconita intr-un patrat cu colturi rotunjite (nu cerc) */
 .oportunity-icon {
   width: 100px;
   height: 100px;
-  border-radius: 50%;
+  border-radius: 1em;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -124,11 +230,22 @@
 .oportunity-icon svg {
   width: 56px;
   height: 56px;
-  fill: var(--donation-color);
+  color: var(--donation-color);
 }
 
 .oportunity-grid .card-transparent h3 {
   font-size: var(--fs-h6);
+}
+
+/* Butoanele de sub carduri (cardurile raman doar informative):
+   „Doneaza online” plin (cel important) si „Implica-te” doar cu contur,
+   in rosul donatiilor */
+.oportunity-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1em;
+  margin-top: 2.5em;
 }
 
 @media (max-width: 1025px) {
@@ -142,11 +259,18 @@
     flex-direction: row;
     text-align: left;
   }
+  .oportunity-cta {
+    justify-content: flex-start;
+  }
 }
 
 @media (max-width: 600px) {
-  .buttons-group {
-    flex-direction: column;
-    align-items: flex-start;
+  .mod-daruire {
+    padding: 1.25em 1em;
+  }
+  /* Putin mai inguste pe telefon, ca sa incapa amandoua pe un rand */
+  .buttons-group .btn {
+    padding-left: calc(1rem - 1px);
+    padding-right: calc(1rem - 1px);
   }
 }

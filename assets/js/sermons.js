@@ -38,7 +38,7 @@
 
   if (track && prevBtn && nextBtn) {
     function stepSize() {
-      var card = track.querySelector(".sermon-card");
+      var card = cardsVizibile()[0]; // nu unul ascuns (latime 0)
       if (!card) return track.clientWidth;
       var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 16;
       return card.getBoundingClientRect().width + gap;
@@ -48,21 +48,29 @@
       return track.scrollWidth - track.clientWidth;
     }
 
-    // Wrap around at the ends
+    // Fara bucla: la capete sageata respectiva se dezactiveaza (gri, din
+    // layout.css), ca la stiri. Starea se reface la fiecare derulare (si cu
+    // degetul), la redimensionare si dupa ce vin predicile de la YouTube.
+    function cardsVizibile() {
+      return Array.prototype.filter.call(track.querySelectorAll(".sermon-card"), function (c) {
+        return !c.hidden;
+      });
+    }
+    function stareSageti() {
+      prevBtn.disabled = track.scrollLeft <= 1;
+      nextBtn.disabled = track.scrollLeft >= maxScroll() - 1;
+    }
+    window.stareSagetiPredici = stareSageti;
+
     nextBtn.addEventListener("click", function () {
-      if (track.scrollLeft >= maxScroll() - 1) {
-        track.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        track.scrollBy({ left: stepSize(), behavior: "smooth" });
-      }
+      track.scrollBy({ left: stepSize(), behavior: "smooth" });
     });
     prevBtn.addEventListener("click", function () {
-      if (track.scrollLeft <= 1) {
-        track.scrollTo({ left: maxScroll(), behavior: "smooth" });
-      } else {
-        track.scrollBy({ left: -stepSize(), behavior: "smooth" });
-      }
+      track.scrollBy({ left: -stepSize(), behavior: "smooth" });
     });
+    track.addEventListener("scroll", stareSageti, { passive: true });
+    window.addEventListener("resize", stareSageti);
+    stareSageti();
   }
 
   // Live countdown. Services run Sunday at data-service-times in data-timezone.
@@ -216,6 +224,12 @@
   function populateFromYouTube(videos) {
     if (!videos || !videos.length) return;
 
+    // Au venit videoclipuri reale: abia acum apare butonul de play pe poze.
+    // Pana atunci (sau daca YouTube nu raspunde) sectiunea are .fara-video si
+    // pe thumbnail-ul „Video indisponibil” nu se vede niciun play (index.css).
+    var sectiune = document.querySelector(".sermon.fara-video");
+    if (sectiune) sectiune.classList.remove("fara-video");
+
     // First video carries live:true when a broadcast is running right now.
     // Trust it only while the local service window is open: right after the
     // window closes the server cache can still say live for up to a minute,
@@ -260,6 +274,7 @@
       var date = card.querySelector(".sermon-card-date");
       if (date) date.textContent = formatDateRo(v.date);
     });
+    if (window.stareSagetiPredici) window.stareSagetiPredici();
   }
 
   // Fetch the sermon list from the proxy. Returns a promise resolving to

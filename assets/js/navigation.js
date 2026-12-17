@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll(".dropdown-title").forEach((title) => {
     const arrow = document.createElement("span");
     arrow.className = "nav-dropdown-arrow";
-    arrow.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="currentColor"><path d="M480-344 240-584l56.35-56.35L480-457.35l183.65-183 56.35 56.35L480-344Z"/></svg>`;
+    arrow.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
     title.appendChild(arrow);
   });
 

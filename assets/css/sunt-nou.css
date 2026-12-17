@@ -79,9 +79,12 @@
 /* =============
     Visit Times
    ============= */
-.service-times .service-times-subtitle {
-  font-size: var(--fs-h4);
+/* Aceeasi marime ca „Cum poti darui” de pe /daruieste (24px pe telefon,
+   36px pe calculator) */
+.service-times .service-times-subtitle h2 {
+  font-size: var(--fs-h3);
   line-height: var(--lh-heading-small);
+  font-weight: 700;
 }
 .container-buttons-group {
   align-items: center !important;

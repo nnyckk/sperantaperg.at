@@ -43,8 +43,8 @@ section.big-container {
   justify-content: center;
   align-items: center;
 
-  /* Nu mai ocupa tot ecranul: sub el trebuie sa se vada noutatile
-     (assets/js/index-stiri.js) fara scroll. */
+  /* Nu ocupa tot ecranul: sub el se vede inceputul primei sectiuni
+     („Esti liber weekendul acesta?”), ca sa fie clar ca pagina continua. */
   min-height: 60vh;
   width: 100%;
 
@@ -53,8 +53,26 @@ section.big-container {
 }
 @media (max-width: 600px) {
   .hero {
-    min-height: 55vh;
+    min-height: 70vh;
   }
+}
+/* Pe calculator: hero mai inalt (70% din ecran) si textul mai jos. Meniul
+   e transparent peste poza, deci centrul vizibil e sub el: mai mult spatiu
+   sus decat jos (in loc de 6.25em si 6.25em, din .big-container) coboara
+   textul cu 6em. */
+@media (min-width: 1026px) {
+  .hero {
+    min-height: 70vh;
+    padding-top: 15.25em;
+    padding-bottom: 3.25em;
+  }
+}
+/* Butonul „Sunt nou”: .btn e un <a> inline, deci padding-ul lui de sus si
+   de jos nu intra in inaltimea randului: butonul iesea cu ~14px din hero-ul
+   calculat (se vedea pe telefon, unde textul sta jos). inline-block il
+   face sa-si ocupe toata inaltimea. */
+.hero .hero-btn {
+  display: inline-block;
 }
 /* Telefon si tableta: aici bara de sus (.nav-mobile-bar, nav_footer.css) e
    fixa, inchisa la culoare si mereu inalta de 4em, deci ar acoperi partea
@@ -77,10 +95,9 @@ section.big-container {
 @media (max-width: 600px) {
   .hero {
     text-align: left;
-    /* Pana acum nu s-a aplicat (castiga .big-container din layout.css,
-       care centreaza): textul a ramas la mijloc. Scoate comentariul daca
-       il vrei jos.
-    justify-content: flex-end; */
+    /* Textul sta jos, ca pe celelalte pagini; sub el ramane padding-ul
+       hero-ului pe telefon (3em, din layout.css). */
+    justify-content: flex-end;
   }
   .hero-title,
   .hero-subtitle {
@@ -107,9 +124,14 @@ section.big-container {
   margin-bottom: 0.5em;
 }
 .service-times .service-times-subtitle {
-  font-size: var(--fs-h4);
-  line-height: var(--lh-heading-small);
   margin-bottom: 0.3em;
+}
+/* Aceeasi marime ca „Cum poti darui” de pe /daruieste (24px pe telefon,
+   36px pe calculator) */
+.service-times .service-times-subtitle h2 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-heading-small);
+  font-weight: 700;
 }
 .service-times-grid-item {
   grid-template-columns: repeat(9, 1fr);
@@ -143,6 +165,78 @@ section.big-container {
 /* =========
     Welcome
    ========= */
+/* Pe calculator poza sta in stanga si textul in dreapta (in HTML ordinea
+   e text, poza). Pe tableta si telefon coloanele se aseaza una sub alta
+   (layout.css, max-width 1025px) si ordinea ramane: intai textul. */
+@media (min-width: 1026px) {
+  .welcome .container-item-wrapper {
+    flex-direction: row-reverse;
+  }
+}
+
+/* ===================
+    Banner „Daruieste”
+   =================== */
+/* Banda alba pe toata latimea, intre predici si footer (ambele inchise).
+   Pe calculator doua coloane: textul in stanga, butoanele centrate in
+   coloana din dreapta; pe tableta si telefon unul sub altul. */
+section.banner-daruieste {
+  background-color: #fff;
+  color: var(--dark-text-color);
+}
+.banner-daruieste-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2em 4em;
+}
+.banner-daruieste-text .small-text-light {
+  margin-bottom: 0.5em;
+}
+.banner-daruieste-text .paragraph {
+  margin: 0.75em 0 0;
+  max-width: 38em;
+}
+/* Versetul: mic, sub o linie fina, referinta in culoarea de accent ca la
+   „Versetul zilei” */
+.banner-daruieste-verset {
+  margin: 1.5em 0 0;
+  padding-top: 1.25em;
+  max-width: 38em;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+.banner-daruieste-verset p {
+  margin: 0;
+  font-style: italic;
+  color: var(--small-text-color-light);
+}
+.banner-daruieste-verset footer {
+  margin-top: 0.35em;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--first-accent-color);
+}
+/* Butoanele unul langa altul, ca perechea „Implica-te” / „Vezi mai multe”
+   de pe /daruieste (.buttons-group), in mijlocul coloanei lor; si pe
+   telefon. Pe un ecran foarte ingust, al doilea trece singur dedesubt. */
+.banner-daruieste-butoane {
+  justify-self: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+}
+.banner-daruieste-butoane .btn {
+  display: inline-block;
+  text-align: center;
+}
+@media (max-width: 1025px) {
+  .banner-daruieste-card {
+    grid-template-columns: 1fr;
+  }
+  .banner-daruieste-butoane {
+    justify-self: start;
+  }
+}
 
 /* =============
     Departments
@@ -321,6 +415,13 @@ section.big-container {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: rgba(255, 255, 255, 0.75);
+}
+
+/* Fara videoclipuri (YouTube nu a raspuns inca sau deloc): pe pozele
+   „Video indisponibil” nu apare butonul de play. sermons.js scoate
+   .fara-video cand primeste lista de mesaje. */
+.sermon.fara-video .sermon-play-icon {
+  display: none;
 }
 
 /* --- Main player (YouTube link) --- */
@@ -676,11 +777,11 @@ section.big-container {
    titlu si data; aceeasi latime, acelasi pas, aceleasi sageti. Doar
    culorile sunt intoarse, pentru ca sectiunea e pe fundal deschis. */
 /* Latimea cardurilor: --vizibile carduri intregi plus 0.3 din urmatorul,
-   ca sa se vada ca randul continua. La capat, un spatiu gol de 0.3 card
-   (::after) lasa ultimul card sa se aseze tot la stanga, deci in stanga
-   nu apare niciodata un card taiat. (260px pe calculator, ca la predici.) */
+   ca sa se vada ca randul continua. La capat, ultimul card se lipeste de
+   marginea din dreapta (fara spatiu gol dupa el); atunci in stanga se vede
+   doar o bucata din cardul dinainte. */
 .index-stiri-track {
-  --vizibile: 4;
+  --vizibile: 3;
   --gap: 1em;
   --card: calc((100% - var(--vizibile) * var(--gap)) / (var(--vizibile) + 0.3));
   display: flex;
@@ -700,10 +801,6 @@ section.big-container {
 }
 .index-stiri-track::-webkit-scrollbar {
   display: none;
-}
-.index-stiri-track::after {
-  content: "";
-  flex: 0 0 calc(var(--card) * 0.3);
 }
 .index-stiri-arrows[hidden] {
   display: none;
@@ -931,6 +1028,19 @@ section.big-container {
      paginii ramane a browserului */
   touch-action: pan-y;
   overflow: clip;
+}
+/* Fundal: linii drepte, discrete, in culoarea de accent, care pornesc
+   ca niste raze dintr-un punct deasupra versetului (lumina de sus),
+   doar in spatele versetului (pe scena, nu pe toata sectiunea): nu ajung
+   nici la antet, nici la linia de la „Citeste capitolul”. Ocupa toata
+   latimea scenei si se sting lin doar in marginile ei (doua masti in SVG:
+   15% stanga/dreapta, 25% sus/jos). Scena nu se misca la schimbarea
+   zilei (aluneca doar versetul), deci nici fundalul. */
+.versetul-zilei-scena {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300' preserveAspectRatio='none'><defs><linearGradient id='h'><stop offset='0' stop-color='white' stop-opacity='0'/><stop offset='.15' stop-color='white'/><stop offset='.85' stop-color='white'/><stop offset='1' stop-color='white' stop-opacity='0'/></linearGradient><linearGradient id='v' x2='0' y2='1'><stop offset='0' stop-color='white' stop-opacity='0'/><stop offset='.25' stop-color='white'/><stop offset='.75' stop-color='white'/><stop offset='1' stop-color='white' stop-opacity='0'/></linearGradient><mask id='mh'><rect width='1000' height='300' fill='url(%23h)'/></mask><mask id='mv'><rect width='1000' height='300' fill='url(%23v)'/></mask></defs><g mask='url(%23mh)'><g mask='url(%23mv)' fill='none' stroke='%233888bd' stroke-opacity='.2' stroke-width='1'><path vector-effect='non-scaling-stroke' d='M500 -350 L-700 650'/><path vector-effect='non-scaling-stroke' d='M500 -350 L-500 650'/><path vector-effect='non-scaling-stroke' d='M500 -350 L-300 650'/><path vector-effect='non-scaling-stroke' d='M500 -350 L-100 650'/><path vector-effect='non-scaling-stroke' d='M500 -350 L100 650'/><path vector-effect='non-scaling-stroke' d='M500 -350 L300 650'/><path vector-effect='non-scaling-stroke' d='M500 -350 L500 650'/><path vector-effect='non-scaling-stroke' d='M500 -350 L700 650'/><path vector-effect='non-scaling-stroke' d='M500 -350 L900 650'/><path vector-effect='non-scaling-stroke' d='M500 -350 L1100 650'/><path vector-effect='non-scaling-stroke' d='M500 -350 L1300 650'/><path vector-effect='non-scaling-stroke' d='M500 -350 L1500 650'/><path vector-effect='non-scaling-stroke' d='M500 -350 L1700 650'/></g></g></svg>");
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
 }
 /* Schimbarea zilei, ca la caruselul de carduri: fara fade, versetul vechi
    aluneca intreg afara din scena si cel nou intra in acelasi timp din

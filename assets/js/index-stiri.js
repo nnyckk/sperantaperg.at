@@ -61,8 +61,8 @@
     .catch(() => { sectiune.hidden = true; });
 
   // Sagetile, ca la predici (sermons.js): un pas = cardul urmator (sau
-  // anterior); la capat, „inainte” sare inapoi la primul card, iar „inapoi”
-  // la ultimul. Daca toate cardurile incap pe ecran, sagetile nu apar.
+  // anterior), fara bucla: la capete sageata respectiva se dezactiveaza
+  // (gri, din layout.css). Daca toate cardurile incap, sagetile nu apar.
   function initSageti() {
     const sageti = sectiune.querySelector('.index-stiri-arrows');
     const prev = sectiune.querySelector('.index-stiri-prev');
@@ -80,18 +80,21 @@
 
     next.addEventListener('click', () => {
       const acum = track.scrollLeft;
-      if (acum >= max() - 1) return mergiLa(0);
       const urm = pozitii().find(p => p > acum + 1);
       mergiLa(urm === undefined ? max() : urm);
     });
     prev.addEventListener('click', () => {
       const acum = track.scrollLeft;
-      if (acum <= 1) return mergiLa(max());
       const ant = pozitii().filter(p => p < acum - 1).pop();
       mergiLa(ant === undefined ? 0 : ant);
     });
 
-    const verifica = () => { sageti.hidden = max() <= 1; };
+    const verifica = () => {
+      sageti.hidden = max() <= 1;
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= max() - 1;
+    };
+    track.addEventListener('scroll', verifica, { passive: true });
     window.addEventListener('resize', verifica);
     verifica();
   }

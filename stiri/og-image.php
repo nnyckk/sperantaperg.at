@@ -15,11 +15,12 @@ $ROOT      = dirname(__DIR__);
 $CACHE_DIR = __DIR__ . '/og-cache';
 $JSON_FILE = __DIR__ . '/stiri.json';
 
-// Fall back to the logo so a preview never ends up imageless.
+// Fall back to the app icon (PNG: Facebook/WhatsApp do not show SVG)
+// so a preview never ends up imageless.
 function fallback_and_exit() {
-    $logo = dirname(__DIR__) . '/assets/icons/sperantaperglogo.webp';
+    $logo = dirname(__DIR__) . '/web-app-manifest-512x512.png';
     if (is_file($logo)) {
-        header('Content-Type: image/webp');
+        header('Content-Type: image/png');
         readfile($logo);
     } else {
         http_response_code(404);

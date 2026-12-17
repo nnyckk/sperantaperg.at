@@ -8,10 +8,10 @@
   <meta name="description" content="Biserica Penticostală Speranța Perg, Austria, o comunitate vie pentru Isus. Servicii duminicale la 9:00 și 18:00. Ești binevenit!" />
   <link rel="canonical" href="https://sperantaperg.at/" />
   <meta name="theme-color" content="#08141b" />
-  <link rel="stylesheet" href="assets/css/layout.css?v=11" />
-  <link rel="stylesheet" href="assets/css/index.css?v=74" />
-  <link rel="stylesheet" href="assets/css/nav_footer.css?v=9" />
-  <link rel="stylesheet" href="assets/css/cookie.css?v=8.1" />
+  <link rel="stylesheet" href="assets/css/layout.css?v=03" />
+  <link rel="stylesheet" href="assets/css/index.css?v=03" />
+  <link rel="stylesheet" href="assets/css/nav_footer.css?v=02" />
+  <link rel="stylesheet" href="assets/css/cookie.css?v=01" />
   <script src="https://js.churchcenter.com/modal/v1" defer></script>
   <!-- Favicons -->
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -27,8 +27,8 @@
     "@type": "Church",
     "name": "Biserica Penticostală Speranța Perg",
     "url": "https://sperantaperg.at/",
-    "logo": "https://sperantaperg.at/assets/icons/sperantaperglogo.webp",
-    "image": "https://sperantaperg.at/assets/icons/sperantaperglogo.webp",
+    "logo": "https://sperantaperg.at/web-app-manifest-512x512.png",
+    "image": "https://sperantaperg.at/web-app-manifest-512x512.png",
     "telephone": "+436769447929",
     "email": "sperantaperg@gmail.com",
     "address": {
@@ -72,7 +72,7 @@
 
     <!-- Desktop Nav -->
     <div class="navigation-wrapper has-mobile-nav" id="navigationWrapper">
-      <a class="logo" href="/"><img src="assets/icons/sperantaperglogo.webp" alt="Biserica Speranța Perg Logo" /></a>
+      <a class="logo" href="/"><img src="assets/icons/SperantaPerg-FullLogo_Orizontal.svg" alt="Biserica Speranța Perg Logo" /></a>
       <nav>
         <ul class="nav-links-list">
           <li><a href="/">Acasă</a></li>
@@ -101,7 +101,7 @@
 
     <!-- Mobile Bar (logo only) -->
     <div class="nav-mobile-bar" id="nav-mobile-bar">
-      <a class="logo" href="/"><img src="assets/icons/sperantaperglogo.webp" alt="Biserica Speranța Perg Logo" /></a>
+      <a class="logo" href="/"><img src="assets/icons/SperantaPerg-FullLogo_Orizontal.svg" alt="Biserica Speranța Perg Logo" /></a>
     </div>
 
     <!-- Hamburger (separate, always above drawer) -->
@@ -155,26 +155,46 @@
     </div>
   </div>
 
-  <!-- Noutati: rand de carduri generat din stiri/stiri.json (assets/js/index-stiri.js).
-       Sta imediat sub hero, ca sa se vada fara scroll. -->
-  <section class="index-stiri big-container light" aria-labelledby="indexStiriTitlu">
-    <div class="container">
-      <div class="index-stiri-head">
-        <div>
-          <h2 class="small-text index-stiri-label">Noutăți &amp; Evenimente</h2>
-          <span class="subtitle" id="indexStiriTitlu">Ce este nou la Speranța?</span>
+  <!-- Visit Times -->
+  <section class="service-times big-container light">
+    <div class="container flex-center">
+      <div class="container-item-wrapper service">
+        <div class="container-item">
+          <div class="service-times-title">
+            <h2>Ești liber <span class="marked">weekendul</span> acesta?</h2>
+          </div>
         </div>
       </div>
-      <div class="index-stiri-track" id="indexStiriTrack" role="list"></div>
-      <div class="index-stiri-controls">
-        <a href="/stiri" class="btn">Vezi toate știrile</a>
-        <div class="index-stiri-arrows">
-          <button class="btn-sageata btn-sageata-deschis btn-sageata-inapoi index-stiri-prev" type="button" aria-label="Știrile anterioare">
-            <span aria-hidden="true"></span>
-          </button>
-          <button class="btn-sageata btn-sageata-deschis btn-sageata-inainte index-stiri-next" type="button" aria-label="Știrile următoare">
-            <span aria-hidden="true"></span>
-          </button>
+    </div>
+    <div class="container">
+      <div class="container-item-wrapper">
+        <div class="grid-item service-times-grid-item">
+          <div class="fadeInDelay image-cell service-times-picture1">
+            <img src="assets/img/index/ioncuceru_predica_400.webp" alt="Ion Cuceru predică" loading="lazy" />
+          </div>
+          <div class="fadeInDelay image-cell service-times-picture2">
+            <img src="assets/img/index/group_sing_400.webp" alt="închinare prin muzică" loading="lazy" />
+          </div>
+          <div class="fadeInDelay image-cell service-times-picture3">
+            <img src="assets/img/index/bible_350.webp" alt="biblia" loading="lazy" />
+          </div>
+        </div>
+        <div class="container-item">
+          <div class="service-times-subtitle">
+            <h2>
+              Te așteptăm în fiecare duminică de la orele 9:00 sau 18:00
+            </h2>
+          </div>
+          <div>
+            <p>
+              Vino să experimentezi închinarea, părtășia și Cuvântul lui
+              Dumnezeu alături de noi.
+            </p>
+          </div>
+          <hr class="plus-line" />
+          <a class="btn" href="https://speranta-perg-420440.churchcenter.com/people/forms/1011198"
+            data-open-in-church-center-modal="true">Planifică o
+            vizită</a>
         </div>
       </div>
     </div>
@@ -214,11 +234,11 @@
         </div>
         <div class="versetul-zilei-butoane">
           <a class="versetul-zilei-actiune" id="versetCapitol" href="#" target="_blank" rel="noopener" hidden>
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
             <span>Citește capitolul</span>
           </a>
           <button class="versetul-zilei-actiune" id="versetShare" type="button">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
             <span>Distribuie</span>
           </button>
         </div>
@@ -227,45 +247,26 @@
     </div>
   </section>
 
-  <!-- Visit Times -->
-  <section class="service-times big-container light">
-    <div class="container flex-center">
-      <div class="container-item-wrapper service">
-        <div class="container-item">
-          <div class="service-times-title">
-            <h2>Ești liber <span class="marked">weekendul</span> acesta?</h2>
-          </div>
+  <!-- Noutati: rand de carduri generat din stiri/stiri.json (assets/js/index-stiri.js),
+       dupa „Versetul zilei”. -->
+  <section class="index-stiri big-container light" aria-labelledby="indexStiriTitlu">
+    <div class="container">
+      <div class="index-stiri-head">
+        <div>
+          <h2 class="small-text index-stiri-label">Noutăți &amp; Evenimente</h2>
+          <span class="subtitle" id="indexStiriTitlu">Ce este nou la Speranța?</span>
         </div>
       </div>
-    </div>
-    <div class="container">
-      <div class="container-item-wrapper">
-        <div class="grid-item service-times-grid-item">
-          <div class="fadeInDelay image-cell service-times-picture1">
-            <img src="assets/img/index/ioncuceru_predica_400.webp" alt="Ion Cuceru predică" loading="lazy" />
-          </div>
-          <div class="fadeInDelay image-cell service-times-picture2">
-            <img src="assets/img/index/group_sing_400.webp" alt="închinare prin muzică" loading="lazy" />
-          </div>
-          <div class="fadeInDelay image-cell service-times-picture3">
-            <img src="assets/img/index/bible_350.webp" alt="biblia" loading="lazy" />
-          </div>
-        </div>
-        <div class="container-item">
-          <div class="service-times-subtitle">
-            <h2>
-              Te așteptăm în fiecare duminică de la orele 9:00 sau 18:00
-            </h2>
-          </div>
-          <div>
-            <p>
-              Vino să experimentezi închinarea, părtășia și Cuvântul lui
-              Dumnezeu alături de noi.
-            </p>
-          </div>
-          <hr class="plus-line" />
-          <a class="btn" href="https://speranta-perg-420440.churchcenter.com/people/forms/1011198">Planifică o
-            vizită</a>
+      <div class="index-stiri-track" id="indexStiriTrack" role="list"></div>
+      <div class="index-stiri-controls">
+        <a href="/stiri" class="btn">Vezi toate știrile</a>
+        <div class="index-stiri-arrows">
+          <button class="btn-sageata btn-sageata-deschis btn-sageata-inapoi index-stiri-prev" type="button" aria-label="Știrile anterioare">
+            <span aria-hidden="true"></span>
+          </button>
+          <button class="btn-sageata btn-sageata-deschis btn-sageata-inainte index-stiri-next" type="button" aria-label="Știrile următoare">
+            <span aria-hidden="true"></span>
+          </button>
         </div>
       </div>
     </div>
@@ -281,18 +282,14 @@
             <span class="subtitle">Suntem o biserică pentru Isus.</span>
           </div>
           <div>
+            <!-- Rezumat; povestea completa (2020, cei 23 de inceput,
+                 parteneriatul cu Speranta Linz) e pe /ce-credem, la „Afla mai multe” -->
             <p class="paragraph">
-              Biserica Penticostală Speranța Perg a luat ființă în 8 noiembrie
-              2020, din dorința unui grup de credincioși de a avea o
-              comunitate vie în care Dumnezeu să fie slujit cu credincioșie,
-              iar Evanghelia lui Isus Christos să fie vestită cu putere.
-            </p>
-            <p class="paragraph">
-              Lucrarea a început cu aproximativ 23 de persoane, familii din
-              Perg și împrejurimi și s-a dezvoltat prin rugăciune, viziune
-              clară și implicare practică, în parteneriat cu Biserica Speranța
-              Linz. Astăzi, biserica numără peste 100 de membri și este o
-              comunitate caldă, unită în dragostea lui Christos.
+              Speranța Perg este o biserică penticostală născută în 2020, din
+              dorința unui grup de credincioși de a avea o comunitate vie, în
+              care Evanghelia lui Isus Christos să fie vestită cu putere.
+              Astăzi suntem peste 100 de membri, o comunitate caldă, unită în
+              dragostea lui Christos.
             </p>
           </div>
           <a class="btn" href="/ce-credem">Află mai multe</a>
@@ -306,8 +303,7 @@
     </div>
   </section>
 
-  <!-- Departamente: intre „Bine ai venit” si predici (ambele pe fundal
-       inchis), ca pagina sa alterneze deschis / inchis -->
+  <!-- Departamente: HopeYouth si Kids, intre „Bine ai venit” si predici -->
   <section class="departments big-container light">
     <div class="container">
       <div class="grid-item departments-grid-item">
@@ -333,13 +329,13 @@
   </section>
 
   <!-- Sermons -->
-  <section class="sermon big-container dark">
+  <section class="sermon big-container dark fara-video">
     <div class="container">
       <div class="container-item-wrapper flex-start">
         <div class="container-item">
           <div class="sermon-title">
             <h2 class="small-text">Vizionează & Ascultă</h2>
-            <span class="subtitle">Iată cele mai noi mesaje de la Speranța.</span>
+            <span class="subtitle">Iată cele mai noi mesaje.</span>
           </div>
           <div>
             <p class="paragraph">
@@ -487,6 +483,34 @@
     </div>
   </section>
 
+  <!-- Banner „Daruieste”, inaintea footerului: banda alba pe toata latimea,
+       intre predici (inchis) si footer (inchis); textul in stanga, butoanele
+       centrate in partea dreapta (index.css). -->
+  <section class="banner-daruieste big-container">
+    <div class="container">
+      <div class="banner-daruieste-card fadeIn">
+        <div class="banner-daruieste-text">
+          <h2 class="small-text-light">Dăruiește</h2>
+          <span class="subtitle-big">Fii parte din lucrare.</span>
+          <p class="paragraph">
+            Prin dărnicia, timpul și rugăciunile tale susții lucrarea din Perg.
+            Orice dar contribuie la extinderea Împărăției lui Dumnezeu și la
+            ajutorarea celor în nevoie.
+          </p>
+          <blockquote class="banner-daruieste-verset">
+            <p>„Pe cine dă cu bucurie, îl iubește Dumnezeu.”</p>
+            <footer>2 Corinteni 9:7</footer>
+          </blockquote>
+        </div>
+        <div class="banner-daruieste-butoane">
+          <a class="btn btn-donatie" href="/daruieste">Dăruiește</a>
+          <a class="btn btn-transparent" href="https://speranta-perg-420440.churchcenter.com/people/forms/1016092"
+            data-open-in-church-center-modal="true">Implică-te</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer class="big-container-footer dark">
     <div class="footer-container">
@@ -559,15 +583,15 @@
         <h4>Contact</h4>
         <ul class="contact-list">
           <li class="contact-item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             <a href="https://www.google.com/maps/place/Greiner+Str.+2,+4320+Perg/@48.2491209,14.6391817,17z/data=!3m1!4b1!4m6!3m5!1s0x4773b21e19716ae1:0x6db6d5fdc4988fae!8m2!3d48.2491174!4d14.6417566!16s%2Fg%2F11c1z3_g_q?entry=ttu&g_ep=EgoyMDI1MDcxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Greiner Straße 2, 4320 Perg</a>
           </li>
           <li class="contact-item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <a href="tel:+436769447929">+43 676 9447929</a>
           </li>
           <li class="contact-item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             <a href="mailto:sperantaperg@gmail.com">sperantaperg@gmail.com</a>
           </li>
         </ul>
@@ -577,56 +601,15 @@
       <div class="footer-section">
         <h4>Urmărește-ne</h4>
         <div class="social-icons">
-          <div>
-            <a target="_blank" href="https://www.facebook.com/sperantaperg/" rel="noopener noreferrer"><svg
-                xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0,0,256,256"
-                width="48px" height="48px" fill-rule="nonzero">
-                <g fill="" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt"
-                  stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0"
-                  font-family="none" font-weight="none" font-size="none" text-anchor="none"
-                  style="mix-blend-mode: normal">
-                  <g transform="scale(10.66667,10.66667)">
-                    <path
-                      d="M19,3h-14c-1.105,0 -2,0.895 -2,2v14c0,1.105 0.895,2 2,2h7.621v-6.961h-2.343v-2.725h2.343v-2.005c0,-2.324 1.421,-3.591 3.495,-3.591c0.699,-0.002 1.397,0.034 2.092,0.105v2.43h-1.428c-1.13,0 -1.35,0.534 -1.35,1.322v1.735h2.7l-0.351,2.725h-2.365v6.965h3.586c1.105,0 2,-0.895 2,-2v-14c0,-1.105 -0.895,-2 -2,-2z">
-                    </path>
-                  </g>
-                </g>
-              </svg></a>
-          </div>
-
-          <div>
-            <a target="_blank" href="https://www.youtube.com/@sperantaperg" rel="noopener noreferrer"><svg
-                xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0,0,256,256"
-                width="48px" height="48px" fill-rule="nonzero">
-                <g fill="" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt"
-                  stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0"
-                  font-family="none" font-weight="none" font-size="none" text-anchor="none"
-                  style="mix-blend-mode: normal">
-                  <g transform="scale(10.66667,10.66667)">
-                    <path
-                      d="M21.582,6.186c-0.23,-0.86 -0.908,-1.538 -1.768,-1.768c-1.56,-0.418 -7.814,-0.418 -7.814,-0.418c0,0 -6.254,0 -7.814,0.418c-0.86,0.23 -1.538,0.908 -1.768,1.768c-0.418,1.56 -0.418,5.814 -0.418,5.814c0,0 0,4.254 0.418,5.814c0.23,0.86 0.908,1.538 1.768,1.768c1.56,0.418 7.814,0.418 7.814,0.418c0,0 6.254,0 7.814,-0.418c0.861,-0.23 1.538,-0.908 1.768,-1.768c0.418,-1.56 0.418,-5.814 0.418,-5.814c0,0 0,-4.254 -0.418,-5.814zM10,15.464v-6.928l6,3.464z">
-                    </path>
-                  </g>
-                </g>
-              </svg>
-            </a>
-          </div>
-          <div>
-            <a target="_blank" href="https://www.instagram.com/sperantaperg/" rel="noopener noreferrer"><svg
-                xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0,0,256,256"
-                width="48px" height="48px" fill-rule="nonzero">
-                <g fill="" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt"
-                  stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0"
-                  font-family="none" font-weight="none" font-size="none" text-anchor="none"
-                  style="mix-blend-mode: normal">
-                  <g transform="scale(10.66667,10.66667)">
-                    <path
-                      d="M8,3c-2.761,0 -5,2.239 -5,5v8c0,2.761 2.239,5 5,5h8c2.761,0 5,-2.239 5,-5v-8c0,-2.761 -2.239,-5 -5,-5zM18,5c0.552,0 1,0.448 1,1c0,0.552 -0.448,1 -1,1c-0.552,0 -1,-0.448 -1,-1c0,-0.552 0.448,-1 1,-1zM12,7c2.761,0 5,2.239 5,5c0,2.761 -2.239,5 -5,5c-2.761,0 -5,-2.239 -5,-5c0,-2.761 2.239,-5 5,-5zM12,9c-1.65685,0 -3,1.34315 -3,3c0,1.65685 1.34315,3 3,3c1.65685,0 3,-1.34315 3,-3c0,-1.65685 -1.34315,-3 -3,-3z">
-                    </path>
-                  </g>
-                </g>
-              </svg></a>
-          </div>
+          <a href="https://www.facebook.com/sperantaperg/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@sperantaperg" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><path d="M9.75 15.02l5.75-3.27-5.75-3.27v6.54z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/sperantaperg/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+          </a>
         </div>
       </div>
     </div>
@@ -659,13 +642,14 @@
     </div>
   </div>
 
-  <script src="assets/js/poze-stiri.js?v=2" defer></script>
-  <script src="assets/js/index-stiri.js?v=17" defer></script>
-  <script src="assets/js/versetul-zilei.js?v=25" defer></script>
-  <script src="assets/js/sermons.js?v=8.2" defer></script>
-  <script src="assets/js/navigation.js?v=8.1" defer></script>
-  <script src="assets/js/effects.js?v=8.2" defer></script>
-  <script src="assets/js/cookie.js?v=8.2" defer></script>
+  <script src="assets/js/poze-stiri.js?v=01" defer></script>
+  <script src="assets/js/index-stiri.js?v=02" defer></script>
+  <script src="assets/js/versetul-zilei.js?v=01" defer></script>
+  <script src="assets/js/sermons.js?v=02" defer></script>
+  <script src="assets/js/navigation.js?v=02" defer></script>
+  <script src="assets/js/effects.js?v=01" defer></script>
+  <script src="assets/js/cookie.js?v=01" defer></script>
+  <script src="assets/js/pwa.js?v=01" defer></script>
 </body>
 
 </html>

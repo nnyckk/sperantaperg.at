@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ești offline - Biserica Speranța Perg</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#08141b" />
+    <!-- Pagina pe care o arata aplicatia (sw.js) cand nu e internet. E de
+         sine statatoare: stilul e aici, fara alte fisiere, pentru ca fara
+         internet nu se poate incarca nimic de pe server. Simpla: logo,
+         mesajul cu butonul si programul, adunate la mijlocul ecranului. -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        /* Totul adunat la mijloc, ca un singur bloc (nu sus/jos pe margini) */
+        justify-content: center;
+        gap: 4.5rem;
+        padding: 1.5rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+        background-color: #08141b;
+        color: #fff;
+        font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        text-align: center;
+      }
+      /* Logo-ul deasupra mesajului */
+      .logo {
+        width: 10rem;
+        height: auto;
+      }
+      main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        max-width: 22rem;
+      }
+      h1 {
+        font-size: 1.35rem;
+        line-height: 1.2;
+        font-weight: 700;
+      }
+      p {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        color: hsl(30, 5%, 70%);
+      }
+      button {
+        margin-top: 1rem;
+        padding: 0.875rem 1.5rem;
+        border: none;
+        border-radius: 0.25rem;
+        background-color: hsl(204, 54%, 48%);
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      button:active {
+        background-color: hsl(204, 54%, 28%);
+      }
+      footer {
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: hsl(30, 5%, 55%);
+      }
+      footer strong {
+        color: hsl(30, 5%, 75%);
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <img class="logo" src="/assets/icons/SperantaPerg-FullLogo_Vertical.svg" alt="Biserica Speranța Perg" />
+    <main>
+      <h1>Ești offline</h1>
+      <p>Nu ai conexiune la internet. Verifică datele mobile sau Wi-Fi-ul.</p>
+      <button type="button" onclick="location.reload()">Încearcă din nou</button>
+    </main>
+    <footer>
+      <strong>Program servicii</strong><br />
+      Duminică, 9:00 și 18:00<br />
+      Greiner Straße 2, Perg
+    </footer>
+  </body>
+</html>
