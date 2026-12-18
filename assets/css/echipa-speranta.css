@@ -6,7 +6,7 @@
       160deg,
       rgba(8, 20, 27, 0.92) 0%, rgba(8, 20, 27, 0.55) 100%
     ),
-    url("../img//backgrounds/echipa_speranta_background.webp") center / cover no-repeat;
+    url("../img/backgrounds/echipa_speranta_background.webp") center / cover no-repeat;
   /* Sub poza (cat se incarca): culoarea inchisa a sectiunii. */
   background-color: var(--background-color-dark);
   align-items: flex-start !important;
@@ -66,9 +66,11 @@
   transition: background-color 0.25s ease, border-color 0.25s ease;
   cursor: pointer;
 }
-.email-pastor:hover {
-  background-color: var(--first-accent-color);
-  border-color: var(--first-accent-color);
+@media (hover: hover) {
+  .email-pastor:hover {
+    background-color: var(--first-accent-color);
+    border-color: var(--first-accent-color);
+  }
 }
 .email-pastor:focus-visible {
   outline: 2px solid var(--first-accent-color);
@@ -80,7 +82,16 @@
   color: var(--small-text-color-light);
   transition: color 0.25s ease;
 }
-.email-pastor:hover svg {
+@media (hover: hover) {
+  .email-pastor:hover svg {
+    color: var(--white-text-color);
+  }
+}
+.email-pastor:active {
+  background-color: var(--first-accent-color);
+  border-color: var(--first-accent-color);
+}
+.email-pastor:active svg {
   color: var(--white-text-color);
 }
 
@@ -118,14 +129,6 @@
     grid-template-columns: repeat(2, 1fr);
     max-width: 100%;
   }
-  .spiritual-grid-small {
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 100%;
-  }
-  .spiritual-grid-big {
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 100%;
-  }
   #pastor-img img {
     width: 50%;
   }
@@ -135,12 +138,6 @@
   .spiritual-grid {
     grid-template-columns: repeat(1, 1fr);
     gap: 1.75rem;
-  }
-  .spiritual-grid-small {
-    grid-template-columns: repeat(1, 1fr);
-  }
-  .spiritual-grid-big {
-    grid-template-columns: repeat(1, 1fr);
   }
   #pastor-img img {
     width: 100%;

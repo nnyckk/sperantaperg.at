@@ -20,14 +20,14 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="assets/css/layout.css?v=05" />
-  <link rel="stylesheet" href="assets/css/index.css?v=07" />
-  <link rel="stylesheet" href="assets/css/nav_footer.css?v=03" />
-  <link rel="stylesheet" href="assets/css/cookie.css?v=01" />
-  <script src="https://js.churchcenter.com/modal/v1" defer></script>
+  <link rel="preload" href="/assets/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/layout.css?v=07" />
+  <link rel="stylesheet" href="assets/css/index.css?v=09" />
+  <link rel="stylesheet" href="assets/css/nav_footer.css?v=05" />
+  <link rel="stylesheet" href="assets/css/cookie.css?v=03" />
   <!-- Favicons -->
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Speranța Perg" />
@@ -88,7 +88,7 @@
       <nav>
         <ul class="nav-links-list">
           <li><a href="/">Acasă</a></li>
-          <li><a href="/noutati">Noutăți</a></li>
+          <li><a href="/noutati/">Noutăți</a></li>
           <li class="has-dropdown">
             <span class="dropdown-title">Cunoaște-ne</span>
             <ul class="dropdown">
@@ -129,7 +129,7 @@
     <nav class="nav-mobile-drawer" id="nav-menu">
       <ul>
         <li><a href="/">Acasă</a></li>
-        <li><a href="/noutati">Noutăți</a></li>
+        <li><a href="/noutati/">Noutăți</a></li>
         <li class="mobile-divider-item">
           <hr class="mobile-divider" />
         </li>
@@ -182,13 +182,13 @@
       <div class="container-item-wrapper">
         <div class="grid-item service-times-grid-item">
           <div class="fadeInDelay image-cell service-times-picture1">
-            <img src="assets/img/index/ioncuceru_predica_400.webp" alt="Ion Cuceru predică" loading="lazy" />
+            <img src="assets/img/index/ioncuceru_predica_400.webp" width="400" height="225" alt="Ion Cuceru predică" loading="lazy" />
           </div>
           <div class="fadeInDelay image-cell service-times-picture2">
-            <img src="assets/img/index/group_sing_400.webp" alt="închinare prin muzică" loading="lazy" />
+            <img src="assets/img/index/group_sing_400.webp" width="400" height="225" alt="închinare prin muzică" loading="lazy" />
           </div>
           <div class="fadeInDelay image-cell service-times-picture3">
-            <img src="assets/img/index/bible_350.webp" alt="biblia" loading="lazy" />
+            <img src="assets/img/index/bible_350.webp" width="350" height="259" alt="biblia" loading="lazy" />
           </div>
         </div>
         <div class="container-item">
@@ -288,7 +288,7 @@
       </div>
       <div class="index-noutati-track" id="indexNoutatiTrack" role="list"></div>
       <div class="index-noutati-controls">
-        <a href="/noutati" class="btn">Vezi toate articolele</a>
+        <a href="/noutati/" class="btn">Vezi toate articolele</a>
         <div class="index-noutati-arrows">
           <button class="btn-sageata btn-sageata-deschis btn-sageata-inapoi index-noutati-prev" type="button" aria-label="Știrile anterioare">
             <span aria-hidden="true"></span>
@@ -325,7 +325,7 @@
         </div>
         <div class="container-item">
           <div class="image-cell">
-            <img src="assets/img/index/church_pray_700.webp" alt="Membrii din biserică se roagă" loading="lazy" />
+            <img src="assets/img/index/church_pray_700.webp" width="700" height="519" alt="Membrii din biserică se roagă" loading="lazy" />
           </div>
         </div>
       </div>
@@ -404,7 +404,7 @@
             data-service-times="9-12,18-20" data-timezone="Europe/Vienna">
             <span class="sermon-latest-tag">Ultimul mesaj</span>
             <span class="sermon-player-poster">
-              <img src="assets/img/index/video-notworking.webp" alt="Ultimul mesaj" loading="lazy" />
+              <img src="assets/img/index/video-notworking.webp" width="1280" height="720" alt="Ultimul mesaj" loading="lazy" />
               <span class="sermon-play-icon" aria-hidden="true"></span>
             </span>
           </a>
@@ -420,7 +420,7 @@
           <div class="recent-sermons-track" role="list">
           <a class="sermon-card" role="listitem" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sperantaperg">
             <span class="sermon-card-thumb">
-              <img src="assets/img/index/video-notworking.webp" alt="" loading="lazy" />
+              <img src="assets/img/index/video-notworking.webp" width="1280" height="720" alt="" loading="lazy" />
               <span class="sermon-play-icon small" aria-hidden="true"></span>
             </span>
             <span class="sermon-card-title">Titlul predicii 1</span>
@@ -428,7 +428,7 @@
           </a>
           <a class="sermon-card" role="listitem" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sperantaperg">
             <span class="sermon-card-thumb">
-              <img src="assets/img/index/video-notworking.webp" alt="" loading="lazy" />
+              <img src="assets/img/index/video-notworking.webp" width="1280" height="720" alt="" loading="lazy" />
               <span class="sermon-play-icon small" aria-hidden="true"></span>
             </span>
             <span class="sermon-card-title">Titlul predicii 2</span>
@@ -436,7 +436,7 @@
           </a>
           <a class="sermon-card" role="listitem" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sperantaperg">
             <span class="sermon-card-thumb">
-              <img src="assets/img/index/video-notworking.webp" alt="" loading="lazy" />
+              <img src="assets/img/index/video-notworking.webp" width="1280" height="720" alt="" loading="lazy" />
               <span class="sermon-play-icon small" aria-hidden="true"></span>
             </span>
             <span class="sermon-card-title">Titlul predicii 3</span>
@@ -444,7 +444,7 @@
           </a>
           <a class="sermon-card" role="listitem" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sperantaperg">
             <span class="sermon-card-thumb">
-              <img src="assets/img/index/video-notworking.webp" alt="" loading="lazy" />
+              <img src="assets/img/index/video-notworking.webp" width="1280" height="720" alt="" loading="lazy" />
               <span class="sermon-play-icon small" aria-hidden="true"></span>
             </span>
             <span class="sermon-card-title">Titlul predicii 4</span>
@@ -452,7 +452,7 @@
           </a>
           <a class="sermon-card" role="listitem" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sperantaperg">
             <span class="sermon-card-thumb">
-              <img src="assets/img/index/video-notworking.webp" alt="" loading="lazy" />
+              <img src="assets/img/index/video-notworking.webp" width="1280" height="720" alt="" loading="lazy" />
               <span class="sermon-play-icon small" aria-hidden="true"></span>
             </span>
             <span class="sermon-card-title">Titlul predicii 5</span>
@@ -460,7 +460,7 @@
           </a>
           <a class="sermon-card" role="listitem" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sperantaperg">
             <span class="sermon-card-thumb">
-              <img src="assets/img/index/video-notworking.webp" alt="" loading="lazy" />
+              <img src="assets/img/index/video-notworking.webp" width="1280" height="720" alt="" loading="lazy" />
               <span class="sermon-play-icon small" aria-hidden="true"></span>
             </span>
             <span class="sermon-card-title">Titlul predicii 6</span>
@@ -468,7 +468,7 @@
           </a>
           <a class="sermon-card" role="listitem" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sperantaperg">
             <span class="sermon-card-thumb">
-              <img src="assets/img/index/video-notworking.webp" alt="" loading="lazy" />
+              <img src="assets/img/index/video-notworking.webp" width="1280" height="720" alt="" loading="lazy" />
               <span class="sermon-play-icon small" aria-hidden="true"></span>
             </span>
             <span class="sermon-card-title">Titlul predicii 7</span>
@@ -476,7 +476,7 @@
           </a>
           <a class="sermon-card" role="listitem" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sperantaperg">
             <span class="sermon-card-thumb">
-              <img src="assets/img/index/video-notworking.webp" alt="" loading="lazy" />
+              <img src="assets/img/index/video-notworking.webp" width="1280" height="720" alt="" loading="lazy" />
               <span class="sermon-play-icon small" aria-hidden="true"></span>
             </span>
             <span class="sermon-card-title">Titlul predicii 8</span>
@@ -484,7 +484,7 @@
           </a>
           <a class="sermon-card" role="listitem" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sperantaperg">
             <span class="sermon-card-thumb">
-              <img src="assets/img/index/video-notworking.webp" alt="" loading="lazy" />
+              <img src="assets/img/index/video-notworking.webp" width="1280" height="720" alt="" loading="lazy" />
               <span class="sermon-play-icon small" aria-hidden="true"></span>
             </span>
             <span class="sermon-card-title">Titlul predicii 9</span>
@@ -492,7 +492,7 @@
           </a>
           <a class="sermon-card" role="listitem" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sperantaperg">
             <span class="sermon-card-thumb">
-              <img src="assets/img/index/video-notworking.webp" alt="" loading="lazy" />
+              <img src="assets/img/index/video-notworking.webp" width="1280" height="720" alt="" loading="lazy" />
               <span class="sermon-play-icon small" aria-hidden="true"></span>
             </span>
             <span class="sermon-card-title">Titlul predicii 10</span>
@@ -548,7 +548,7 @@
         <h4>Acces rapid</h4>
         <ul>
           <li><a href="/">Acasă</a></li>
-          <li><a href="/noutati">Noutăți</a></li>
+          <li><a href="/noutati/">Noutăți</a></li>
           <li><a href="/biblia">Biblia</a></li>
           <li><a href="/plan-de-citire">Plan de citire</a></li>
           <li><a href="/daruieste">Dăruiește</a></li>
@@ -678,9 +678,9 @@
   <script src="assets/js/versetul-zilei.js?v=09" defer></script>
   <script src="assets/js/sermons.js?v=02" defer></script>
   <script src="assets/js/iconite.js?v=01" defer></script>
-  <script src="assets/js/navigation.js?v=02" defer></script>
+  <script src="assets/js/navigation.js?v=03" defer></script>
   <script src="assets/js/effects.js?v=01" defer></script>
-  <script src="assets/js/cookie.js?v=01" defer></script>
+  <script src="assets/js/cookie.js?v=02" defer></script>
   <script src="assets/js/pwa.js?v=02" defer></script>
 </body>
 

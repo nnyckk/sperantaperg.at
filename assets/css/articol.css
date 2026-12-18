@@ -67,7 +67,7 @@ body {
   align-items: center;
   gap: 0.4em;
   color: rgba(255, 255, 255, 0.65);
-  font-family: "Montserrat", sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", sans-serif;
   font-size: var(--fs-small);
   font-weight: 600;
   margin: 0.5em 0 0;
@@ -343,9 +343,11 @@ body {
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
               box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.galerie-stack:hover .galerie-cover {
-  transform: translateY(-4px) rotate(-0.5deg);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.22);
+@media (hover: hover) {
+  .galerie-stack:hover .galerie-cover {
+    transform: translateY(-4px) rotate(-0.5deg);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.22);
+  }
 }
 
 .galerie-cover img {
@@ -378,7 +380,7 @@ body {
   border-radius: 0.25rem;
   padding: 0.4em 1em;
   color: #fff;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -399,7 +401,7 @@ body {
   border-radius: 0.25rem;
   padding: 0.4em 1em;
   color: #fff;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -462,11 +464,21 @@ body {
   transition: outline-color 0.2s, transform 0.2s, opacity 0.2s;
   opacity: 0.65;
 }
-.galerie-thumb:hover,
 .galerie-thumb.active {
   outline-color: var(--first-accent-color);
   opacity: 1;
   transform: translateY(-2px);
+}
+@media (hover: hover) {
+  .galerie-thumb:hover {
+    outline-color: var(--first-accent-color);
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+.galerie-thumb:active {
+  outline-color: var(--first-accent-color);
+  opacity: 1;
 }
 .galerie-thumb img {
   width: 100%;
@@ -553,7 +565,12 @@ body {
   text-underline-offset: 3px;
   transition: color 0.2s;
 }
-.articol-text a:hover {
+@media (hover: hover) {
+  .articol-text a:hover {
+    color: var(--first-accent-color-hover);
+  }
+}
+.articol-text a:active {
   color: var(--first-accent-color-hover);
 }
 .articol-text img {
@@ -577,7 +594,7 @@ body {
   display: flex;
   align-items: center;
   gap: 0.35em;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", sans-serif;
   font-size: var(--fs-small);
   font-weight: 600;
   color: var(--small-text-color-light);
@@ -724,7 +741,7 @@ body {
   min-width: 4em;
   text-align: center;
   color: rgba(255, 255, 255, 0.6);
-  font-family: "Montserrat", sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", sans-serif;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.08em;

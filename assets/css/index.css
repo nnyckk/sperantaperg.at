@@ -1,15 +1,3 @@
-/* ========
-    Header
-   ======== */
-
-/* header {
-  height: 100vh;
-  width: 100%;
-  background: linear-gradient(rgba(8, 20, 27, 0.8), rgba(8, 20, 27, 0.5)),
-    url("../img//backgrounds/index_background.jpg") center/cover no-repeat;
-  position: relative;
-} */
-
 /* ==========================================
     Spatierea sectiunilor de pe prima pagina
    ========================================== */
@@ -35,7 +23,7 @@ section.big-container {
    ============== */
 .hero {
   background: linear-gradient(rgba(8, 20, 27, 0.8), rgba(8, 20, 27, 0.5)),
-  url("../img//backgrounds/index_background.webp") center/cover no-repeat;
+  url("../img/backgrounds/index_background.webp") center/cover no-repeat;
   position: relative;
 
   display: flex;
@@ -296,13 +284,26 @@ section.banner-daruieste {
   border-radius: 0.5em;
 }
 /* Hover effects */
-.departments .departments-kids:hover .departments-title,
-.departments .departments-kids:hover .overlay {
+@media (hover: hover) {
+  .departments .departments-kids:hover .departments-title,
+  .departments .departments-kids:hover .overlay {
+    color: var(--third-accent-color);
+    opacity: 1;
+  }
+  .departments .departments-hopeyouth:hover .departments-title,
+  .departments .departments-hopeyouth:hover .overlay {
+    color: var(--second-accent-color);
+    opacity: 1;
+  }
+}
+/* Apasarea (si pe telefon): acelasi efect */
+.departments .departments-kids:active .departments-title,
+.departments .departments-kids:active .overlay {
   color: var(--third-accent-color);
   opacity: 1;
 }
-.departments .departments-hopeyouth:hover .departments-title,
-.departments .departments-hopeyouth:hover .overlay {
+.departments .departments-hopeyouth:active .departments-title,
+.departments .departments-hopeyouth:active .overlay {
   color: var(--second-accent-color);
   opacity: 1;
 }
@@ -519,7 +520,6 @@ section.banner-daruieste {
   padding-bottom: 0.5em;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
   /* Scrollbar hidden - navigation via arrows */
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -638,32 +638,6 @@ section.banner-daruieste {
   }
 }
 
-/* ===========
-    Donations
-   =========== */
-.donation .donation-container {
-  margin-bottom: 1em;
-}
-.donation .donation-title {
-  font-size: var(--fs-h3);
-  line-height: var(--lh-heading);
-}
-.donation .text-headline {
-  font-size: var(--fs-h4);
-  line-height: var(--lh-heading-small);
-}
-.donation .donation-container-button {
-  align-items: center;
-}
-.donation .donation-container-button .text-content {
-  z-index: 1;
-}
-.donation .donation-container-button a {
-  text-align: center;
-  width: 50%;
-  z-index: 1;
-}
-
 @media (max-width: 1025px) {
   .service-times .service-times-title {
     text-align: left;
@@ -691,14 +665,6 @@ section.banner-daruieste {
 
     min-height: 20em;
   }
-
-  .donation .donation-title {
-    text-align: left;
-  }
-  .donation .donation-container-button {
-    align-items: flex-start;
-  }
-
 }
 
 /* Tablet (601-1025px): countdown card fits its content instead of full width */
@@ -741,13 +707,6 @@ section.banner-daruieste {
      background: linear-gradient(rgba(8, 20, 27, 0.3)),
     url("../img/index/kids_button_400.webp") center/cover no-repeat;
   position: relative;
-  }
-  .donation .donation-container-button a {
-    width: 100%;
-    text-align: center;
-  }
-  .donation .donation-container-button {
-    align-items: center;
   }
 }
 
@@ -794,7 +753,6 @@ section.banner-daruieste {
   margin: -1.5em 0 -2.25em;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
   /* Bara de derulare ascunsa: pe calculator se merge cu sagetile */
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -1248,6 +1206,9 @@ button.versetul-zilei-meniu-item {
   .versetul-zilei-meniu-item:not([aria-disabled="true"]):hover {
     background-color: rgba(255, 255, 255, 0.07);
   }
+}
+.versetul-zilei-meniu-item:not([aria-disabled="true"]):active {
+  background-color: rgba(255, 255, 255, 0.07);
 }
 .versetul-zilei-meniu-item:focus-visible {
   outline: 2px solid var(--first-accent-color);

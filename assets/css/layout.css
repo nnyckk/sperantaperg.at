@@ -2,35 +2,21 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Montserrat";
+  font-family: "Montserrat", "Montserrat Fallback", sans-serif;
 }
 
 /* =========================
     Font-Family-Declaration
-   ========================= */
+   =========================
+   Fonturile sunt taiate la literele folosite pe site (latin, diacritice
+   romanesti si germane, ghilimele, sageti, €): ~33 KB in loc de ~105 KB
+   fiecare. Daca apare un caracter nou (alta limba, un simbol), el iese in
+   fontul de rezerva: atunci fonturile trebuie taiate din nou, cu caracterul
+   adaugat. Regular si Bold sunt cerute devreme din <head> (preload). */
 
 @font-face {
   font-family: "Montserrat";
-  src: url("../fonts/Montserrat-Bold.woff2") format("woff2"),
-    url("../fonts/Montserrat-Bold.woff") format("woff");
-  font-weight: bold;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Montserrat";
-  src: url("../fonts/Montserrat-Italic.woff2") format("woff2"),
-    url("../fonts/Montserrat-Italic.woff") format("woff");
-  font-weight: normal;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Montserrat";
-  src: url("../fonts/Montserrat-Regular.woff2") format("woff2"),
-    url("../fonts/Montserrat-Regular.woff") format("woff");
+  src: url("../fonts/Montserrat-Regular.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -38,29 +24,61 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("../fonts/Montserrat-Black.woff2") format("woff2"),
-    url("../fonts/Montserrat-Black.woff") format("woff");
-  font-weight: 900;
+  src: url("../fonts/Montserrat-Bold.woff2") format("woff2");
+  font-weight: bold;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Montserrat";
-  src: url("../fonts/Montserrat-BoldItalic.woff2") format("woff2"),
-    url("../fonts/Montserrat-BoldItalic.woff") format("woff");
-  font-weight: bold;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Montserrat";
-  src: url("../fonts/Montserrat-Medium.woff2") format("woff2"),
-    url("../fonts/Montserrat-Medium.woff") format("woff");
+  src: url("../fonts/Montserrat-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/Montserrat-Italic.woff2") format("woff2");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/Montserrat-BoldItalic.woff2") format("woff2");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Fontul de rezerva, cat timp Montserrat inca se incarca: Arial (sau
+   Helvetica / Roboto) marit si asezat ca sa ocupe cam cat Montserrat.
+   Cand vine fontul adevarat, textul nu mai sare si randurile nu se rup
+   altfel. Valorile sunt masurate pe Arial, separat pentru normal si bold. */
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica Neue"),
+    local("Helvetica"), local("Roboto"), local("Roboto-Regular");
+  font-weight: normal;
+  size-adjust: 111.6%;
+  ascent-override: 86.75%;
+  descent-override: 22.49%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"),
+    local("Helvetica Neue Bold"), local("Helvetica-Bold"),
+    local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: bold;
+  size-adjust: 109.6%;
+  ascent-override: 88.31%;
+  descent-override: 22.9%;
+  line-gap-override: 0%;
 }
 
 /* In afara paginii (sub footer, cand pagina e trasa in sus/jos pe telefon,
@@ -69,6 +87,9 @@
    fara fundal propriu, ex. /impressum, se vad la fel). */
 html {
   background-color: var(--background-color-dark);
+  /* Fara dreptunghiul gri/albastru pe care telefonul il pune peste un link
+     atins: apasarea se vede din stilurile :active ale fiecarui element */
+  -webkit-tap-highlight-color: transparent;
 }
 body {
   background-color: #fff;
@@ -161,19 +182,60 @@ html.tema-kids {
   --card-persoana-rol: var(--third-accent-color);
 }
 
+/* =========================
+    Trecerea intre pagini
+   =========================
+   La click pe un link din site, pagina noua se asaza usor peste cea veche
+   (apare in 0.3s, urcand cativa pixeli), in loc sa clipeasca. Meniul de
+   sus are nume propriu (view-transition-name), deci ramane pe loc cat se
+   schimba pagina. Merge in Chrome, Edge si Safari 18.2+; celelalte
+   browsere schimba pagina ca pana acum. Fara animatie cand sistemul cere
+   mai putina miscare. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+/* Pagina veche ramane pe loc, dedesubt, pana cand cea noua a aparut de
+   tot peste ea: intre ele nu se vede niciodata fundalul. */
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: pagina-noua 0.3s cubic-bezier(0.2, 0, 0, 1) both;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+@keyframes pagina-noua {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+/* Bara de sus: pe calculator .navigation-wrapper, pe telefon
+   .nav-mobile-bar (cealalta e ascunsa, deci numele apare o singura data).
+   Cu meniul de pe telefon deschis, bara ramane in poza paginii vechi, sub
+   umbra meniului, ca sa nu sara deasupra lui. */
+.navigation-wrapper,
+.nav-mobile-bar {
+  view-transition-name: bara-sus;
+}
+.nav-hamburger-slot {
+  view-transition-name: buton-meniu;
+}
+html.no-scroll .nav-mobile-bar {
+  view-transition-name: none;
+}
+
 /* Hamburger Menu Stlye */
 #nav-icon-hamburger {
   width: 42px;
   height: 31.5px;
   display: none;
   position: relative;
-  -webkit-transform: rotate(0deg);
-  -moz-transform: rotate(0deg);
-  -o-transform: rotate(0deg);
   transform: rotate(0deg);
-  -webkit-transition: 0.3s ease-in-out;
-  -moz-transition: 0.3s ease-in-out;
-  -o-transition: 0.3s ease-in-out;
   transition: 0.3s ease-in-out;
   cursor: pointer;
 }
@@ -186,40 +248,22 @@ html.tema-kids {
   border-radius: 6.3px;
   opacity: 1;
   left: 0;
-  -webkit-transform: rotate(0deg);
-  -moz-transform: rotate(0deg);
-  -o-transform: rotate(0deg);
   transform: rotate(0deg);
-  -webkit-transition: 0.25s ease-in-out;
-  -moz-transition: 0.25s ease-in-out;
-  -o-transition: 0.25s ease-in-out;
   transition: 0.25s ease-in-out;
 }
 #nav-icon-hamburger span:nth-child(1) {
   top: 0px;
-  -webkit-transform-origin: left center;
-  -moz-transform-origin: left center;
-  -o-transform-origin: left center;
   transform-origin: left center;
 }
 #nav-icon-hamburger span:nth-child(2) {
   top: 12.6px;
-  -webkit-transform-origin: left center;
-  -moz-transform-origin: left center;
-  -o-transform-origin: left center;
   transform-origin: left center;
 }
 #nav-icon-hamburger span:nth-child(3) {
   top: 25.2px;
-  -webkit-transform-origin: left center;
-  -moz-transform-origin: left center;
-  -o-transform-origin: left center;
   transform-origin: left center;
 }
 #nav-icon-hamburger.open span:nth-child(1) {
-  -webkit-transform: rotate(45deg);
-  -moz-transform: rotate(45deg);
-  -o-transform: rotate(45deg);
   transform: rotate(45deg);
   top: -2px;
   left: 5.6px;
@@ -229,9 +273,6 @@ html.tema-kids {
   opacity: 0;
 }
 #nav-icon-hamburger.open span:nth-child(3) {
-  -webkit-transform: rotate(-45deg);
-  -moz-transform: rotate(-45deg);
-  -o-transform: rotate(-45deg);
   transform: rotate(-45deg);
   top: 27.3px;
   left: 5.6px;
@@ -281,9 +322,13 @@ html.tema-kids {
   cursor: pointer;
   transition: 0.3s;
 }
-.btn:hover,
-.btn:focus {
+.btn:focus-visible {
   background-color: var(--accent-hover);
+}
+@media (hover: hover) {
+  .btn:hover {
+    background-color: var(--accent-hover);
+  }
 }
 .btn:active {
   background-color: var(--accent-hover);
@@ -301,16 +346,28 @@ html.tema-kids {
 }
 
 /* --- Buton transparent: doar contur si text in culoarea temei. La hover
-   si dupa click (focus) se umple, ca .btn, cu text alb (fundalul vine
-   din .btn:hover / .btn:focus) --- */
+   si la focus de la tastatura se umple, ca .btn, cu text alb (fundalul vine
+   din .btn:hover / .btn:focus-visible). Hover-ul doar unde exista mouse
+   (@media (hover: hover)), ca pe telefon sa nu ramana colorat dupa atingere --- */
 .btn-transparent {
   background-color: transparent;
   border: 2px solid var(--accent);
   color: var(--accent);
 }
-.btn-transparent:hover,
-.btn-transparent:focus {
+.btn-transparent:focus-visible {
   border: 2px solid var(--accent-hover);
+  color: var(--white-text-color);
+}
+@media (hover: hover) {
+  .btn-transparent:hover {
+    border: 2px solid var(--accent-hover);
+    color: var(--white-text-color);
+  }
+}
+/* Apasarea (si pe telefon): plin, ca la hover. Fara ea, fundalul din
+   .btn:active ar ramane cu textul in culoarea temei, greu de citit. */
+.btn-transparent:active {
+  border-color: var(--accent-hover);
   color: var(--white-text-color);
 }
 
@@ -446,7 +503,6 @@ html.tema-kids {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
   /* Bara de derulare ascunsa: pe calculator se merge cu sagetile */
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -550,8 +606,10 @@ html.tema-kids {
   transition: 0.4s ease-in-out;
   display: block;
 }
-.card-persoana:hover img {
-  transform: scale(1.04);
+@media (hover: hover) {
+  .card-persoana:hover img {
+    transform: scale(1.04);
+  }
 }
 .card-persoana-text {
   display: flex;
@@ -599,9 +657,11 @@ html.tema-kids {
   transition: background-color 0.25s ease, border-color 0.25s ease;
   cursor: pointer;
 }
-.card-persoana-contact:hover {
-  background-color: var(--accent);
-  border-color: var(--accent);
+@media (hover: hover) {
+  .card-persoana-contact:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
 }
 .card-persoana-contact:focus-visible {
   outline: 2px solid var(--accent);
@@ -613,7 +673,16 @@ html.tema-kids {
   color: var(--small-text-color-dark);
   transition: color 0.25s ease;
 }
-.card-persoana-contact:hover svg {
+@media (hover: hover) {
+  .card-persoana-contact:hover svg {
+    color: var(--white-text-color);
+  }
+}
+.card-persoana-contact:active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+.card-persoana-contact:active svg {
   color: var(--white-text-color);
 }
 
@@ -635,9 +704,11 @@ html.tema-kids {
   padding: 1.25em 1em;
   transition: background 0.25s, border-color 0.25s;
 }
-.card-transparent:hover {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.18);
+@media (hover: hover) {
+  .card-transparent:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
 }
 .card-transparent h3 {
   font-size: var(--fs-small);
@@ -877,14 +948,6 @@ a {
 .felx-direction-row-reverse {
   flex-direction: row-reverse;
 }
-.flex-column {
-  display: flex;
-  flex-direction: column;
-}
-.flex-row {
-  display: flex;
-  flex-direction: row;
-}
 .flex-center {
   display: flex;
   justify-content: center;
@@ -948,15 +1011,16 @@ a {
   font-weight: 400;
   margin-bottom: 1em;
 }
-.overflow-hidden {
-  overflow: hidden;
-}
 /* Image Style */
 .image-cell img {
   width: 100%;
   border-radius: 0.5em;
 }
+/* Pozele au in HTML width/height (marimea reala): browserul le tine locul
+   inainte sa se incarce, ca pagina sa nu sara. `height: auto` pastreaza
+   proportia cand CSS-ul le schimba doar latimea. */
 img {
+  height: auto;
   user-select: none;
   -webkit-user-drag: none;
   -moz-user-select: none;
@@ -967,25 +1031,37 @@ img {
 .image-cell {
   border-radius: 0.5em;
 }
-/* Image Fade in Effect */
-.fadeIn {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.5s ease;
-}
-.fadeIn.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-/* Image Fade in Effect */
+/* Aparitia la scroll: effects.js adauga .visible cand elementul intra in
+   ecran. Doar opacitatea si pozitia, nu `all`: cu `all`, orice hover al
+   elementului mergea si el in 0.5s.
+   Atentie: un element cu `transition` propriu, scris mai jos, o pierde pe
+   aceasta. Pentru el se scrie o regula comuna, cu ambele (ca mai jos). */
+.fadeIn,
 .fadeInDelay {
   opacity: 0;
   transform: translateY(30px);
-  transition: all 0.5s ease;
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
+.fadeIn.visible,
 .fadeInDelay.visible {
   opacity: 1;
   transform: translateY(0);
+}
+.card-transparent.fadeIn {
+  transition: opacity 0.5s ease, transform 0.5s ease, background 0.25s,
+    border-color 0.25s;
+}
+.btn.fadeInDelay {
+  transition: opacity 0.5s ease, transform 0.5s ease, background-color 0.3s,
+    border-color 0.3s, color 0.3s;
+}
+/* Cine a cerut din telefon/sistem mai putina miscare: elementele doar se
+   estompeaza, fara sa urce */
+@media (prefers-reduced-motion: reduce) {
+  .fadeIn,
+  .fadeInDelay {
+    transform: none;
+  }
 }
 
 .plus-line {

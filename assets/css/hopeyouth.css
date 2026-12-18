@@ -6,7 +6,7 @@
       160deg,
       rgba(20, 11, 5, 0.92) 0%, rgba(20, 11, 5, 0.55) 100%
     ),
-    url("../img//backgrounds/hopeyouth_background.webp") center / cover no-repeat;
+    url("../img/backgrounds/hopeyouth_background.webp") center / cover no-repeat;
   /* Sub poza (cat se incarca): culoarea inchisa a sectiunii. */
   background-color: var(--background-color-dark);
   align-items: flex-start !important;

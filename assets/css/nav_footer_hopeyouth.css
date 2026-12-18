@@ -39,10 +39,6 @@
   padding: 0.75em 5em;
   background-color: var(--background-color-dark);
 }
-.logo a,
-#navigationWrapper {
-  -webkit-tap-highlight-color: transparent;
-}
 .logo img {
   width: 15em;
 }
@@ -59,7 +55,14 @@
   color: var(--white-text-color);
   transition: 0.2s;
 }
-.nav-links-list li a:hover {
+@media (hover: hover) {
+  .nav-links-list li a:hover {
+    color: var(--second-accent-color);
+  }
+}
+/* :active = apasarea, care se vede si pe telefon/tableta (hover-ul e doar
+   pentru mouse). Peste tot acelasi efect ca la hover. */
+.nav-links-list li a:active {
   color: var(--second-accent-color);
 }
 
@@ -116,7 +119,13 @@
   white-space: nowrap;
   transition: background-color 0.15s ease;
 }
-.nav-links-list .dropdown li a:hover {
+@media (hover: hover) {
+  .nav-links-list .dropdown li a:hover {
+    color: var(--second-accent-color);
+    background-color: rgba(8, 20, 27, 0.06);
+  }
+}
+.nav-links-list .dropdown li a:active {
   color: var(--second-accent-color);
   background-color: rgba(8, 20, 27, 0.06);
 }
@@ -138,10 +147,18 @@
   background-color: transparent;
   border: 1px solid var(--white-text-color);
 }
-#donation-btn:hover {
+@media (hover: hover) {
+  #donation-btn:hover {
+    background-color: var(--donation-color-hover);
+    border: 1px solid var(--donation-color-hover);
+    color: var(--white-text-color);
+  }
+}
+/* Separat de .btn:active: id-ul castiga in fata lui si fundalul ar
+   ramane transparent */
+#donation-btn:active {
   background-color: var(--donation-color-hover);
-  border: 1px solid var(--donation-color-hover);
-  color: var(--white-text-color);
+  border-color: var(--donation-color-hover);
 }
 /* ========
     Footer
@@ -169,7 +186,13 @@
   color: var(--small-text-color-dark);
   transition: 0.2s;
 }
-.footer-section a:hover {
+@media (hover: hover) {
+  .footer-section a:hover {
+    text-decoration: underline;
+    color: var(--white-text-color);
+  }
+}
+.footer-section a:active {
   text-decoration: underline;
   color: var(--white-text-color);
 }
@@ -190,7 +213,13 @@
   text-decoration: none;
   transition: color 0.2s;
 }
-.footer-section ul li a:hover {
+@media (hover: hover) {
+  .footer-section ul li a:hover {
+    color: var(--white-text-color);
+    text-decoration: underline;
+  }
+}
+.footer-section ul li a:active {
   color: var(--white-text-color);
   text-decoration: underline;
 }
@@ -214,8 +243,17 @@
   color: var(--white-text-color);
   transition: color 0.2s, border-color 0.2s;
 }
-.social-icons a:hover,
 .social-icons a:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+@media (hover: hover) {
+  .social-icons a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+}
+.social-icons a:active {
   color: var(--accent);
   border-color: var(--accent);
 }
@@ -263,7 +301,12 @@
 .footer-bottom a {
   color: var(--small-text-color-dark);
 }
-.footer-bottom a:hover {
+@media (hover: hover) {
+  .footer-bottom a:hover {
+    text-decoration: underline;
+  }
+}
+.footer-bottom a:active {
   text-decoration: underline;
 }
 
@@ -313,13 +356,9 @@
   z-index: 99;
   background-color: var(--background-color-dark);
   transition: background 0.3s ease, height 0.3s ease;
-  -webkit-tap-highlight-color: transparent;
 }
 .nav-mobile-bar.scrolled {
   height: 4em;
-}
-.nav-mobile-bar .logo a {
-  -webkit-tap-highlight-color: transparent;
 }
 .nav-mobile-bar .logo img {
   width: 13em;
@@ -335,7 +374,6 @@
   z-index: 105;
   align-items: center;
   transition: height 0.3s ease;
-  -webkit-tap-highlight-color: transparent;
 }
 .nav-hamburger-slot.scrolled {
   height: 4em;
@@ -388,10 +426,16 @@
   color: var(--white-text-color);
   text-transform: uppercase;
   transition: color 0.2s;
-  -webkit-tap-highlight-color: transparent;
 }
-.nav-mobile-drawer li a:hover,
 .nav-mobile-drawer li a.active {
+  color: var(--second-accent-color);
+}
+@media (hover: hover) {
+  .nav-mobile-drawer li a:hover {
+    color: var(--second-accent-color);
+  }
+}
+.nav-mobile-drawer li a:active {
   color: var(--second-accent-color);
 }
 .mobile-category {
@@ -419,7 +463,13 @@
   flex-shrink: 0;
   transition: opacity 0.2s, transform 0.2s;
 }
-.mobile-sub-link a:hover::before {
+@media (hover: hover) {
+  .mobile-sub-link a:hover::before {
+    opacity: 1;
+    transform: translateX(0.2em);
+  }
+}
+.mobile-sub-link a:active::before {
   opacity: 1;
   transform: translateX(0.2em);
 }
@@ -434,7 +484,12 @@
   font-size: var(--fs-h5) !important;
   color: var(--white-text-color) !important;
 }
-.mobile-donation-item a:hover {
+@media (hover: hover) {
+  .mobile-donation-item a:hover {
+    background-color: var(--donation-color-hover);
+  }
+}
+.mobile-donation-item a:active {
   background-color: var(--donation-color-hover);
 }
 

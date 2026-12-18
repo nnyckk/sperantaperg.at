@@ -12,6 +12,15 @@
   z-index: 9999;
   max-width: 400px;
   margin-right: auto;
+  /* Intra lin (urca putin si apare), iar la inchidere se estompeaza:
+     cookie.js il afiseaza si apoi ii pune / scoate .vizibil */
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+#cookie-banner.vizibil {
+  opacity: 1;
+  transform: none;
 }
 #cookie-banner p {
   margin: 0 0 0.5rem;
@@ -22,7 +31,13 @@
   color: var(--first-accent-color);
   text-decoration: none;
 }
-#cookie-banner a:hover {
+@media (hover: hover) {
+  #cookie-banner a:hover {
+    color: var(--first-accent-color-hover);
+    text-decoration: underline;
+  }
+}
+#cookie-banner a:active {
   color: var(--first-accent-color-hover);
   text-decoration: underline;
 }
@@ -42,7 +57,12 @@
   background-color: var(--first-accent-color);
   color: var(--white-text-color);
 }
-#cookie-accept:hover {
+@media (hover: hover) {
+  #cookie-accept:hover {
+    background-color: var(--first-accent-color-hover);
+  }
+}
+#cookie-accept:active {
   background-color: var(--first-accent-color-hover);
 }
 #cookie-decline {
@@ -50,9 +70,16 @@
   border: 1px solid var(--background-color-dark);
   color: var(--background-color-dark);
 }
-#cookie-decline:hover {
+@media (hover: hover) {
+  #cookie-decline:hover {
+    background-color: var(--donation-color-hover);
+    border: 1px solid var(--donation-color-hover);
+    color: var(--white-text-color);
+  }
+}
+#cookie-decline:active {
   background-color: var(--donation-color-hover);
-  border: 1px solid var(--donation-color-hover);
+  border-color: var(--donation-color-hover);
   color: var(--white-text-color);
 }
 @media (max-width: 1025px) {

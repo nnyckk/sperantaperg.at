@@ -19,11 +19,12 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="assets/css/layout.css?v=05" />
-    <link rel="stylesheet" href="assets/css/ce-credem.css?v=01" />
-    <link rel="stylesheet" href="assets/css/nav_footer.css?v=03" />
-    <link rel="stylesheet" href="assets/css/cookie.css?v=01" />
-    <script src="https://js.churchcenter.com/modal/v1" defer></script>
+    <link rel="preload" href="/assets/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/layout.css?v=07" />
+    <link rel="stylesheet" href="assets/css/ce-credem.css?v=04" />
+    <link rel="stylesheet" href="assets/css/nav_footer.css?v=05" />
+    <link rel="stylesheet" href="assets/css/cookie.css?v=03" />
     <!-- Favicons -->
     <link
       rel="icon"
@@ -31,7 +32,6 @@
       href="/favicon-96x96.png"
       sizes="96x96"
     />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link
       rel="apple-touch-icon"
@@ -54,7 +54,7 @@
         <nav>
           <ul class="nav-links-list">
             <li><a href="/">Acasă</a></li>
-            <li><a href="/noutati">Noutăți</a></li>
+            <li><a href="/noutati/">Noutăți</a></li>
             <li class="has-dropdown">
               <span class="dropdown-title">Cunoaște-ne</span>
               <ul class="dropdown">
@@ -99,7 +99,7 @@
       <nav class="nav-mobile-drawer" id="nav-menu">
         <ul>
           <li><a href="/">Acasă</a></li>
-          <li><a href="/noutati">Noutăți</a></li>
+          <li><a href="/noutati/">Noutăți</a></li>
           <li class="mobile-divider-item"><hr class="mobile-divider" /></li>
           <li class="mobile-category-item">
             <span class="mobile-category">Cunoaște-ne</span>
@@ -181,6 +181,8 @@
             <div class="image-cell">
               <img
                 src="assets/img/ce_credem/church1.webp"
+                width="700"
+                height="394"
                 alt=""
                 loading="lazy"
               />
@@ -224,6 +226,8 @@
             <div class="image-cell">
               <img
                 src="assets/img/ce_credem/church2.webp"
+                width="700"
+                height="394"
                 alt="Biserica Speranța Perg cântă"
                 loading="lazy"
               />
@@ -715,7 +719,7 @@
           <h4>Acces rapid</h4>
           <ul>
             <li><a href="/">Acasă</a></li>
-            <li><a href="/noutati">Noutăți</a></li>
+            <li><a href="/noutati/">Noutăți</a></li>
             <li><a href="/biblia">Biblia</a></li>
             <li><a href="/plan-de-citire">Plan de citire</a></li>
             <li><a href="/daruieste">Dăruiește</a></li>
@@ -866,10 +870,11 @@
     </div>
 
     <script src="assets/js/iconite.js?v=01" defer></script>
-    <script src="assets/js/navigation.js?v=02" defer></script>
-    <script src="assets/js/ce-credem.js?v=01" defer></script>
+    <script src="assets/js/navigation.js?v=03" defer></script>
+    <script src="assets/js/ce-credem.js?v=03" defer></script>
+    <script src="assets/js/versete-tooltip.js?v=01" data-versete=".accordion" defer></script>
     <script src="assets/js/effects.js?v=01" defer></script>
-    <script src="assets/js/cookie.js?v=01" defer></script>
+    <script src="assets/js/cookie.js?v=02" defer></script>
     <script src="assets/js/pwa.js?v=02" defer></script>
   </body>
 </html>

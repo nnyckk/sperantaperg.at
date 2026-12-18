@@ -17,20 +17,29 @@ self.addEventListener("install", event => {
   );
 });
 
-// Sterge cache-urile vechi (alta versiune)
+// Sterge cache-urile vechi (alta versiune) si porneste „navigation
+// preload”: cererea paginii pleaca spre server imediat, in paralel cu
+// pornirea acestui fisier, nu dupa (altfel fiecare pagina asteapta intai
+// sa porneasca service worker-ul, ~50-100 ms pe telefon)
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys()
-      .then(chei => Promise.all(chei.filter(c => c !== CACHE).map(c => caches.delete(c))))
-      .then(() => self.clients.claim())
+    Promise.all([
+      caches.keys().then(chei => Promise.all(chei.filter(c => c !== CACHE).map(c => caches.delete(c)))),
+      self.registration.navigationPreload && self.registration.navigationPreload.enable(),
+    ]).then(() => self.clients.claim())
   );
 });
 
 self.addEventListener("fetch", event => {
   const req = event.request;
-  // Deschiderea unei pagini: intai internetul; daca nu merge, pagina offline
+  // Deschiderea unei pagini: intai internetul (raspunsul deja cerut prin
+  // navigation preload, daca exista); daca nu merge, pagina offline
   if (req.mode === "navigate") {
-    event.respondWith(fetch(req).catch(() => caches.match(OFFLINE)));
+    event.respondWith(
+      Promise.resolve(event.preloadResponse)
+        .then(raspuns => raspuns || fetch(req))
+        .catch(() => caches.match(OFFLINE))
+    );
     return;
   }
   // Logo-ul de pe pagina offline (doar daca nu e internet)

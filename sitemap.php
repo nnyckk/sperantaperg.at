@@ -18,7 +18,7 @@ $JSON_FILE = __DIR__ . '/noutati/noutati.json';
 $PAGINI = [
     '/'                => ['index.html',           '1.0'],
     '/sunt-nou'        => ['sunt-nou.html',        '0.9'],
-    '/noutati'         => ['noutati.html',         '0.8'],
+    '/noutati/'        => ['noutati.html',         '0.8'],
     '/ce-credem'       => ['ce-credem.html',       '0.8'],
     '/echipa-speranta' => ['echipa-speranta.html', '0.8'],
     '/hopeyouth'       => ['hopeyouth.html',       '0.8'],
@@ -48,7 +48,7 @@ foreach ($PAGINI as $adresa => [$fisier, $prioritate]) {
     $cale = __DIR__ . '/' . $fisier;
     if (!is_file($cale)) continue;
     $lastmod = date('Y-m-d', filemtime($cale));
-    if ($adresa === '/noutati') {
+    if ($adresa === '/noutati/') {
         // Lista de noutati se schimba cand apare un articol nou.
         foreach ($articole as $art) {
             $d = data_articol($art);

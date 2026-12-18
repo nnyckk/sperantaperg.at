@@ -23,10 +23,28 @@ function pornesteAnalytics() {
   document.head.appendChild(script);
 }
 
+// Bannerul intra si iese lin (tranzitia e in cookie*.css, pe .vizibil).
+// La aratare: intai display block, iar .vizibil abia la cadrul urmator,
+// altfel browserul sare direct la starea finala, fara tranzitie.
+function arataBannerul(banner) {
+  banner.style.display = "block";
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => banner.classList.add("vizibil"))
+  );
+}
+// La ascundere: se estompeaza, apoi dispare de tot (display none), dupa
+// cat tine tranzitia (0.35s)
+function ascundeBannerul(banner) {
+  banner.classList.remove("vizibil");
+  setTimeout(() => {
+    banner.style.display = "none";
+  }, 350);
+}
+
 // Apelat de butoanele Accept / Decline din bannerul de cookie-uri.
 function handleCookieConsent(accepted) {
   localStorage.setItem("cookieConsent", accepted ? "accepted" : "refused");
-  document.getElementById("cookie-banner").style.display = "none";
+  ascundeBannerul(document.getElementById("cookie-banner"));
   if (accepted) {
     pornesteAnalytics();
     // Pentru ce mai asteapta acordul pe pagina (ex. harta de pe /sunt-nou)
@@ -41,7 +59,7 @@ if (localStorage.getItem("cookieConsent") === "accepted") {
 window.addEventListener("load", function () {
   if (!localStorage.getItem("cookieConsent")) {
     setTimeout(() => {
-      document.getElementById("cookie-banner").style.display = "block";
+      arataBannerul(document.getElementById("cookie-banner"));
     }, 3000); // delay 3 seconds
   }
 });

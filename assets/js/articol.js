@@ -590,7 +590,7 @@
         document.getElementById('articolContent').innerHTML = `
           <div style="text-align:center; padding: 3em 0;">
             <p class="paragraph">Ne pare rău, articolul căutat nu există sau a fost șters.</p>
-            <a href="/noutati" class="btn" style="margin-top:1.5em;">← Înapoi la Noutăți</a>
+            <a href="/noutati/" class="btn" style="margin-top:1.5em;">← Înapoi la Noutăți</a>
           </div>`;
         // Fara asta, titlul si mesajul raman invizibile (opacity 0 din .fadeIn)
         observeFade();

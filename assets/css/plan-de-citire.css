@@ -127,8 +127,10 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.plan-restante a:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .plan-restante a:hover {
+    color: var(--accent);
+  }
 }
 
 /* ===================

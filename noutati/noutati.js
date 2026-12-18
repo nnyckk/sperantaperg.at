@@ -331,36 +331,55 @@
         renderPage();
       });
 
-      // ── Hamburger ─────────────────────────────────────────────
-
-      // Filter bar goes compact once it reaches the nav
+      // ── Bara de filtre, lipita sub meniu ──────────────────────
+      // Sta lipita (sticky) chiar sub bara de sus si primeste .compact (o
+      // umbra) cand s-a lipit. Inaltimea meniului se masoara doar la
+      // incarcare si la redimensionare, iar lipirea o anunta browserul
+      // (IntersectionObserver): la scroll nu se mai calculeaza nimic.
       const filterBar = document.querySelector('.noutati-filter-bar');
       const nav = document.getElementById('navigationWrapper');
       const mobileBar = document.getElementById('nav-mobile-bar');
+      let navHeight = -1;
+      let observatorBara = null;
 
-      function getNavHeight() {
-        const mobile = getComputedStyle(mobileBar).display !== 'none';
-        return (mobile ? mobileBar : nav).getBoundingClientRect().height;
+      // Pe calculator meniul se micsoreaza dupa primii pasi de scroll
+      // (.scrolled, navigation.js), iar bara de filtre ajunge sus abia dupa
+      // aceea: o lipim sub meniul mic. Il masuram in starea mica, fara
+      // tranzitie, ca sa iasa direct marimea finala.
+      function masoaraMeniul() {
+        if (getComputedStyle(mobileBar).display !== 'none') {
+          return mobileBar.getBoundingClientRect().height;
+        }
+        const eraMic = nav.classList.contains('scrolled');
+        nav.style.transition = 'none';
+        nav.classList.add('scrolled');
+        const inaltime = nav.getBoundingClientRect().height;
+        if (!eraMic) nav.classList.remove('scrolled');
+        nav.getBoundingClientRect(); // inapoi tot fara tranzitie
+        nav.style.transition = '';
+        return inaltime;
       }
 
-      function updateFilterBarTop() {
-        filterBar.style.top = getNavHeight() + 'px';
+      function aseazaBaraDeFiltre() {
+        const inaltime = masoaraMeniul();
+        if (inaltime === navHeight) return;
+        navHeight = inaltime;
+        filterBar.style.top = navHeight + 'px';
+
+        // Lipita, bara sta la navHeight: linia de 1px de sub meniu o taie,
+        // deci nu se mai vede intreaga (ratio < 1). Jos pe ecran nu e taiata
+        // de linia de sus, de aici verificarea pozitiei.
+        if (observatorBara) observatorBara.disconnect();
+        const linie = Math.ceil(navHeight) + 1;
+        observatorBara = new IntersectionObserver(([e]) => {
+          filterBar.classList.toggle('compact',
+            e.intersectionRatio < 1 && e.boundingClientRect.top < linie);
+        }, { rootMargin: `-${linie}px 0px 0px 0px`, threshold: 1 });
+        observatorBara.observe(filterBar);
       }
 
-      updateFilterBarTop();
-      window.addEventListener('resize', updateFilterBarTop);
-
-      // Cel mult o data pe cadru: evenimentul de scroll vine de zeci de ori
-      // pe secunda, iar fiecare citire de dimensiuni forteaza un recalcul.
-      let filterBarTicking = false;
-      window.addEventListener('scroll', () => {
-        if (filterBarTicking) return;
-        filterBarTicking = true;
-        requestAnimationFrame(() => {
-          filterBarTicking = false;
-          const navHeight = getNavHeight();
-          filterBar.style.top = navHeight + 'px';
-          const filterTop = filterBar.getBoundingClientRect().top;
-          filterBar.classList.toggle('compact', filterTop <= navHeight + 1);
-        });
-      }, { passive: true });
+      aseazaBaraDeFiltre();
+      window.addEventListener('resize', aseazaBaraDeFiltre);
+      // Logo-ul si fonturile pot schimba putin inaltimea meniului
+      window.addEventListener('load', aseazaBaraDeFiltre);
+      if (document.fonts) document.fonts.ready.then(aseazaBaraDeFiltre);

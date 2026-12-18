@@ -21,7 +21,13 @@
   color: var(--first-accent-color);
   font-weight: 700;
 }
-.impressum a:hover {
+@media (hover: hover) {
+  .impressum a:hover {
+    color: var(--first-accent-color-hover);
+    text-decoration: underline;
+  }
+}
+.impressum a:active {
   color: var(--first-accent-color-hover);
   text-decoration: underline;
 }

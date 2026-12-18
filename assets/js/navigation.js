@@ -82,3 +82,112 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+
+// ── Apasarea pe iPhone / iPad ────────────────────────────────
+// Safari aplica stilurile :active (cum arata un link sau un buton cat e
+// apasat, vezi CSS-ul) doar daca pagina asculta atingerile. Ascultatorul
+// nu face nimic altceva.
+document.addEventListener("touchstart", function () {}, { passive: true });
+
+// ── Paginile se deschid mai repede ───────────────────────────
+// Cand mouse-ul sta putin pe un link din site (sau degetul apasa pe el),
+// browserul cere pagina din timp, iar click-ul o deschide aproape instant
+// (Chrome, Edge; celelalte browsere ignora regulile). Nu se cer din timp:
+// datele (/api), fisierele din /assets si pozele versetului, descarcarile
+// si linkurile care se deschid in alt tab sau in fereastra Church Center.
+if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+  const reguli = document.createElement("script");
+  reguli.type = "speculationrules";
+  reguli.textContent = JSON.stringify({
+    prefetch: [
+      {
+        where: {
+          and: [
+            { href_matches: "/*" },
+            { not: { href_matches: "/api/*" } },
+            { not: { href_matches: "/assets/*" } },
+            { not: { href_matches: "/versetul-zilei/*" } },
+            {
+              not: {
+                selector_matches:
+                  "[download], [target='_blank'], [data-open-in-church-center-modal]",
+              },
+            },
+          ],
+        },
+        eagerness: "moderate",
+      },
+    ],
+  });
+  document.head.appendChild(reguli);
+}
+
+// ── Formularele Church Center ────────────────────────────────
+// Linkurile cu data-open-in-church-center-modal (din footer, de pe /kids,
+// /hopeyouth...) deschid formularul intr-o fereastra peste pagina, pe
+// calculator, sau intr-un tab nou, pe telefon. Scriptul Church Center se
+// incarca abia cand e nevoie de el (mouse-ul ajunge pe un astfel de link,
+// sau primul click), nu pe fiecare pagina. Pe telefon nu se incarca deloc:
+// acolo el oricum doar deschide un tab nou, deci facem asta direct.
+(function () {
+  const LINK =
+    "a[href][data-open-in-church-center-modal='true'], a[href*='open-in-church-center-modal=true']";
+  const SCRIPT = "https://js.churchcenter.com/modal/v1";
+  // Aceeasi regula ca in scriptul lor: telefon/tableta sau pagina fara
+  // https => tab nou in loc de fereastra peste pagina
+  const TAB_NOU =
+    /Tablet|iPad|Mobile|Windows Phone|Lumia|Android|webOS|iPhone|iPod|Blackberry|PlayBook|BB10|Opera Mini|\bCrMo\/|Opera Mobi/i.test(
+      navigator.userAgent
+    ) || location.protocol !== "https:";
+  let incarcare = null;
+
+  function incarcaScriptul() {
+    if (!incarcare) {
+      incarcare = new Promise(function (gata, eroare) {
+        const script = document.createElement("script");
+        script.src = SCRIPT;
+        script.onload = gata;
+        script.onerror = eroare;
+        document.head.appendChild(script);
+      });
+    }
+    return incarcare;
+  }
+
+  function linkulDin(e) {
+    return e.target && e.target.closest ? e.target.closest(LINK) : null;
+  }
+
+  // Din timp, ca fereastra sa se deschida fara asteptare la click
+  function pregateste(e) {
+    if (!TAB_NOU && linkulDin(e)) incarcaScriptul();
+  }
+  document.addEventListener("pointerover", pregateste, { passive: true });
+  document.addEventListener("focusin", pregateste);
+
+  document.addEventListener("click", function (e) {
+    const link = linkulDin(e);
+    // Odata incarcat, scriptul lor se ocupa singur de click
+    if (!link || window.ChurchCenterModal || e.defaultPrevented) return;
+    // Ctrl/Cmd/Shift + click, rotita: browserul il deschide cum stie el
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (TAB_NOU) {
+      // Ca scriptul lor: tab nou, cu semnul ca formularul vine de pe site
+      const adresa = new URL(link.href);
+      adresa.searchParams.set("open-in-church-center-modal", "true");
+      window.open(adresa.href, "_blank");
+      return;
+    }
+    incarcaScriptul().then(
+      function () {
+        window.ChurchCenterModal.open(link.href);
+      },
+      // Scriptul nu s-a putut incarca (fara internet, blocat): formularul
+      // se deschide ca pagina obisnuita
+      function () {
+        location.href = link.href;
+      }
+    );
+  });
+})();
