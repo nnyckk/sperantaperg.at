@@ -1,5 +1,5 @@
 /* ==================
-   stiri.css  — v2
+   noutati.css  — v2
    Stiluri pentru pagina de Noutăți — Speranța Perg
    Depinde de: layout.css, nav_footer.css
    ================== */
@@ -11,7 +11,7 @@
 }
 
 /* ── Hero ── */
-.stiri-hero {
+.noutati-hero {
   background: linear-gradient(
       160deg,
       rgba(8, 20, 27, 0.92) 0%,
@@ -23,7 +23,7 @@
 }
 
 /* ── Filter Bar ── */
-.stiri-filter-bar {
+.noutati-filter-bar {
   padding: 1.25em 0;
   border-bottom: 1px solid rgba(0, 0, 0, 0.07);
   position: sticky;
@@ -34,7 +34,7 @@
   -webkit-backdrop-filter: blur(12px);
   background-color: rgba(247, 248, 252, 0.92);
 }
-.stiri-filter-bar.compact {
+.noutati-filter-bar.compact {
   padding: 0.65em 0;
   box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
 }
@@ -98,7 +98,7 @@
 }
 
 /* Search input */
-.stiri-search {
+.noutati-search {
   border: 1.5px solid rgba(0, 0, 0, 0.12);
   border-radius: 0.25rem;
   padding: 0.45em 1.1em 0.45em 2.4em;
@@ -111,24 +111,24 @@
   width: 220px;
   transition: border-color 0.2s, box-shadow 0.2s, width 0.3s;
 }
-.stiri-search:focus {
+.noutati-search:focus {
   outline: none;
   border-color: var(--first-accent-color);
   box-shadow: 0 0 0 3px rgba(45, 140, 188, 0.12);
   width: 260px;
 }
-.stiri-search::placeholder {
+.noutati-search::placeholder {
   color: #aaa;
 }
 
 /* ── Section spacing ── */
-.stiri-grid-section {
+.noutati-grid-section {
   padding-top: 3.5em;
   padding-bottom: 5em;
 }
 
 /* ── Featured Article ── */
-.stiri-featured {
+.noutati-featured {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0;
@@ -140,18 +140,18 @@
   border: 1px solid rgba(0, 0, 0, 0.05);
   transition: box-shadow 0.3s, transform 0.3s;
 }
-.stiri-featured:hover {
+.noutati-featured:hover {
   box-shadow: var(--card-hover-shadow);
   transform: var(--card-hover-lift);
 }
 
-.stiri-featured-image {
+.noutati-featured-image {
   position: relative;
   min-height: 340px;
   background: var(--background-color-dark);
   overflow: hidden;
 }
-.stiri-featured-image img {
+.noutati-featured-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -159,7 +159,7 @@
 }
 
 /* gradient overlay pe imagine featured */
-.stiri-featured-image::after {
+.noutati-featured-image::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -171,7 +171,7 @@
   pointer-events: none;
 }
 
-.stiri-featured-content {
+.noutati-featured-content {
   padding: 2.5em 2.5em 2.5em 2em;
   display: flex;
   flex-direction: column;
@@ -179,22 +179,22 @@
   gap: 0.6em;
   border-left: 4px solid var(--first-accent-color);
 }
-.stiri-featured-content .subtitle {
+.noutati-featured-content .subtitle {
   font-size: var(--fs-h3);
   line-height: var(--lh-heading-small);
   color: var(--dark-text-color);
 }
-.stiri-featured-content .btn {
+.noutati-featured-content .btn {
   align-self: flex-start;
   margin-top: 0.5em;
 }
-.stiri-featured-content .paragraph {
+.noutati-featured-content .paragraph {
   color: var(--small-text-color-light);
   margin: 0.4em 0 0.2em;
 }
 
 /* ── Badge "Nou" ── */
-.stiri-badge-nou {
+.noutati-badge-nou {
   position: absolute;
   top: 1em;
   left: 1em;
@@ -210,7 +210,7 @@
 }
 
 /* ── Tag categorie ── */
-.stiri-tag {
+.noutati-tag {
   display: inline-block;
   font-family: "Montserrat", sans-serif;
   font-size: 0.68rem;
@@ -223,8 +223,8 @@
 }
 
 /* Culorile (.badge-*) sunt in layout.css. */
-.stiri-card-content .stiri-tag,
-.stiri-featured-content .stiri-tag {
+.noutati-card-content .noutati-tag,
+.noutati-featured-content .noutati-tag {
   align-self: flex-start;
 }
 
@@ -234,14 +234,14 @@
 }
 
 /* ── Cards Grid ── */
-.stiri-grid {
+.noutati-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5em;
 }
 
 /* ── Card ── */
-.stiri-card {
+.noutati-card {
   background: #fff;
   border-radius: 0.65em;
   overflow: hidden;
@@ -251,12 +251,12 @@
   transition: transform 0.28s ease, box-shadow 0.28s ease;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
-.stiri-card:hover {
+.noutati-card:hover {
   transform: var(--card-hover-lift);
   box-shadow: var(--card-hover-shadow);
 }
 
-.stiri-card-link {
+.noutati-card-link {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -264,16 +264,16 @@
 }
 
 /* Proportia thumbnail-ului de anunt (card01, 1200x630, vezi
-   assets/img/stiri/FORMATE-POZE.md): afisul se vede intreg pe orice ecran,
+   assets/img/noutati/FORMATE-POZE.md): afisul se vede intreg pe orice ecran,
    in loc sa fie taiat de o inaltime fixa. */
-.stiri-card-image {
+.noutati-card-image {
   position: relative;
   width: 100%;
   aspect-ratio: 1200 / 630;
   background: var(--background-color-dark);
   overflow: hidden;
 }
-.stiri-card-image img {
+.noutati-card-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -281,58 +281,58 @@
 }
 
 /* ── Aparitia cardurilor ──
-   .stiri-card si .stiri-featured isi declara propriul `transition`
+   .noutati-card si .noutati-featured isi declara propriul `transition`
    (pentru hover), care il suprascrie pe cel din .fadeIn (layout.css):
    opacitatea sarea instant si doar translatia se anima, de aici efectul
    sacadat. Aici animam explicit opacitatea; dupa ce cardul a aparut,
    JS-ul pune .ready si revenim la tranzitia scurta de hover. */
-.stiri-card.fadeIn,
-.stiri-featured.fadeIn {
+.noutati-card.fadeIn,
+.noutati-featured.fadeIn {
   transition: opacity 0.6s ease,
               transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 0.28s ease;
 }
-.stiri-card.fadeIn.ready,
-.stiri-featured.fadeIn.ready {
+.noutati-card.fadeIn.ready,
+.noutati-featured.fadeIn.ready {
   transition: var(--card-hover-transition);
 }
 
 /* Poza intra lin cand s-a incarcat, in loc sa apara brusc in card */
-.stiri-card-image img,
-.stiri-featured-image img {
+.noutati-card-image img,
+.noutati-featured-image img {
   opacity: 0;
   transition: opacity 0.4s ease;
 }
-.stiri-card-image img.loaded,
-.stiri-featured-image img.loaded {
+.noutati-card-image img.loaded,
+.noutati-featured-image img.loaded {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stiri-card.fadeIn,
-  .stiri-featured.fadeIn,
-  .stiri-card-image img,
-  .stiri-featured-image img {
+  .noutati-card.fadeIn,
+  .noutati-featured.fadeIn,
+  .noutati-card-image img,
+  .noutati-featured-image img {
     transition: none;
     transform: none;
   }
 }
 
-.stiri-card-content {
+.noutati-card-content {
   padding: 1.35em 1.35em 1.25em;
   display: flex;
   flex-direction: column;
   gap: 0.4em;
   flex: 1;
 }
-.stiri-card-title {
+.noutati-card-title {
   font-size: var(--fs-h5);
   line-height: var(--lh-heading-small);
   font-weight: 700;
   color: var(--dark-text-color);
   margin: 0.1em 0 0;
 }
-.stiri-card-excerpt {
+.noutati-card-excerpt {
   font-size: var(--fs-small);
   line-height: 1.55;
   color: var(--small-text-color-light);
@@ -344,7 +344,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.stiri-link {
+.noutati-link {
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
@@ -363,15 +363,15 @@
   transition: background 0.22s, color 0.22s, border-color 0.22s, transform 0.18s,
     box-shadow 0.22s;
 }
-.stiri-card:hover .stiri-link,
-.stiri-featured:hover .stiri-link,
-.stiri-link:hover {
+.noutati-card:hover .noutati-link,
+.noutati-featured:hover .noutati-link,
+.noutati-link:hover {
   background: var(--first-accent-color);
   color: #fff;
   transform: translateY(-2px);
   box-shadow: 0 4px 14px rgba(45, 140, 188, 0.28);
 }
-.stiri-arrow-icon {
+.noutati-arrow-icon {
   display: inline-block;
   width: 0.5em;
   height: 0.5em;
@@ -383,9 +383,9 @@
   margin-right: 0.15em;
   flex-shrink: 0;
 }
-.stiri-card:hover .stiri-arrow-icon,
-.stiri-featured:hover .stiri-arrow-icon,
-.stiri-link:hover .stiri-arrow-icon {
+.noutati-card:hover .noutati-arrow-icon,
+.noutati-featured:hover .noutati-arrow-icon,
+.noutati-link:hover .noutati-arrow-icon {
   transform: rotate(45deg) translate(3px, -3px);
 }
 
@@ -433,7 +433,7 @@
 }
 
 /* ── Load more ── */
-.stiri-load-more {
+.noutati-load-more {
   text-align: center;
   margin-top: 3em;
 }
@@ -441,21 +441,21 @@
 
 /* ── Responsive ── */
 @media (max-width: 1025px) {
-  .stiri-featured {
+  .noutati-featured {
     grid-template-columns: 1fr;
   }
   /* Pe o singura coloana poza ocupa toata latimea: pastram proportia
      lui card01, altfel o inaltime fixa ar taia jumatate din afis. */
-  .stiri-featured-image {
+  .noutati-featured-image {
     min-height: 0;
     aspect-ratio: 1200 / 630;
   }
-  .stiri-featured-content {
+  .noutati-featured-content {
     padding: 1.75em;
     border-left: none;
     border-top: 4px solid var(--first-accent-color);
   }
-  .stiri-grid {
+  .noutati-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .filter-wrapper {
@@ -465,22 +465,22 @@
   }
   /* 16px: sub acest prag iOS Safari mareste pagina la focus. Padding mai mic
      compenseaza, ca input-ul sa nu creasca vizual. */
-  .stiri-search {
+  .noutati-search {
     width: 100%;
     font-size: 16px;
     padding: 0.5em 0.75em 0.5em 2.2em;
     background-position: 0.7em center;
   }
-  .stiri-search:focus {
+  .noutati-search:focus {
     width: 100%;
   }
 }
 
 @media (max-width: 600px) {
-  .stiri-grid {
+  .noutati-grid {
     grid-template-columns: 1fr;
   }
-  .stiri-featured-content {
+  .noutati-featured-content {
     padding: 1.35em;
   }
 

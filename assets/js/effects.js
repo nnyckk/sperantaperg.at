@@ -56,7 +56,7 @@
   observe(document.body);
 
   // Unele elemente sunt create mai tarziu din JS (de exemplu cardul de
-  // stire de pe prima pagina, generat dupa ce se incarca stiri.json).
+  // stire de pe prima pagina, generat dupa ce se incarca noutati.json).
   // Le prindem si pe ele, ca sa nu ramana invizibile.
   new MutationObserver((mutations) => {
     mutations.forEach((m) =>

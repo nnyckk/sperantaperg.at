@@ -80,32 +80,45 @@
 .nav-dropdown-arrow {
   display: flex;
   align-items: center;
-  transition: transform 0.3s ease;
+  transform: perspective(60px) rotateX(0deg);
+  transition: transform 0.35s ease;
 }
-/* dropdown initially hidden with opacity + visibility */
+/* Intentionat putin mai groasa decat restul iconitelor (stroke 2), ca
+   sa se vada langa titlu; sageata o pune navigation.js */
+.nav-dropdown-arrow svg {
+  stroke-width: 2.5;
+}
+/* Meniul derulant, in acelasi stil ca meniul ⋯ de la versetul zilei
+   (cutie cu colturi rotunjite, chenar fin, umbra, randuri cu fundal la
+   hover), dar alb; la hover si textul ia culoarea de accent a paginii.
+   Ascuns cu opacity + visibility, ca sa apara lin. */
 .dropdown {
   position: absolute;
   top: 80%;
   left: 0;
+  min-width: 100%;
+  padding: 0.35rem;
   background-color: var(--background-color-light);
-  padding: 0.8em 1em;
-  border-radius: 0.25em;
-  box-shadow: 0 0.5em 1em rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(8, 20, 27, 0.08);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.75rem 2rem rgba(8, 20, 27, 0.15);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-10px);
   transition: opacity 0.2s ease, transform 0.3s ease, visibility 0.2s ease;
   z-index: 100;
-  min-width: 100%;
 }
 .nav-links-list .dropdown li a {
   display: block;
-  padding: 0.4em 0;
+  padding: 0.75em 0.85em;
+  border-radius: 0.35rem;
   color: var(--background-color-dark);
   white-space: nowrap;
+  transition: background-color 0.15s ease;
 }
-.dropdown li a:hover {
+.nav-links-list .dropdown li a:hover {
   color: var(--second-accent-color);
+  background-color: rgba(8, 20, 27, 0.06);
 }
 /* SHOW dropdown on hover */
 .has-dropdown:hover .dropdown {
@@ -113,8 +126,10 @@
   visibility: visible;
   transform: translateY(0);
 }
+/* Sageata nu se roteste, ci se rastoarna (flip pe orizontala, ca o
+   carte de joc intoarsa): ⌄ devine ⌃ */
 .has-dropdown:hover .nav-dropdown-arrow {
-  transform: rotate(180deg);
+  transform: perspective(60px) rotateX(180deg);
 }
 
 /* Donation Button */

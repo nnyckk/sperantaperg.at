@@ -6,7 +6,7 @@
 
 $SITE      = 'https://sperantaperg.at';
 $ROOT      = dirname(__DIR__);
-$JSON_FILE = __DIR__ . '/stiri.json';
+$JSON_FILE = __DIR__ . '/noutati.json';
 $HTML_FILE = $ROOT . '/articol.html';
 
 $CATEGORII = [
@@ -54,7 +54,7 @@ if ($art) {
         // A plain .jpg address (rewritten to og-image.php in .htaccess):
         // WhatsApp shows the big preview more reliably for a normal image URL
         // than for a .php?query one.
-        $ogImage = $SITE . '/stiri/og/' . $id . '-' . $stamp . '.jpg';
+        $ogImage = $SITE . '/noutati/og/' . $id . '-' . $stamp . '.jpg';
         $ogImgW  = 1200;
         $ogImgH  = 630;
         $ogImgT  = 'image/jpeg';

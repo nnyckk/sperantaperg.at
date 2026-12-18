@@ -4,11 +4,14 @@ api/cache/*.json
 # Config local cu cheia API (daca folosesti varianta cu fisier separat)
 api/config.local.php
 
-# Imagini OG generate automat de stiri/og-image.php (se refac singure)
-stiri/og-cache/
+# Pozele versetului zilei, facute de api/versetul-imagine.php (se refac singure)
+api/cache/versetul-imagine/
 
-# Variante de poze generate automat de stiri/img.php (se refac singure)
-stiri/img-cache/
+# Imagini OG generate automat de noutati/og-image.php (se refac singure)
+noutati/og-cache/
+
+# Variante de poze generate automat de noutati/img.php (se refac singure)
+noutati/img-cache/
 
 # Fisiere create de Finder pe Mac (nu sunt folosite de site)
 .DS_Store

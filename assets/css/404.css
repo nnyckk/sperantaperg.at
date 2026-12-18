@@ -1,0 +1,78 @@
+/* ==============================
+    Pagina 404 (adresa gresita)
+   ============================== */
+/* Toate caile din 404.html sunt absolute (/assets/...), pentru ca serverul
+   o poate arata la orice adresa, chiar /ceva/mai/adanc.
+   Pagina e simpla: alb, fara poza, mesajul pe mijloc si un buton spre Acasa. */
+.pagina-404 {
+  background-color: #fff;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+}
+/* Latimea ramane cea din layout.css (.container: 88%, cu margini pe
+   telefon). Nu pune width: 100% aici: textul ar ajunge pana la marginea
+   ecranului. */
+.pagina-404 .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+/* „Error 404” deasupra titlului: mare, in culoarea de accent */
+.pagina-404-cod {
+  font-size: var(--fs-h1); /* 40–64px */
+  font-weight: 800;
+  line-height: 1;
+  color: var(--first-accent-color);
+  text-transform: uppercase;
+  margin-bottom: 0.4em;
+}
+.pagina-404 h1 {
+  font-size: var(--fs-main);
+  line-height: var(--lh-heading-small);
+  text-wrap: balance;
+  margin-bottom: 0.35em;
+}
+/* „Se pare ca te-ai ratacit pe drum.” */
+.pagina-404-text {
+  font-size: var(--fs-h6);
+  line-height: var(--lh-body);
+  color: var(--small-text-color-light);
+  margin-bottom: 0.5em;
+}
+
+/* Adresa deschisa, sub text: partea gresita (calea) ingrosata */
+.pagina-404-adresa {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-body);
+  color: var(--small-text-color-light);
+}
+.pagina-404-adresa strong {
+  color: var(--dark-text-color);
+}
+
+/* Spatiul de deasupra butonului sta pe buton: adresa poate lipsi (fara JS) */
+.pagina-404 .btn {
+  margin-top: 1.75em;
+}
+
+/* Versetul de jos, ca cel din bannerul „Daruieste” de pe prima pagina */
+.pagina-404-verset {
+  margin: 2.5em 0 0;
+  padding-top: 1.25em;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+.pagina-404-verset p {
+  margin: 0;
+  font-style: italic;
+  color: var(--small-text-color-light);
+}
+.pagina-404-verset footer {
+  margin-top: 0.35em;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--first-accent-color);
+}

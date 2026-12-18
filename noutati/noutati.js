@@ -13,18 +13,18 @@
 
       const PERSON_ICON = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
 
-      const ARROW_ICON = `<span class="stiri-arrow-icon" aria-hidden="true"></span>`;
+      const ARROW_ICON = `<span class="noutati-arrow-icon" aria-hidden="true"></span>`;
 
       // ── Render featured ───────────────────────────────────────
       function renderFeatured(art) {
         return `
-          <div class="stiri-featured fadeIn" data-category="${art.categorie}" data-id="${art.id}">
-            <div class="stiri-featured-image">
-              ${art.poza ? `<img ${PozeStiri.attrs(art.poza, 'cardMare')} alt="${art.titlu}" loading="eager" fetchpriority="high" decoding="async" onload="this.classList.add('loaded')" />` : ''}
-              ${art.nou ? `<span class="stiri-badge-nou badge-new">Nou</span>` : ''}
+          <div class="noutati-featured fadeIn" data-category="${art.categorie}" data-id="${art.id}">
+            <div class="noutati-featured-image">
+              ${art.poza ? `<img ${PozeNoutati.attrs(art.poza, 'cardMare')} alt="${art.titlu}" loading="eager" fetchpriority="high" decoding="async" onload="this.classList.add('loaded')" />` : ''}
+              ${art.nou ? `<span class="noutati-badge-nou badge-new">Nou</span>` : ''}
             </div>
-            <div class="stiri-featured-content">
-              <span class="stiri-tag badge-${art.categorie}">${CATEGORII_LABEL[art.categorie] || art.categorie}</span>
+            <div class="noutati-featured-content">
+              <span class="noutati-tag badge-${art.categorie}">${CATEGORII_LABEL[art.categorie] || art.categorie}</span>
               <h2 class="subtitle">${art.titlu}</h2>
               <p class="small-text-light">${PERSON_ICON} ${art.autor} &nbsp;·&nbsp; ${formatData(art.data)}</p>
               <p class="paragraph">${art.rezumat}</p>
@@ -36,18 +36,18 @@
       // ── Render card ───────────────────────────────────────────
       function renderCard(art) {
         return `
-          <article class="stiri-card fadeIn" data-category="${art.categorie}" data-id="${art.id}">
-            <a href="/articol.html?id=${art.id}" class="stiri-card-link">
-              <div class="stiri-card-image">
-                ${art.poza ? `<img ${PozeStiri.attrs(art.poza, 'card')} alt="${art.titlu}" loading="lazy" decoding="async" onload="this.classList.add('loaded')" />` : ''}
-                ${art.nou ? `<span class="stiri-badge-nou badge-new">Nou</span>` : ''}
+          <article class="noutati-card fadeIn" data-category="${art.categorie}" data-id="${art.id}">
+            <a href="/articol.html?id=${art.id}" class="noutati-card-link">
+              <div class="noutati-card-image">
+                ${art.poza ? `<img ${PozeNoutati.attrs(art.poza, 'card')} alt="${art.titlu}" loading="lazy" decoding="async" onload="this.classList.add('loaded')" />` : ''}
+                ${art.nou ? `<span class="noutati-badge-nou badge-new">Nou</span>` : ''}
               </div>
-              <div class="stiri-card-content">
-                <span class="stiri-tag badge-${art.categorie}">${CATEGORII_LABEL[art.categorie] || art.categorie}</span>
-                <h3 class="stiri-card-title">${art.titlu}</h3>
+              <div class="noutati-card-content">
+                <span class="noutati-tag badge-${art.categorie}">${CATEGORII_LABEL[art.categorie] || art.categorie}</span>
+                <h3 class="noutati-card-title">${art.titlu}</h3>
                 <p class="small-text-light">${PERSON_ICON} ${art.autor} &nbsp;·&nbsp; ${formatData(art.data)}</p>
-                <p class="stiri-card-excerpt">${art.rezumat}</p>
-                <span class="stiri-link">Citește ${ARROW_ICON}</span>
+                <p class="noutati-card-excerpt">${art.rezumat}</p>
+                <span class="noutati-link">Citește ${ARROW_ICON}</span>
               </div>
             </a>
           </article>`;
@@ -135,13 +135,13 @@
         const featured = filteredArticole
           .filter(a => a.featured)
           .sort((a, b) => new Date(b.data) - new Date(a.data))[0];
-        afiseaza(document.getElementById('stiriFeatured'),
+        afiseaza(document.getElementById('noutatiFeatured'),
           featured ? [elementFeatured(featured)] : []);
 
         // Cards: toate articolele care NU sunt featured-ul ales (inclusiv alte featured:true)
         const cards = filteredArticole.filter(a => a !== featured);
         const toShow = cards.slice(0, visibleCount);
-        afiseaza(document.getElementById('stiriGrid'), toShow.map(elementCard));
+        afiseaza(document.getElementById('noutatiGrid'), toShow.map(elementCard));
 
         // Load more button
         document.getElementById('loadMoreBtn').style.display =
@@ -199,7 +199,7 @@
       // cat e inca lipit de marginea de jos si nu se observa), iar cele care
       // intra deodata apar pe rand, la 100ms unul de altul.
       // Dupa ce s-a terminat fade-ul, .ready readuce tranzitia scurta de
-      // hover (vezi stiri.css).
+      // hover (vezi noutati.css).
       const FADE_OFFSET_PX = 130;
       const FADE_STAGGER_MS = 100;
 
@@ -226,10 +226,11 @@
       document.querySelectorAll('.fadeInDelay').forEach(el => fadeObs.observe(el));
 
       // ── Load JSON ─────────────────────────────────────────────
-      fetch('/stiri/stiri.json')
+      fetch('/noutati/noutati.json')
         .then(r => r.json())
         .then(data => {
           // Sort by date descending (newest first)
+          stingeNouDupaEveniment(data);
           allArticole = data.sort((a, b) => new Date(b.data) - new Date(a.data));
           renderPage();
         })
@@ -267,8 +268,8 @@
       // Daca rezultatele au ramas deasupra ecranului (ai filtrat de jos din
       // pagina), urca inapoi la lista ca sa se vada primul articol.
       function scrollResultsIntoView() {
-        const section = document.querySelector('.stiri-grid-section');
-        const bar = document.querySelector('.stiri-filter-bar');
+        const section = document.querySelector('.noutati-grid-section');
+        const bar = document.querySelector('.noutati-filter-bar');
         if (!section) return;
 
         // Bara de filtre e sticky sub nav; scade-le inaltimea ca primul
@@ -333,7 +334,7 @@
       // ── Hamburger ─────────────────────────────────────────────
 
       // Filter bar goes compact once it reaches the nav
-      const filterBar = document.querySelector('.stiri-filter-bar');
+      const filterBar = document.querySelector('.noutati-filter-bar');
       const nav = document.getElementById('navigationWrapper');
       const mobileBar = document.getElementById('nav-mobile-bar');
 

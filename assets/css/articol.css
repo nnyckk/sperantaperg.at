@@ -1,7 +1,7 @@
 /* ==================
    articol.css  — v2
    Stiluri pentru pagina de articol dedicat — Speranța Perg
-   Depinde de: layout.css, nav_footer.css, stiri.css
+   Depinde de: layout.css, nav_footer.css, noutati.css
    ================== */
 
 body {
@@ -38,11 +38,11 @@ body {
   margin-bottom: 0.25em;
 }
 
-/* Tag/badge overrides for articol-hero (base styles in stiri.css) */
-.articol-hero-meta .stiri-tag {
+/* Tag/badge overrides for articol-hero (base styles in noutati.css) */
+.articol-hero-meta .noutati-tag {
   pointer-events: none;
 }
-.articol-hero-meta .stiri-badge-nou {
+.articol-hero-meta .noutati-badge-nou {
   position: static;
   top: auto;
   left: auto;
@@ -759,7 +759,7 @@ body {
   .galerie-single {
     height: 320px;
   }
-  .articol-related .stiri-grid {
+  .articol-related .noutati-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -795,7 +795,7 @@ body {
   .articol-footer-meta {
     gap: 0.75em;
   }
-  .articol-related .stiri-grid {
+  .articol-related .noutati-grid {
     grid-template-columns: 1fr;
   }
 }

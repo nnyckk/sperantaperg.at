@@ -17,6 +17,10 @@
  *
  * Referinta zilei (ex. COL.4.2) se pastreaza intr-un fisier pe zi, in
  * api/cache/, ca YouVersion sa fie intrebat o singura data pe zi.
+ *
+ * Inclus din alt script PHP cu VZ_INTERN definit (api/versetul-imagine.php,
+ * poza versetului): nu trimite nimic, ci intoarce raspunsul ca array
+ * ($verset = require ...), iar erorile devin RuntimeException.
  */
 
 $configFile = __DIR__ . '/config.local.php';
@@ -27,13 +31,14 @@ $API          = 'https://api.youversion.com/v1';
 $ZILE_IN_URMA = 5;
 $TZ           = new DateTimeZone('Europe/Vienna');
 $BIBLIE_DIR   = __DIR__ . '/biblie';
-// Cornilescu pe bible.com, pentru „Citeste capitolul”
+// Cornilescu pe bible.com, pentru `link` (versetul pe YouVersion)
 $BIBLE_COM_ID = 191;
 $BIBLE_COM_AB = 'VDC';
 
-header('Content-Type: application/json; charset=utf-8');
+if (!defined('VZ_INTERN')) header('Content-Type: application/json; charset=utf-8');
 
 function raspunde_eroare($cod, $mesaj, $retryAfter = 0) {
+    if (defined('VZ_INTERN')) throw new RuntimeException($mesaj, $cod);
     http_response_code($cod);
     header('Cache-Control: no-store');
     if ($retryAfter > 0) header('Retry-After: ' . $retryAfter);
@@ -154,8 +159,11 @@ $raspuns = [
     'versiune'     => $BIBLE_COM_AB,
     'copyright'    => '', // fara atribuire afisata sub verset (gol = ascuns)
     'link'         => $bibleCom . rawurlencode($cache['passage_id']) . '.' . $BIBLE_COM_AB,
-    'link_capitol' => $bibleCom . $carte . '.' . $cap . '.' . $BIBLE_COM_AB,
+    // „Citeste capitolul”: cititorul nostru (/biblia), cu versetul evidentiat
+    'link_capitol' => '/biblia?c=' . $carte . '.' . $cap . '&v=' . $v1 . ($v2 !== $v1 ? '-' . $v2 : ''),
 ];
+
+if (defined('VZ_INTERN')) return $raspuns;
 
 // Browserul poate refolosi raspunsul: cel de azi 10 minute (dar nu peste
 // miezul noptii), al zilelor trecute o ora (nu se mai schimba).

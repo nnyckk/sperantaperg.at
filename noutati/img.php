@@ -1,14 +1,14 @@
 <?php
 /**
- * Redimensioneaza automat pozele stirilor.
+ * Redimensioneaza automat pozele noutatilor.
  *
- *   /stiri/img.php?src=/assets/img/stiri/id05/cover01.jpg&w=800
- *   /stiri/img.php?src=/assets/img/stiri/id05/cover01.jpg&w=800&card=1
+ *   /noutati/img.php?src=/assets/img/noutati/id05/cover01.jpg&w=800
+ *   /noutati/img.php?src=/assets/img/noutati/id05/cover01.jpg&w=800&card=1
  *
- * Originalele (cover01, card01, img01...) se pun in assets/img/stiri/idXX/
- * la marimile din assets/img/stiri/FORMATE-POZE.md. La prima cerere pentru
+ * Originalele (cover01, card01, img01...) se pun in assets/img/noutati/idXX/
+ * la marimile din assets/img/noutati/FORMATE-POZE.md. La prima cerere pentru
  * o poza, scriptul o decodeaza o singura data si scoate toate latimile din
- * $LATIMI ca WebP, in stiri/img-cache/. Cererile urmatoare primesc direct
+ * $LATIMI ca WebP, in noutati/img-cache/. Cererile urmatoare primesc direct
  * fisierul gata facut. Daca originalul e inlocuit, variantele se refac
  * singure (data modificarii e in numele fisierului din cache).
  *
@@ -16,19 +16,19 @@
  * locul copertei (thumbnail-ul de anunt facut special pentru carduri).
  *
  * Pregatire optionala, ca primul vizitator sa nu astepte:
- *   /stiri/img.php?prepara=5       pozele articolului cu id 5
- *   /stiri/img.php?prepara=toate   pozele tuturor articolelor
+ *   /noutati/img.php?prepara=5       pozele articolului cu id 5
+ *   /noutati/img.php?prepara=toate   pozele tuturor articolelor
  *
  * La orice eroare raspunde cu un cod HTTP de eroare, iar pagina revine
- * singura la poza originala (vezi assets/js/poze-stiri.js).
+ * singura la poza originala (vezi assets/js/poze-noutati.js).
  */
 
-$LATIMI    = [320, 800, 1200, 1920, 2560]; // aceleasi ca in assets/js/poze-stiri.js
+$LATIMI    = [320, 800, 1200, 1920, 2560]; // aceleasi ca in assets/js/poze-noutati.js
 $CALITATE  = 80;
 $ROOT      = dirname(__DIR__);
-$BAZA      = 'assets/img/stiri/';
+$BAZA      = 'assets/img/noutati/';
 $CACHE_DIR = __DIR__ . '/img-cache';
-$JSON_FILE = __DIR__ . '/stiri.json';
+$JSON_FILE = __DIR__ . '/noutati.json';
 $EXTENSII  = ['webp', 'jpg', 'jpeg', 'png'];
 
 function esec($cod) {
@@ -38,7 +38,7 @@ function esec($cod) {
 }
 
 /**
- * Transforma o cale din stiri.json intr-un fisier real din $BAZA.
+ * Transforma o cale din noutati.json intr-un fisier real din $BAZA.
  * Intoarce false pentru orice altceva (alt folder, "..", extensie straina).
  */
 function rezolva_sursa($cale) {
@@ -185,7 +185,7 @@ if (isset($_GET['prepara'])) {
     @set_time_limit(0);
 
     $articole = is_file($JSON_FILE) ? json_decode(file_get_contents($JSON_FILE), true) : null;
-    if (!is_array($articole)) { echo "Nu pot citi stiri.json\n"; exit; }
+    if (!is_array($articole)) { echo "Nu pot citi noutati.json\n"; exit; }
 
     $tinta = $_GET['prepara'] === 'toate' ? null : (int) $_GET['prepara'];
     foreach ($articole as $art) {

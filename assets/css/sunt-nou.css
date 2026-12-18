@@ -52,6 +52,12 @@
 .question:nth-of-type(odd) .container-item-wrapper {
   flex-direction: row-reverse;
 }
+/* Raspunsul din card („Avem parcare lângă biserică…”) e un titlu de card,
+   nu de sectiune: treapta de sub „Main”, 24px pe telefon si 36px pe
+   calculator, ca sa nu domine cardul. */
+.question .subtitle {
+  font-size: var(--fs-h3);
+}
 /* Text side */
 .question .container-item-wrapper > .container-item:first-child {
   padding: 2.5em;

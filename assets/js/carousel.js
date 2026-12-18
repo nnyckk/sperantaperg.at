@@ -1,6 +1,6 @@
 // ── Galeria foto de pe /hopeyouth si /kids ─────────────────────
 // Randul se deruleaza nativ (pe telefon cu degetul, cu scroll-snap), ca
-// la predici si la stiri, dar in bucla: dupa ultima poza vine iar prima,
+// la predici si la noutati, dar in bucla: dupa ultima poza vine iar prima,
 // in ambele directii, si cu sagetile, si cu degetul.
 //
 // Cum: pozele sunt puse de trei ori la rand (o copie inainte, originalele,

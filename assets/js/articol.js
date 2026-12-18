@@ -94,7 +94,7 @@
       }
 
       // ── Eveniment: „Adauga in calendar” ─────────────────────
-      // Un articol cu campul „eveniment” in stiri.json primeste, la inceputul
+      // Un articol cu campul „eveniment” in noutati.json primeste, la inceputul
       // textului, un card cu data, ora, locul si butonul de calendar:
       //   "eveniment": { "titlu": "Seara de Colinde",
       //                  "start": "2026-12-20T18:00",
@@ -152,7 +152,7 @@
         const esc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
         const acum = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
         return [
-          'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Speranta Perg//Stiri//RO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+          'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Speranta Perg//Noutati//RO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
           'BEGIN:VEVENT',
           `UID:articol-${art.id}@sperantaperg.at`,
           `DTSTAMP:${acum}`,
@@ -210,7 +210,7 @@
 
       // ── Pasul urmator, in cardul de la final ──────────────────
       // Dupa distribuire, un indemn potrivit articolului. Campul
-      // „departament” din stiri.json („kids” / „hopeyouth”) are prioritate;
+      // „departament” din noutati.json („kids” / „hopeyouth”) are prioritate;
       // altfel conteaza categoria. Anunturile n-au indemn.
       const PASI = {
         kids:       { text: 'Află mai multe despre lucrarea cu copiii.', buton: 'Speranța Kids', href: '/kids', clasa: 'btn-kids' },
@@ -230,7 +230,7 @@
           </div>`;
       }
 
-      const ARROW_ICON = `<span class="stiri-arrow-icon" aria-hidden="true"></span>`;
+      const ARROW_ICON = `<span class="noutati-arrow-icon" aria-hidden="true"></span>`;
 
       function getIdFromUrl() {
         const params = new URLSearchParams(window.location.search);
@@ -243,7 +243,7 @@
       // cat e inca lipit de marginea de jos si nu se observa), iar cele care
       // intra deodata apar pe rand, la 100ms unul de altul.
       // Dupa fade, .ready readuce tranzitia scurta de hover pe carduri
-      // (vezi "Aparitia cardurilor" in stiri.css).
+      // (vezi "Aparitia cardurilor" in noutati.css).
       const FADE_OFFSET_PX = 130;
       const FADE_STAGGER_MS = 100;
 
@@ -276,8 +276,8 @@
         // Hero
         const hero = document.getElementById('articolHero');
         if (art.poza) {
-          // Varianta potrivita ecranului, facuta de stiri/img.php (vezi poze-stiri.js)
-          PozeStiri.fundal(hero, art.poza,
+          // Varianta potrivita ecranului, facuta de noutati/img.php (vezi poze-noutati.js)
+          PozeNoutati.fundal(hero, art.poza,
             // Mai deschis sus (sa se vada poza), mai inchis jos, unde e textul
             'linear-gradient(rgba(8,20,27,0.35), rgba(8,20,27,0.85))');
           hero.style.backgroundSize = 'cover';
@@ -285,8 +285,8 @@
         }
 
         document.getElementById('articolHeroMeta').innerHTML = `
-          ${art.nou ? `<span class="stiri-badge-nou badge-new">Nou</span>` : ''}
-          <span class="stiri-tag badge-${art.categorie}">${CATEGORII_LABEL[art.categorie] || art.categorie}</span>
+          ${art.nou ? `<span class="noutati-badge-nou badge-new">Nou</span>` : ''}
+          <span class="noutati-tag badge-${art.categorie}">${CATEGORII_LABEL[art.categorie] || art.categorie}</span>
         `;
         document.getElementById('articolHeroTitle').textContent = art.titlu;
         document.getElementById('articolHeroAuthor').innerHTML =
@@ -325,22 +325,22 @@
           galerieHtml = `
             <div class="articol-galerie fadeIn">
               <div class="galerie-single">
-                <img ${PozeStiri.attrs(poze[0], 'galerie', 'parinte')} alt="${art.titlu}" loading="eager" decoding="async" />
+                <img ${PozeNoutati.attrs(poze[0], 'galerie', 'parinte')} alt="${art.titlu}" loading="eager" decoding="async" />
               </div>
             </div>`;
         } else if (poze.length >= 2) {
-          // Miniaturile se fac automat din fiecare poza (stiri/img.php);
+          // Miniaturile se fac automat din fiecare poza (noutati/img.php);
           // folderele thumbs/ facute de mana nu mai sunt folosite.
           const thumbsHtml = poze.map((p, i) => `
             <div class="galerie-thumb ${i === 0 ? 'active' : ''}" data-index="${i}">
-              <img ${PozeStiri.attrs(p, 'miniatura', 'nimic')} alt="${art.titlu} ${i+1}" loading="lazy" decoding="async" />
+              <img ${PozeNoutati.attrs(p, 'miniatura', 'nimic')} alt="${art.titlu} ${i+1}" loading="lazy" decoding="async" />
             </div>`).join('');
 
           galerieHtml = `
             <div class="articol-galerie fadeIn">
               <div class="galerie-stack">
                 <div class="galerie-cover" id="galeriecover">
-                  <img id="galerieCoverImg" ${PozeStiri.attrs(poze[0], 'galerie')} alt="${art.titlu}" loading="eager" decoding="async" />
+                  <img id="galerieCoverImg" ${PozeNoutati.attrs(poze[0], 'galerie')} alt="${art.titlu}" loading="eager" decoding="async" />
                   <div class="galerie-cover-overlay">
                     <span class="galerie-count-badge">
                       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
@@ -365,7 +365,7 @@
           </div>
           ${galerieHtml}
           <div class="articol-footer-meta fadeIn">
-            <span class="stiri-tag badge-${art.categorie}">
+            <span class="noutati-tag badge-${art.categorie}">
               ${CATEGORII_LABEL[art.categorie] || art.categorie}
             </span>
             <span class="articol-author-tag">
@@ -415,7 +415,7 @@
 
         function lbShow(index) {
           lbIndex = ((index % poze.length) + poze.length) % poze.length;
-          PozeStiri.mare(lbImg, poze[lbIndex]);
+          PozeNoutati.mare(lbImg, poze[lbIndex]);
           lbCounter.textContent = (lbIndex + 1) + ' / ' + poze.length;
           lbPrev.style.display = poze.length > 1 ? 'flex' : 'none';
           lbNext.style.display = poze.length > 1 ? 'flex' : 'none';
@@ -476,7 +476,7 @@
             const coverImg = document.getElementById('galerieCoverImg');
             if (coverImg) {
               coverImg.style.display = '';
-              PozeStiri.aplica(coverImg, poze[idx], 'galerie');
+              PozeNoutati.aplica(coverImg, poze[idx], 'galerie');
             }
             document.querySelectorAll('.galerie-thumb').forEach(t => t.classList.remove('active'));
             thumb.classList.add('active');
@@ -528,18 +528,18 @@
       // ── Render related card ───────────────────────────────────
       function renderRelatedCard(art) {
         return `
-          <article class="stiri-card fadeIn">
-            <a href="/articol.html?id=${art.id}" class="stiri-card-link">
-              <div class="stiri-card-image">
-                ${art.poza ? `<img ${PozeStiri.attrs(art.poza, 'card')} alt="${art.titlu}" loading="lazy" decoding="async" onload="this.classList.add('loaded')" />` : ''}
-                ${art.nou ? `<span class="stiri-badge-nou badge-new">Nou</span>` : ''}
+          <article class="noutati-card fadeIn">
+            <a href="/articol.html?id=${art.id}" class="noutati-card-link">
+              <div class="noutati-card-image">
+                ${art.poza ? `<img ${PozeNoutati.attrs(art.poza, 'card')} alt="${art.titlu}" loading="lazy" decoding="async" onload="this.classList.add('loaded')" />` : ''}
+                ${art.nou ? `<span class="noutati-badge-nou badge-new">Nou</span>` : ''}
               </div>
-              <div class="stiri-card-content">
-                <span class="stiri-tag badge-${art.categorie}">${CATEGORII_LABEL[art.categorie] || art.categorie}</span>
-                <h3 class="stiri-card-title">${art.titlu}</h3>
+              <div class="noutati-card-content">
+                <span class="noutati-tag badge-${art.categorie}">${CATEGORII_LABEL[art.categorie] || art.categorie}</span>
+                <h3 class="noutati-card-title">${art.titlu}</h3>
                 <p class="small-text-light">${PERSON_ICON} ${art.autor} &nbsp;·&nbsp; ${formatData(art.data)}</p>
-                <p class="stiri-card-excerpt">${art.rezumat}</p>
-                <span class="stiri-link">Citește ${ARROW_ICON}</span>
+                <p class="noutati-card-excerpt">${art.rezumat}</p>
+                <span class="noutati-link">Citește ${ARROW_ICON}</span>
               </div>
             </a>
           </article>`;
@@ -590,7 +590,7 @@
         document.getElementById('articolContent').innerHTML = `
           <div style="text-align:center; padding: 3em 0;">
             <p class="paragraph">Ne pare rău, articolul căutat nu există sau a fost șters.</p>
-            <a href="/stiri" class="btn" style="margin-top:1.5em;">← Înapoi la Noutăți</a>
+            <a href="/noutati" class="btn" style="margin-top:1.5em;">← Înapoi la Noutăți</a>
           </div>`;
         // Fara asta, titlul si mesajul raman invizibile (opacity 0 din .fadeIn)
         observeFade();
@@ -602,9 +602,10 @@
       if (!articleId) {
         renderError();
       } else {
-        fetch('/stiri/stiri.json')
+        fetch('/noutati/noutati.json')
           .then(r => r.json())
           .then(data => {
+            stingeNouDupaEveniment(data);
             const art = data.find(a => a.id === articleId);
             if (!art) { renderError(); return; }
             renderArticol(art);

@@ -5,7 +5,7 @@
  * would downscale badly. Converted once, then cached on disk.
  *
  * If the article folder has card01.* (the 1200x630 announcement thumbnail,
- * see assets/img/stiri/FORMATE-POZE.md), that one is used instead of the cover.
+ * see assets/img/noutati/FORMATE-POZE.md), that one is used instead of the cover.
  */
 
 $OG_W      = 1200;
@@ -13,7 +13,7 @@ $OG_H      = 630;
 $QUALITY   = 82;
 $ROOT      = dirname(__DIR__);
 $CACHE_DIR = __DIR__ . '/og-cache';
-$JSON_FILE = __DIR__ . '/stiri.json';
+$JSON_FILE = __DIR__ . '/noutati.json';
 
 // Fall back to the app icon (PNG: Facebook/WhatsApp do not show SVG)
 // so a preview never ends up imageless.

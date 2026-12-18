@@ -1,5 +1,5 @@
-# Unlike api/cache, this folder stays public: the browser loads stiri.js and
-# stiri.json from here, and crawlers request og-image.php.
+# Unlike api/cache, this folder stays public: the browser loads noutati.js and
+# noutati.json from here, and crawlers request og-image.php.
 
 Options -Indexes
 

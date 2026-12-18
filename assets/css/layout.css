@@ -130,7 +130,7 @@ html {
   --lh-body: 1.4;
   --lh-big-text: 1.7;
 
-  /* Hover-ul standard al cardurilor (stiri pe prima pagina, /stiri, cardurile
+  /* Hover-ul standard al cardurilor (noutati pe prima pagina, /noutati, cardurile
      de sub articol): o ridicare mica si o umbra fina. Schimbat aici, se
      schimba peste tot. */
   --card-hover-lift: translateY(-4px);
@@ -253,7 +253,7 @@ html.tema-kids {
                                    pe fundal deschis
    Text      .marked               evidentiere sub cuvinte („marker”)
              .marked-dark          la fel, in nuanta inchisa a temei
-             .badge-*              culorile etichetelor de categorie (stiri)
+             .badge-*              culorile etichetelor de categorie (noutati)
    Carduri   .card-persoana        poza, nume, rol si contacte (echipa, lideri)
              .card-transparent     card semi-transparent pe fundal inchis
    Sectiuni  .gallery              galerie foto: titlu + carusel de poze
@@ -398,11 +398,11 @@ html.tema-kids {
 }
 
 /* --- Galerie foto: titlu in stanga, carusel de poze in dreapta ---
-   (/hopeyouth, /kids). Caruselul e ca la predici si la stiri de pe prima
+   (/hopeyouth, /kids). Caruselul e ca la predici si la noutati de pe prima
    pagina: randul se deruleaza nativ (pe telefon cu degetul, cu
    scroll-snap), se vad 2 poze intregi si o bucata din urmatoarea, sagetile
    stau sub rand in dreapta si dispar pe telefon si tableta. Spre deosebire
-   de predici si stiri, galeria merge in bucla (JS: carousel.js).
+   de predici si noutati, galeria merge in bucla (JS: carousel.js).
    <section class="gallery big-container dark">
      <div class="gallery-wrapper">
        <div class="gallery-title-section"><h2>...</h2></div>
@@ -436,7 +436,7 @@ html.tema-kids {
   min-width: 0;
 }
 /* Latimea pozelor: --vizibile poze intregi plus 0.3 din urmatoarea (ca la
-   stiri pe prima pagina) */
+   noutati pe prima pagina) */
 .gallery .carousel-track {
   --vizibile: 2;
   --gap: 1em;
@@ -508,7 +508,7 @@ html.tema-kids {
   background-color: var(--accent-hover);
 }
 
-/* --- Culorile etichetelor de categorie (stiri) --- */
+/* --- Culorile etichetelor de categorie (noutati) --- */
 .badge-new          { background: var(--donation-color);          color: #fff; }
 .badge-anunturi     { background: var(--first-accent-color);      color: #fff; }
 .badge-evenimente   { background: var(--third-accent-color);      color: var(--background-color-dark); }
@@ -655,7 +655,7 @@ html.tema-kids {
 /* --- Anunt aplicatie: „Speranta Perg pe telefon” ---
    Creat de pwa.js (nu e in HTML), doar pe telefon/tableta. Card alb fix
    jos pe ecran, cu iconita aplicatiei, text si buton „Instaleaza” in
-   culoarea temei (sau, pe iPhone, instructiunea cu Distribuie). Intra de
+   culoarea temei (sau, pe iPhone, 3 pasi numerotati). Intra de
    jos cand primeste clasa .vizibil. */
 .pwa-anunt {
   position: fixed;
@@ -669,18 +669,101 @@ html.tema-kids {
   align-items: flex-start;
   gap: 0.9rem;
   padding: 1rem 2.75rem 1rem 1rem;
-  background-color: #fff;
   color: var(--dark-text-color);
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 0.5em;
-  box-shadow: 0 4px 12px rgba(8, 20, 27, 0.35);
   opacity: 0;
   transform: translateY(120%);
   transition: transform 0.35s ease, opacity 0.35s ease;
 }
+/* Fundalul alb e pe ::before, nu pe card: Safari pe iPhone (iOS 26) ia
+   culoarea de fundal a unui element fix de jos si coloreaza cu ea bara
+   de adrese (altfel transparenta). Cardul fara fundal nu o mai coloreaza. */
+.pwa-anunt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0.5em;
+  box-shadow: 0 4px 12px rgba(8, 20, 27, 0.35);
+}
 .pwa-anunt.vizibil {
   opacity: 1;
   transform: translateY(0);
+}
+/* iPhone: deasupra barii de jos a Safari (adresa + butoane), care
+   acopera partea de jos a paginii; sus iconita + titlu, dedesubt pasii */
+.pwa-anunt-ios {
+  bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  display: block;
+  padding: 1.1rem 1.1rem 1.2rem;
+}
+.pwa-anunt-cap {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-right: 2rem;
+}
+.pwa-anunt-cap .pwa-anunt-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.7rem;
+}
+.pwa-anunt-cap strong {
+  display: block;
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.pwa-anunt-pasi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 1rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
+}
+.pwa-anunt-pasi li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--small-text-color-light);
+}
+.pwa-anunt-pasi b {
+  font-weight: 600;
+  color: var(--dark-text-color);
+}
+/* Numarul pasului: patrat cu colturi rotunjite, in culoarea temei */
+.pwa-pas-nr {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.35rem;
+  background-color: var(--accent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+/* Iconita din Safari, in text, intr-o mica pastila */
+.pwa-anunt-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.35em;
+  margin: 0 0.1em;
+  vertical-align: -0.35em;
+  border-radius: 0.3rem;
+  background-color: rgba(0, 0, 0, 0.06);
+  color: var(--accent);
+}
+.pwa-anunt-ico svg {
+  width: 0.95em;
+  height: 0.95em;
 }
 .pwa-anunt-icon {
   width: 3.5rem;
@@ -707,16 +790,6 @@ html.tema-kids {
 .pwa-anunt-text b {
   font-weight: 600;
   color: var(--dark-text-color);
-}
-/* Iconita Distribuie din text (iPhone), in culoarea temei */
-.pwa-anunt-share {
-  display: inline-flex;
-  vertical-align: -0.2em;
-  color: var(--accent);
-}
-.pwa-anunt-share svg {
-  width: 1.1em;
-  height: 1.1em;
 }
 .pwa-anunt-instaleaza {
   margin-top: 0.4rem;

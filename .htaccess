@@ -4,6 +4,11 @@
 # Compatibil Hostinger
 # -------------------------------
 
+# -------------------------------
+# Pagina pentru adrese care nu exista
+# -------------------------------
+ErrorDocument 404 /404.html
+
 # Activează mod_rewrite dacă există
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -14,16 +19,29 @@ DirectoryIndex index.html
 
 # Articles go through PHP for the Open Graph tags; the URL stays the same,
 # so links already shared keep working.
-RewriteRule ^articol\.html$ stiri/articol.php [L,QSA]
-RewriteRule ^articol/?$ stiri/articol.php [L,QSA]
+RewriteRule ^articol\.html$ noutati/articol.php [L,QSA]
+RewriteRule ^articol/?$ noutati/articol.php [L,QSA]
 
 # Poza de distribuire a unui articol, cu adresa de .jpg obisnuita
-# (/stiri/og/4-123.jpg), pentru WhatsApp/Facebook; o face og-image.php
-RewriteRule ^stiri/og/([0-9]+)-([0-9]+)\.jpg$ stiri/og-image.php?id=$1&v=$2 [L]
+# (/noutati/og/4-123.jpg), pentru WhatsApp/Facebook; o face og-image.php
+RewriteRule ^noutati/og/([0-9]+)-([0-9]+)\.jpg$ noutati/og-image.php?id=$1&v=$2 [L]
 
-# Needed because the /stiri folder exists: the generic rule below skips real
+# Versetul zilei: linkul trimis cu „Distribuie” (/verset/2026-12-18; cele
+# vechi, /versetul-zilei?zi=..., merg in continuare) trece prin PHP pentru
+# previzualizare, iar poza zilei are adresa de .jpg
+# (/versetul-zilei/2026-12-18.jpg, sau -portret.jpg pentru descarcare);
+# le fac versetul-zilei.php si api/versetul-imagine.php
+RewriteRule ^verset/([0-9]{4}-[0-9]{2}-[0-9]{2})/?$ versetul-zilei.php?zi=$1 [L]
+RewriteRule ^versetul-zilei/?$ versetul-zilei.php [L,QSA]
+RewriteRule ^versetul-zilei/([0-9]{4}-[0-9]{2}-[0-9]{2})(-portret)?\.jpg$ api/versetul-imagine.php?zi=$1&format=$2 [L]
+
+# Sitemap-ul se face din sitemap.php: paginile fixe + articolele din
+# noutati.json, deci o stire noua apare singura, fara sa editezi nimic.
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# Needed because the /noutati folder exists: the generic rule below skips real
 # directories (!-d), which would break the news page.
-RewriteRule ^stiri/?$ stiri.html [L]
+RewriteRule ^noutati/?$ noutati.html [L]
 
 # Rewrite simplu pentru pagini fără extensie
 # Exemplu: /despre → /despre.html

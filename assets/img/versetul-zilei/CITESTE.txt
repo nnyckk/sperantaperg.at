@@ -1,0 +1,18 @@
+Pozele de fundal pentru poza versetului zilei
+=============================================
+
+Pune aici pozele (jpg, png sau webp). Poza versetului zilei
+(api/versetul-imagine.php) ia cate una pe zi, pe rand, intr-o ordine
+amestecata, asa ca doua zile la rand nu au aceeasi poza (cand sunt cel putin
+doua). Fara nicio poza aici, fundalul e inchis, in culorile site-ului.
+
+- Poze de peisaj, natura, cer, lumina: peste ele vine un strat inchis si
+  textul alb, deci merg aproape orice poze, dar cele linistite se citesc
+  cel mai bine.
+- Marime: cel putin 2000 px pe latura mica (pozele de pe telefon sunt bune
+  asa cum sunt). Poza de descarcat e in picioare (1350x1920), cea pentru
+  WhatsApp e lata (1200x630): din fiecare poza se ia mijlocul.
+- Poza se poate pune oricand; poza zilei se reface singura.
+- Numele fisierelor nu conteaza (fara spatii e mai sigur).
+
+Acest fisier (CITESTE.txt) e ignorat.

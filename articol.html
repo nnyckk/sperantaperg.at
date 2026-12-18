@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Articol - Biserica Speranța Perg</title>
     <meta name="theme-color" content="#08141b" />
-    <link rel="stylesheet" href="/assets/css/layout.css?v=03" />
-    <link rel="stylesheet" href="/assets/css/nav_footer.css?v=02" />
+    <link rel="stylesheet" href="/assets/css/layout.css?v=05" />
+    <link rel="stylesheet" href="/assets/css/nav_footer.css?v=03" />
     <link rel="stylesheet" href="/assets/css/cookie.css?v=01" />
-    <link rel="stylesheet" href="/assets/css/stiri.css?v=01" />
-    <link rel="stylesheet" href="/assets/css/articol.css?v=03" />
+    <link rel="stylesheet" href="/assets/css/noutati.css?v=01" />
+    <link rel="stylesheet" href="/assets/css/articol.css?v=04" />
     <script src="https://js.churchcenter.com/modal/v1" defer></script>
     <!-- Favicons -->
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -34,7 +34,7 @@
         <nav>
           <ul class="nav-links-list">
             <li><a href="/">Acasă</a></li>
-            <li><a href="/stiri">Noutăți</a></li>
+            <li><a href="/noutati">Noutăți</a></li>
             <li class="has-dropdown">
               <span class="dropdown-title">Cunoaște-ne</span>
               <ul class="dropdown">
@@ -79,7 +79,7 @@
       <nav class="nav-mobile-drawer" id="nav-menu">
         <ul>
           <li><a href="/">Acasă</a></li>
-          <li><a href="/stiri">Noutăți</a></li>
+          <li><a href="/noutati">Noutăți</a></li>
           <li class="mobile-divider-item"><hr class="mobile-divider" /></li>
           <li class="mobile-category-item">
             <span class="mobile-category">Cunoaște-ne</span>
@@ -131,7 +131,7 @@
     <section class="articol-related light big-container" id="relatedSection" style="display:none;">
       <div class="container">
         <h2 class="articol-related-title" id="relatedTitle">Vezi și alte articole</h2>
-        <div class="stiri-grid" id="relatedGrid"></div>
+        <div class="noutati-grid" id="relatedGrid"></div>
       </div>
     </section>
 
@@ -142,7 +142,9 @@
           <h4>Acces rapid</h4>
           <ul>
             <li><a href="/">Acasă</a></li>
-            <li><a href="/stiri">Noutăți</a></li>
+            <li><a href="/noutati">Noutăți</a></li>
+            <li><a href="/biblia">Biblia</a></li>
+            <li><a href="/plan-de-citire">Plan de citire</a></li>
             <li><a href="/daruieste">Dăruiește</a></li>
           </ul>
         </div>
@@ -182,15 +184,15 @@
           <h4>Contact</h4>
           <ul class="contact-list">
             <li class="contact-item">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-harta"/></svg>
               <a href="https://www.google.com/maps/place/Greiner+Str.+2,+4320+Perg/@48.2491209,14.6391817,17z/data=!3m1!4b1!4m6!3m5!1s0x4773b21e19716ae1:0x6db6d5fdc4988fae!8m2!3d48.2491174!4d14.6417566!16s%2Fg%2F11c1z3_g_q?entry=ttu&g_ep=EgoyMDI1MDcxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Greiner Straße 2, 4320 Perg</a>
             </li>
             <li class="contact-item">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-telefon"/></svg>
               <a href="tel:+436769447929">+43 676 9447929</a>
             </li>
             <li class="contact-item">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-email"/></svg>
               <a href="mailto:sperantaperg@gmail.com">sperantaperg@gmail.com</a>
             </li>
           </ul>
@@ -199,13 +201,13 @@
           <h4>Urmărește-ne</h4>
           <div class="social-icons">
             <a href="https://www.facebook.com/sperantaperg/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-facebook"/></svg>
             </a>
             <a href="https://www.youtube.com/@sperantaperg" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><path d="M9.75 15.02l5.75-3.27-5.75-3.27v6.54z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-youtube"/></svg>
             </a>
             <a href="https://www.instagram.com/sperantaperg/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-instagram"/></svg>
             </a>
           </div>
         </div>
@@ -246,10 +248,11 @@
       </div>
     </div>
 
-    <script src="/assets/js/poze-stiri.js?v=01" defer></script>
-    <script src="/assets/js/articol.js?v=03" defer></script>
+    <script src="/assets/js/poze-noutati.js?v=01" defer></script>
+    <script src="/assets/js/articol.js?v=05" defer></script>
     <script src="/assets/js/cookie.js?v=01" defer></script>
-    <script src="/assets/js/pwa.js?v=01" defer></script>
+    <script src="/assets/js/pwa.js?v=02" defer></script>
+    <script src="/assets/js/iconite.js?v=01" defer></script>
     <script src="/assets/js/navigation.js?v=02" defer></script>
   </body>
 </html>

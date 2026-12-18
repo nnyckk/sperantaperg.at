@@ -49,7 +49,7 @@
     }
 
     // Fara bucla: la capete sageata respectiva se dezactiveaza (gri, din
-    // layout.css), ca la stiri. Starea se reface la fiecare derulare (si cu
+    // layout.css), ca la noutati. Starea se reface la fiecare derulare (si cu
     // degetul), la redimensionare si dupa ce vin predicile de la YouTube.
     function cardsVizibile() {
       return Array.prototype.filter.call(track.querySelectorAll(".sermon-card"), function (c) {

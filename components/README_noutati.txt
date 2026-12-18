@@ -1,6 +1,6 @@
 ================================================================
   GHID ADĂUGARE ȘTIRI — Biserica Speranța Perg
-  Fișier: stiri.json
+  Fișier: noutati.json
 ================================================================
 
 
@@ -15,10 +15,10 @@
   "categorie": "evenimente",        ← vezi categoriile de mai jos
   "data": "2025-06-15",             ← format: YYYY-MM-DD
   "autor": "Andrei Popescu",
-  "poza": "assets/img/stiri/cover.jpg",     ← thumbnail pe card + fundal hero articol
+  "poza": "assets/img/noutati/cover.jpg",     ← thumbnail pe card + fundal hero articol
   "poze": [                                 ← poze afișate în articol (opțional)
-    "assets/img/stiri/foto1.jpg",
-    "assets/img/stiri/foto2.jpg"
+    "assets/img/noutati/foto1.jpg",
+    "assets/img/noutati/foto2.jpg"
   ],
   "rezumat": "Text scurt afișat pe card și în featured.",
   "text": "Conținutul complet al articolului.",
@@ -134,10 +134,10 @@
   FIȘIERE SISTEM
 ----------------------------------------------------------------
 
-  stiri.json      ← editezi doar acesta pentru a adăuga știri
-  stiri.html      ← pagina cu lista de știri (nu edita)
+  noutati.json      ← editezi doar acesta pentru a adăuga știri
+  noutati.html      ← pagina cu lista de știri (nu edita)
   articol.html    ← pagina individuală a fiecărui articol (nu edita)
-  stiri.css       ← stiluri pagina știri (nu edita)
+  noutati.css       ← stiluri pagina știri (nu edita)
   articol.css     ← stiluri pagina articol (nu edita)
 
 

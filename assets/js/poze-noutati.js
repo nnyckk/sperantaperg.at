@@ -1,21 +1,21 @@
-// ── Poze pentru stiri, redimensionate automat ────────────────
-// Originalele (cover01, card01, img01...) se pun in assets/img/stiri/idXX/
-// la marimile din assets/img/stiri/FORMATE-POZE.md. Variantele mici le
-// face serverul (stiri/img.php) si le pastreaza; aici doar le cerem pe
+// ── Poze pentru noutati, redimensionate automat ────────────────
+// Originalele (cover01, card01, img01...) se pun in assets/img/noutati/idXX/
+// la marimile din assets/img/noutati/FORMATE-POZE.md. Variantele mici le
+// face serverul (noutati/img.php) si le pastreaza; aici doar le cerem pe
 // cele potrivite, iar browserul alege marimea dupa ecran (srcset).
 //
 // Daca img.php nu raspunde (de exemplu pe un server local fara PHP),
 // fiecare poza revine singura la originalul ei, deci nu ramane nimic gol.
-const PozeStiri = (() => {
-  // Aceleasi latimi ca in stiri/img.php.
+const PozeNoutati = (() => {
+  // Aceleasi latimi ca in noutati/img.php.
   const LATIMI_HERO = [800, 1200, 1920, 2560];
 
   // Marimi gata alese pentru fiecare loc din site.
   const TIP = {
-    // Cardurile de pe /stiri, „Vezi si alte articole”, cardul de pe index
+    // Cardurile de pe /noutati, „Vezi si alte articole”, cardul de pe index
     card:     { latimi: [800, 1200], card: true,
                 sizes: '(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 400px' },
-    // Stirea principala de pe /stiri si cardul mare de pe prima pagina
+    // Stirea principala de pe /noutati si cardul mare de pe prima pagina
     cardMare: { latimi: [800, 1200], card: true,
                 sizes: '(max-width: 1024px) 100vw, 600px' },
     // Poza mare din galeria articolului
@@ -26,7 +26,7 @@ const PozeStiri = (() => {
   };
 
   function url(src, latime, card) {
-    return `/stiri/img.php?src=${encodeURIComponent(src)}&w=${latime}${card ? '&card=1' : ''}`;
+    return `/noutati/img.php?src=${encodeURIComponent(src)}&w=${latime}${card ? '&card=1' : ''}`;
   }
 
   function escAttr(s) {
@@ -70,7 +70,7 @@ const PozeStiri = (() => {
       : '';
     return `src="${url(src, t.latimi[0], t.card)}"${srcset}` +
       ` data-rezerve="${escAttr(JSON.stringify(rezerve(src, t.card)))}" data-la-esec="${laEsec}"` +
-      ` onerror="PozeStiri.rezerva(this)"`;
+      ` onerror="PozeNoutati.rezerva(this)"`;
   }
 
   // Acelasi lucru pentru un <img> care exista deja (schimbat din JS).
@@ -111,3 +111,20 @@ const PozeStiri = (() => {
 
   return { attrs, rezerva, aplica, mare, fundal };
 })();
+
+// ── Eticheta „Nou” se stinge singura in ziua evenimentului ──
+// Fisierul e incarcat pe toate paginile cu noutati (index, /noutati, articol),
+// inaintea scripturilor lor, de aceea functia sta aici.
+// O stire cu "eveniment" in noutati.json nu mai e „Nou” din ziua
+// evenimentului (data din "start", ora nu conteaza). "featured" nu se
+// atinge: stirea ramane principala pana alegi alta.
+function stingeNouDupaEveniment(noutati) {
+  const azi = new Date();
+  const ziuaDeAzi = azi.getFullYear() * 10000 + (azi.getMonth() + 1) * 100 + azi.getDate();
+  noutati.forEach(art => {
+    if (!art.nou || !art.eveniment) return;
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(art.eveniment.start || '');
+    if (m && ziuaDeAzi >= +m[1] * 10000 + +m[2] * 100 + +m[3]) art.nou = false;
+  });
+  return noutati;
+}

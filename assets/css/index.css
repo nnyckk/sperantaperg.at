@@ -753,19 +753,19 @@ section.banner-daruieste {
 
 /* ==========================================
     Noutati: rand de carduri sub hero
-    (assets/js/index-stiri.js)
+    (assets/js/index-noutati.js)
    ========================================== */
-.index-stiri[hidden] {
+.index-noutati[hidden] {
   display: none;
 }
-.index-stiri-head {
+.index-noutati-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 1em;
   margin-bottom: 1.5em;
 }
-.index-stiri-label {
+.index-noutati-label {
   color: var(--small-text-color-light) !important;
   /* Pana acum nu s-a aplicat (castiga .small-text din layout.css, 1em).
      Scoate comentariul daca vrei eticheta mai aproape de titlu.
@@ -780,14 +780,14 @@ section.banner-daruieste {
    ca sa se vada ca randul continua. La capat, ultimul card se lipeste de
    marginea din dreapta (fara spatiu gol dupa el); atunci in stanga se vede
    doar o bucata din cardul dinainte. */
-.index-stiri-track {
+.index-noutati-track {
   --vizibile: 3;
   --gap: 1em;
   --card: calc((100% - var(--vizibile) * var(--gap)) / (var(--vizibile) + 0.3));
   display: flex;
   gap: var(--gap);
   overflow-x: auto;
-  /* Loc sus si jos pentru ridicarea si umbra de la hover (ca pe /stiri):
+  /* Loc sus si jos pentru ridicarea si umbra de la hover (ca pe /noutati):
      randul taie tot ce iese din el. Marginile negative pastreaza spatiile
      de dinainte. Doar sus/jos, ca in stanga sa nu apara un card taiat. */
   padding: 1.5em 0 2.75em;
@@ -799,16 +799,16 @@ section.banner-daruieste {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
-.index-stiri-track::-webkit-scrollbar {
+.index-noutati-track::-webkit-scrollbar {
   display: none;
 }
-.index-stiri-arrows[hidden] {
+.index-noutati-arrows[hidden] {
   display: none;
 }
 
 /* Cardul are contur subtire si fundal alb, fara umbra (umbra ar fi taiata
    de randul care se deruleaza). Toate cardurile au aceeasi inaltime. */
-.index-stiri-card {
+.index-noutati-card {
   flex: 0 0 var(--card);
   scroll-snap-align: start;
   display: flex;
@@ -821,14 +821,14 @@ section.banner-daruieste {
   text-decoration: none;
   transition: var(--card-hover-transition);
 }
-.index-stiri-text {
+.index-noutati-text {
   display: flex;
   flex-direction: column;
   gap: 0.8em;
   padding: 0.9em 1em 1.1em;
 }
 /* Proportia thumbnail-ului de anunt (card01, 1200x630) */
-.index-stiri-img {
+.index-noutati-img {
   position: relative;
   display: block;
   width: 100%;
@@ -836,14 +836,14 @@ section.banner-daruieste {
   overflow: hidden;
   background-color: var(--background-color-dark);
 }
-.index-stiri-img img {
+.index-noutati-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 /* Etichetele de pe poza („Nou”) */
-.index-stiri-badges {
+.index-noutati-badges {
   position: absolute;
   top: 0.6em;
   left: 0.6em;
@@ -851,7 +851,7 @@ section.banner-daruieste {
   display: flex;
   gap: 0.4em;
 }
-.index-stiri-nou {
+.index-noutati-nou {
   font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -861,7 +861,7 @@ section.banner-daruieste {
 }
 /* Ierarhia din card: titlul (mare, gros), sub el eticheta si data (data cea
    mai deschisa la culoare), apoi rezumatul, doar 2 randuri, cu „…”. */
-.index-stiri-titlu {
+.index-noutati-titlu {
   font-size: var(--fs-body);
   font-weight: 700;
   color: var(--dark-text-color);
@@ -877,14 +877,14 @@ section.banner-daruieste {
 }
 /* Randul de sub titlu: eticheta categoriei (culorile din layout.css,
    .badge-*) si data */
-.index-stiri-meta {
+.index-noutati-meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5em;
   margin-top: -0.3em;
 }
-.index-stiri-tag {
+.index-noutati-tag {
   font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -894,12 +894,12 @@ section.banner-daruieste {
   line-height: 1.3;
 }
 /* Data e cea mai discreta din card */
-.index-stiri-data {
+.index-noutati-data {
   font-size: 0.8rem;
   font-weight: 500;
   color: hsl(30, 4%, 55%);
 }
-.index-stiri-rezumat {
+.index-noutati-rezumat {
   font-size: 0.8rem;
   font-weight: 500;
   line-height: 1.5;
@@ -915,55 +915,55 @@ section.banner-daruieste {
 }
 @media (hover: hover) {
   /* Hover-ul standard al cardurilor (variabilele --card-hover-* din layout.css),
-     acelasi ca pe /stiri */
-  .index-stiri-card:hover {
+     acelasi ca pe /noutati */
+  .index-noutati-card:hover {
     transform: var(--card-hover-lift);
     box-shadow: var(--card-hover-shadow);
   }
 }
-.index-stiri-card:active {
+.index-noutati-card:active {
   opacity: 0.85;
 }
 
-/* Sub rand: „Vezi toate stirile” in stanga (butonul obisnuit al site-ului,
+/* Sub rand: „Vezi toate articolele” in stanga (butonul obisnuit al site-ului,
    .btn din layout.css), sagetile in dreapta. Sagetile sunt ca la predici;
    pe telefon/tableta se ascund (acolo se trage). */
-.index-stiri-controls {
+.index-noutati-controls {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1em;
   margin-top: 1.25em;
 }
-.index-stiri-arrows {
+.index-noutati-arrows {
   display: flex;
   gap: 0.6em;
 }
 /* Sagetile sunt .btn-sageata .btn-sageata-deschis (layout.css). */
 
 @media (max-width: 1025px) {
-  .index-stiri-track {
+  .index-noutati-track {
     --vizibile: 2;
   }
   /* Fara sageti, butonul ramane in stanga, aliniat cu titlul si cardurile */
-  .index-stiri-arrows {
+  .index-noutati-arrows {
     display: none;
   }
 }
 @media (max-width: 600px) {
-  .index-stiri-track {
+  .index-noutati-track {
     --vizibile: 1;
   }
 }
 
 /* Stirea featured (prima din rand): aceeasi marime ca restul, doar
-   contur albastru si bara albastra intre poza si text (ca pe /stiri).
+   contur albastru si bara albastra intre poza si text (ca pe /noutati).
    Bara ia 4px din spatiul de sus al textului, ca titlul, eticheta si
    rezumatul sa ramana la aceeasi inaltime ca in celelalte carduri. */
-.index-stiri-card--featured {
+.index-noutati-card--featured {
   border-color: var(--first-accent-color);
 }
-.index-stiri-card--featured .index-stiri-text {
+.index-noutati-card--featured .index-noutati-text {
   border-top: 4px solid var(--first-accent-color);
   padding-top: calc(0.9em - 4px);
 }
@@ -1086,11 +1086,12 @@ section.banner-daruieste {
   color: var(--first-accent-color);
 }
 /* Comenzile de sub verset, sub o linie fina, discrete, ca atentia sa
-   ramana pe text:
-   - telefon/tableta: doar capitolul si share, centrate (ziua se schimba
-     din ‹ › din jurul datei, sus, sau cu swipe pe verset);
-   - desktop (blocul @media de mai jos): un singur rand, capitolul si share
-     in stanga, sagetile in dreapta. */
+   ramana pe text: „Citește capitolul”, „Distribuie” si ⋯ (meniul cu
+   copierea versetului si descarcarea pozei). Pe telefon impartite uniform
+   pe toata latimea, de la tableta in sus aliniate la stanga.
+   Pe telefon si tableta ziua se schimba din ‹ › din jurul datei, sus, sau
+   cu swipe pe verset; pe desktop sagetile sunt aici, in dreapta (blocul
+   @media de mai jos). */
 .versetul-zilei-actiuni {
   display: grid;
   grid-template-columns: 1fr;
@@ -1109,9 +1110,23 @@ section.banner-daruieste {
 .versetul-zilei-butoane {
   grid-area: butoane;
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.5em 1.75em;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 0.75em;
+}
+/* ⋯ e reperul meniului */
+.versetul-zilei-mai-mult {
+  position: relative;
+}
+/* Pe telefoanele inguste, ca toate trei sa incapa pe un rand (selectori
+   mai tari, ca sa bata marimile de mai jos) */
+@media (max-width: 380px) {
+  .versetul-zilei-actiuni .versetul-zilei-butoane {
+    gap: 0.5em;
+  }
+  .versetul-zilei-actiuni .versetul-zilei-butoane .versetul-zilei-actiune {
+    font-size: 0.85rem;
+  }
 }
 /* Capitolul, share si sagetile: iconita / text gri, mic, fara chenar;
    la hover se albesc */
@@ -1136,8 +1151,8 @@ section.banner-daruieste {
 .versetul-zilei-actiune svg {
   flex-shrink: 0;
 }
-/* Capitolul si share: mai mari decat restul (pe telefon chiar putin mai
-   mari decat pe desktop, ca sa se atinga usor); iconitele cresc odata cu
+/* Share si ⋯: mai mari decat sagetile (pe telefon chiar putin mai mari
+   decat pe desktop, ca sa se atinga usor); iconitele cresc odata cu
    textul */
 .versetul-zilei-butoane .versetul-zilei-actiune {
   font-size: 0.95rem;
@@ -1146,6 +1161,97 @@ section.banner-daruieste {
 .versetul-zilei-butoane .versetul-zilei-actiune svg {
   width: 1.25em;
   height: 1.25em;
+}
+/* ⋯: doar iconita, fara fundal si fara chenar, gri ca „Distribuie”;
+   punctele mai mari decat celelalte iconite (trei puncte mici s-ar
+   pierde). Zona de atingere ~40px. */
+.versetul-zilei-butoane .versetul-zilei-puncte {
+  justify-content: center;
+  width: 2.6em;
+  height: 2.3em;
+  padding: 0;
+}
+.versetul-zilei-butoane .versetul-zilei-puncte svg {
+  width: 1.75em;
+  height: 1.75em;
+}
+/* Meniul de la ⋯: se deschide in sus (sectiunea se termina imediat sub
+   butoane), peste verset. Pe telefon aliniat la dreapta lui ⋯ (spre
+   stanga, ca sa nu iasa din ecran), de la tableta in sus pornind de la ⋯
+   spre dreapta (vezi @media). */
+.versetul-zilei-meniu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.4rem);
+  z-index: 20;
+  min-width: 15rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.35rem;
+  background-color: hsl(204, 35%, 11%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.5);
+  text-align: left;
+  animation: versetul-zilei-meniu 0.15s ease-out;
+}
+.versetul-zilei-meniu[hidden] {
+  display: none;
+}
+@keyframes versetul-zilei-meniu {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+}
+.versetul-zilei-meniu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.75em 0.85em;
+  border-radius: 0.35rem;
+  color: var(--white-text-color);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+.versetul-zilei-meniu-item[hidden] {
+  display: none;
+}
+/* „Copiază versetul” e <button>: arata ca linkurile din meniu */
+button.versetul-zilei-meniu-item {
+  width: 100%;
+  background: none;
+  border: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* Dupa copiere: bifa si „Versetul a fost copiat”, in culoarea de accent */
+.versetul-zilei-meniu-item.copiat svg {
+  color: var(--first-accent-color);
+}
+.versetul-zilei-meniu-item svg {
+  flex-shrink: 0;
+  width: 1.2em;
+  height: 1.2em;
+  color: hsla(30, 5%, 65%, 0.9);
+}
+/* Descarcarea fara poza (versetele de proba): ramane in meniu, estompata */
+.versetul-zilei-meniu-item[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+@media (hover: hover) {
+  .versetul-zilei-meniu-item:not([aria-disabled="true"]):hover {
+    background-color: rgba(255, 255, 255, 0.07);
+  }
+}
+.versetul-zilei-meniu-item:focus-visible {
+  outline: 2px solid var(--first-accent-color);
+  outline-offset: -2px;
 }
 /* Chevronul ‹ › (desenat din doua borduri), comun sagetilor de jos
    (desktop) si celor mici din jurul datei (telefon) */
@@ -1186,19 +1292,33 @@ section.banner-daruieste {
   width: 2.5em;
   height: 2.5em;
 }
-/* Pe desktop: linia ia latimea versetului si totul sta pe un rand.
-   Capitolul si share in stanga (putin mai mari, iconitele cresc odata cu
-   textul), sagetile in dreapta: doua butoane alaturate, ca la „Mesaje
-   anterioare” (.btn-sageata), putin mai mici. */
-@media (min-width: 1025px) {
+/* De la tableta (iPad) in sus: linia ia latimea versetului, butoanele
+   aliniate la stanga, meniul porneste de la ⋯ si se deschide spre dreapta */
+@media (min-width: 700px) {
   .versetul-zilei-actiuni {
     max-width: 46em;
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "butoane sageti";
   }
   .versetul-zilei-butoane {
     justify-self: start;
-    gap: 0.5em 2em;
+    justify-content: flex-start;
+    gap: 1.5em;
+  }
+  /* ⋯ putin mai aproape de „Distribuie” */
+  .versetul-zilei-mai-mult {
+    margin-left: -0.75em;
+  }
+  .versetul-zilei-meniu {
+    right: auto;
+    left: 0;
+  }
+}
+/* Pe desktop: totul pe un rand, butoanele in stanga, sagetile in dreapta:
+   doua butoane alaturate, ca la „Mesaje anterioare” (.btn-sageata), putin
+   mai mici. */
+@media (min-width: 1025px) {
+  .versetul-zilei-actiuni {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "butoane sageti";
   }
   .versetul-zilei-zi-btn {
     display: none;

@@ -1,0 +1,310 @@
+/* ==================================
+    Planul de citire (/plan-de-citire)
+   ================================== */
+/* Se incarca dupa biblia.css (de acolo vin hero-ul, bifa si sagetile).
+   Logica e in assets/js/plan-de-citire.js. */
+
+.plan .container {
+  max-width: 66rem;
+}
+.plan .small-text-light {
+  margin-bottom: 0.5em;
+}
+.plan-incarcare {
+  margin-top: 1.5em;
+  color: var(--small-text-color-light);
+}
+
+/* Lectura de azi in stanga, calendarul in dreapta; pe telefon unul sub altul */
+.plan-grila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5em;
+  margin-top: 1.5em;
+}
+.plan-grila[hidden] {
+  display: none;
+}
+@media (min-width: 860px) {
+  .plan-grila {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* Cardurile: albe, ca la /sunt-nou */
+.plan-card {
+  padding: 1.75em;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 0.75em;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+}
+
+/* ===================
+    Lectura de azi
+   =================== */
+.plan-azi {
+  border-left: 4px solid var(--accent);
+}
+.plan-azi-data {
+  display: block;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.plan-azi-pasaj {
+  margin: 0.3em 0 0.15em;
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: var(--lh-heading-small);
+}
+.plan-azi-ziua {
+  color: var(--small-text-color-light);
+}
+.plan-azi-butoane {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1em 1.75em;
+  margin-top: 1.25em;
+}
+.plan-azi-butoane .btn[hidden] {
+  display: none;
+}
+
+/* Bara de progres: cat din plan ai bifat */
+.plan-progres {
+  margin-top: 1.75em;
+}
+.plan-progres-text {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin-bottom: 0.5em;
+  font-size: var(--fs-small);
+  color: var(--small-text-color-light);
+}
+.plan-progres-procent {
+  font-weight: 700;
+  color: var(--accent);
+}
+.plan-progres-bara {
+  height: 0.625rem;
+  border-radius: 0.3125rem;
+  background: hsla(204, 54%, 48%, 0.15);
+  overflow: hidden;
+}
+.plan-progres-plin {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 0.3125rem;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+
+/* „Ce ti-a scapat”: restransa, se deschide la click */
+.plan-restante {
+  margin-top: 1.25em;
+}
+.plan-restante summary {
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+}
+.plan-restante ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  margin-top: 0.85em;
+}
+.plan-restante a {
+  color: var(--dark-text-color);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.plan-restante a:hover {
+  color: var(--accent);
+}
+
+/* ===================
+    Calendarul
+   =================== */
+.plan-calendar-cap {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-bottom: 1.1em;
+}
+.plan-calendar-luna {
+  font-size: var(--fs-h5);
+  line-height: var(--lh-heading-small);
+}
+
+/* Zilele saptamanii si zilele lunii: 7 coloane, de luni pana duminica */
+.plan-calendar-sapt,
+.plan-calendar-grila {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+.plan-calendar-sapt {
+  margin-bottom: 0.4em;
+}
+.plan-calendar-sapt span {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-align: center;
+  color: var(--small-text-color-light);
+}
+
+/* O zi: patrat cu colturi rotunjite */
+.plan-zi {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--dark-text-color);
+  text-decoration: none;
+  background: var(--background-color-light);
+  border-radius: 0.375rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.plan-zi-gol {
+  background: none;
+}
+/* Zilele care vin (si 29 februarie): doar numarul, sters */
+.plan-zi.viitor,
+.plan-zi.fara-lectura {
+  font-weight: 500;
+  color: rgba(8, 20, 27, 0.3);
+  background: none;
+}
+/* Citit: umplut in culoarea temei, cu bifa in colt */
+.plan-zi.citit {
+  color: #fff;
+  background: var(--accent);
+}
+.plan-zi-bifa {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.2rem;
+}
+/* Azi: rama in culoarea temei (se vede si cand e citit) */
+.plan-zi.azi {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* De recuperat (de la prima bifa incoace, necitit): o liniuta sub numar */
+.plan-zi.ratat::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.3rem;
+  width: 0.875rem;
+  height: 0.1875rem;
+  background: var(--accent);
+  border-radius: 0.1rem;
+  transform: translateX(-50%);
+}
+a.plan-zi:focus-visible {
+  outline: 2px solid var(--dark-text-color);
+  outline-offset: 2px;
+}
+a.plan-zi:active {
+  color: #fff;
+  background: var(--accent-hover);
+}
+@media (hover: hover) {
+  a.plan-zi:hover {
+    color: #fff;
+    background: var(--accent-hover);
+  }
+}
+
+.plan-calendar-sumar {
+  margin-top: 1em;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+.plan-calendar-legenda {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1.25em;
+  margin-top: 0.75em;
+  font-size: var(--fs-small);
+  color: var(--small-text-color-light);
+}
+.plan-calendar-legenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+/* Mostrele din legenda: aceleasi stari, in mic */
+.plan-mostra {
+  position: relative;
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  background: var(--background-color-light);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.25rem;
+}
+.plan-mostra.citit {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.plan-mostra.azi {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.plan-mostra.ratat::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.125rem;
+  width: 0.5rem;
+  height: 0.125rem;
+  background: var(--accent);
+  border-radius: 0.1rem;
+  transform: translateX(-50%);
+}
+
+.plan-nota {
+  max-width: 46rem;
+  margin-top: 1.75em;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--small-text-color-light);
+}
+
+@media (max-width: 600px) {
+  .plan-card {
+    padding: 1.35em;
+  }
+  .plan-calendar-sapt,
+  .plan-calendar-grila {
+    gap: 0.25rem;
+  }
+  .plan-zi {
+    font-size: 0.875rem;
+  }
+  .plan-zi-bifa {
+    top: 0.125rem;
+    right: 0.125rem;
+    width: 10px;
+    height: 10px;
+  }
+  .plan-zi.ratat::after {
+    bottom: 0.2rem;
+    width: 0.625rem;
+  }
+}
