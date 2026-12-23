@@ -1,317 +1,974 @@
 /* ==================================
-    Biblia (/biblia): cititorul
+    Biblia: /biblia si /plan-de-citire
    ================================== */
-/* Logica e in assets/js/biblia.js; textul vine din api/biblie/.
-   /plan-de-citire incarca si el fisierul asta (hero, bifa, sagetile),
-   plus assets/css/plan-de-citire.css. */
+/* 1. Comun celor doua pagini: hero-ul, bara subtire de sus, versetele,
+      butoanele de la sfarsitul textului si bara cu versetele alese
+      (JS: biblia-comun.js).
+   2. Doar /biblia: sagetile de pe margini, butonul cu capitolul si fereastra
+      „Alege capitolul” (JS: biblia.js).
+   Planul are in plus assets/css/plan-de-citire.css.
 
+   html[data-citire] = pagina pe care se citeste (/biblia si lectura unei
+   zile, /plan-de-citire?zi=01-06). Bara subtire ramane sus cat citesti: pe
+   calculator sub meniul site-ului, iar pe telefon singura, fiindca acolo
+   meniul ramane la inceputul paginii. */
+
+/* --meniu: cat din ecran acopera sus meniul fix al site-ului, dupa derulare.
+   Pe calculator are 82,7px, iar pana la 1150px 71,8px (nav_footer.css); aici
+   e putin mai mic, ca intre el si bara subtire sa nu se vada textul. */
+html {
+  --meniu: 5.0625rem;
+}
+@media (max-width: 1150px) {
+  html {
+    --meniu: 4.375rem;
+  }
+}
+@media (max-width: 1025px) {
+  html {
+    --meniu: 0rem;
+  }
+}
+/* --jos: la cat de marginea de jos a ecranului stau bara versetelor alese si,
+   pe telefon, sagetile. Safari pe iPhone isi tine bara peste pagina, deci
+   acolo urca deasupra ei; in aplicatia instalata ea nu exista. */
+html {
+  --jos: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: browser) {
+    html {
+      --jos: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
+}
+
+/* Safari pe iPhone (iOS 26) ia culoarea zonei cu ceasul de la fundalul
+   paginii: inchis, ca bara de sus. Sectiunile au fundalul lor. */
+body {
+  background-color: var(--background-color-dark);
+}
+/* Ascuns inseamna ascuns, orice display ar avea clasa elementului */
+[hidden] {
+  display: none !important;
+}
 /* Ascuns vizual, dar citit de cititoarele de ecran */
 .biblia-ascuns {
   position: absolute;
   width: 1px;
   height: 1px;
   margin: -1px;
-  padding: 0;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
+}
+
+/* Planul are doua vederi in aceeasi pagina; se vede doar una */
+html[data-citire] .vedere-plan,
+html:not([data-citire]) .vedere-lectura {
+  display: none;
 }
 
 /* ==============
-    Hero Section
+    Hero
    ============== */
-/* Fara poza: doar fundalul inchis, cu o nuanta usoara. Mai scund decat pe
-   celelalte pagini, ca lectura zilei sa se vada repede. */
+/* Fara poza: doar fundalul inchis, cu o nuanta usoara */
 .biblia-hero {
   height: 40vh;
   min-height: 16rem;
-  background: linear-gradient(160deg, hsl(202, 50%, 13%) 0%, var(--background-color-dark) 100%);
-  align-items: flex-start !important;
   padding-bottom: 2.5em;
+  background: linear-gradient(160deg, hsl(202, 50%, 13%) 0%, var(--background-color-dark) 100%);
 }
-
-/* Bifa „Am citit” (pe /plan-de-citire si sub lectura unei zile) */
-.biblia-bifa {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  font-weight: 700;
-  cursor: pointer;
-  user-select: none;
-}
-.biblia-bifa[hidden] {
-  display: none;
-}
-.biblia-bifa input {
-  width: 1.35em;
-  height: 1.35em;
-  margin: 0;
-  accent-color: var(--accent);
-  cursor: pointer;
+/* Pe telefon si tableta: cat titlul, ca pagina sa inceapa repede */
+@media (max-width: 1025px) {
+  .biblia-hero {
+    height: auto;
+    min-height: 0;
+    /* 4em = bara site-ului, care sta deasupra */
+    padding: calc(4em + 1.75rem) 0 1.75rem;
+  }
+  .biblia-hero .hero-title {
+    font-size: clamp(1.5rem, 8vw, 2.5rem);
+  }
 }
 
 /* ==============
-    Cititorul
+    Butoane
+   ============== */
+/* Discret: doar text in culoarea temei („‹ Plan”, „Vezi toate”) */
+.buton-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--accent);
+  background: none;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .buton-text:hover {
+    color: var(--accent-hover);
+  }
+}
+.buton-text:active {
+  color: var(--accent-hover);
+}
+
+/* Grila de butoane cu capitolele: deasupra lecturii zilei si in fereastra
+   din /biblia */
+.biblia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr));
+  gap: 0.5rem;
+}
+/* Cu numele intreg: „Tit 3”, „Filimon” */
+.biblia-grid-lat {
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+}
+.biblia-grid button {
+  min-height: 3rem;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--dark-text-color);
+  background-color: var(--background-color-light);
+  border: 1px solid rgba(8, 20, 27, 0.08);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+/* Capitolul pe care il citesti */
+.biblia-grid button[aria-current] {
+  color: #fff;
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+@media (hover: hover) {
+  .biblia-grid button:hover {
+    color: #fff;
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+}
+.biblia-grid button:active {
+  color: #fff;
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* ==============
+    Textul
    ============== */
 .biblia-cititor {
-  background-color: #fff;
+  padding-bottom: 4.5rem;
   color: var(--dark-text-color);
+  background-color: #fff;
 }
 .biblia-cititor .container {
   max-width: 46rem;
 }
-.biblia-cititor .small-text-light {
-  margin-bottom: 0.5em;
-}
 
-/* Legatura spre planul de citire, deasupra cititorului */
-.biblia-spreplan {
+/* Bara de sus, mereu la vedere cat citesti: capitolul (/biblia) sau „Plan” si
+   locul in lectura */
+.biblia-bara {
+  position: sticky;
+  top: var(--meniu);
+  z-index: 20;
+  margin-bottom: 1.25rem;
+  padding: 0.625rem 0;
+  background-color: var(--background-color-light);
+  border-bottom: 1px solid rgba(8, 20, 27, 0.1);
+  box-shadow: 0 0.375rem 0.75rem -0.25rem rgba(8, 20, 27, 0.14); /* doar in jos */
+}
+.biblia-bara .container {
   display: flex;
   align-items: center;
-  gap: 1em;
-  margin-bottom: 1.75em;
-  padding: 1em 1.25em;
-  color: var(--dark-text-color);
-  text-decoration: none;
-  background: var(--background-color-light);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 0.75em;
-  transition: var(--card-hover-transition);
+  justify-content: space-between;
+  gap: 0.5rem;
 }
-.biblia-spreplan[hidden] {
-  display: none;
-}
-@media (hover: hover) {
-  .biblia-spreplan:hover {
-    transform: var(--card-hover-lift);
-    box-shadow: var(--card-hover-shadow);
+@media (max-width: 1025px) {
+  .biblia-bara {
+    padding: 0.375rem 0;
+  }
+  html[data-citire] .nav-mobile-bar,
+  html[data-citire] .nav-hamburger-slot {
+    position: absolute;
+  }
+  /* Cu meniul deschis, X-ul lui ramane pe ecran */
+  html[data-citire].no-scroll .nav-mobile-bar,
+  html[data-citire].no-scroll .nav-hamburger-slot {
+    position: fixed;
   }
 }
-.biblia-spreplan svg {
-  flex-shrink: 0;
-  color: var(--accent);
+
+/* Cat se incarca, zona e goala: in locul textului se vad randuri gri care
+   respira incet, iar footerul nu sare sus. Pornesc aproape sterse, ca sa nu
+   clipeasca atunci cand textul vine repede. */
+.biblia-text:empty {
+  min-height: 70vh;
 }
-.biblia-spreplan-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1em;
-  min-width: 0;
+.biblia-text:empty::before,
+.plan-mesaj:empty::before {
+  content: "";
+  display: block;
+  height: 17rem;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' fill='%2308141b' fill-opacity='.1'><rect y='8' width='100%25' height='14' rx='5'/><rect y='38' width='96%25' height='14' rx='5'/><rect y='68' width='58%25' height='14' rx='5'/><rect y='111' width='98%25' height='14' rx='5'/><rect y='141' width='74%25' height='14' rx='5'/><rect y='184' width='94%25' height='14' rx='5'/><rect y='214' width='100%25' height='14' rx='5'/><rect y='244' width='42%25' height='14' rx='5'/></svg>")
+    0 0 / 100% 100% no-repeat;
 }
-.biblia-spreplan-text span {
-  font-size: var(--fs-small);
+@media (prefers-reduced-motion: no-preference) {
+  .biblia-text:empty::before,
+  .plan-mesaj:empty::before {
+    animation: se-incarca 0.9s ease-in-out infinite alternate;
+  }
+}
+@keyframes se-incarca {
+  from {
+    opacity: 0.1;
+  }
+}
+.biblia-mesaj {
+  margin: 1rem 0;
   color: var(--small-text-color-light);
 }
-.biblia-spreplan-sageata {
-  margin-left: auto;
-  font-size: 1.5rem;
-  line-height: 1;
-  color: var(--accent);
-}
-/* Cand cititorul urca in ecran, sa nu stea sub meniul fix */
-#cititor {
-  scroll-margin-top: 4.5rem;
-}
 
-/* Cartea, capitolul si sagetile */
-.biblia-bara {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75em;
-  margin-bottom: 1.25em;
+/* Unde se opreste pagina cand sari la un capitol sau la un verset: sub bara
+   de sus */
+.biblia-capitol,
+.biblia-verset {
+  scroll-margin-top: calc(var(--meniu) + 4.5rem);
 }
-.biblia-alege {
-  height: 2.6em;
-  padding: 0 0.9em;
-  max-width: 100%;
-  font: inherit;
-  font-weight: 700;
-  color: var(--dark-text-color);
-  background-color: rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.18);
-  border-radius: 0.25rem;
-  cursor: pointer;
-}
-.biblia-alege:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.biblia-sageti {
-  display: flex;
-  gap: 0.5em;
-  margin-left: auto;
-}
-
-/* Grila cu numerele capitolelor */
-.biblia-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
-  gap: 0.4em;
-  margin-bottom: 1.75em;
-}
-.biblia-grid[hidden] {
-  display: none;
-}
-.biblia-grid-nr {
-  padding: 0.55em 0;
-  font: inherit;
-  font-weight: 700;
-  color: var(--dark-text-color);
-  background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.14);
-  border-radius: 0.25rem;
-  cursor: pointer;
-}
-.biblia-grid-nr.activ,
-.biblia-grid-nr:active {
-  color: #fff;
-  background: var(--accent);
-  border-color: var(--accent);
-}
-@media (hover: hover) {
-  .biblia-grid-nr:hover {
-    color: #fff;
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-}
-
-/* Textul */
 .biblia-capitol + .biblia-capitol {
-  margin-top: 2.75em;
+  margin-top: 3rem;
 }
 .biblia-capitol-titlu {
-  margin-bottom: 0.6em;
+  margin-bottom: 0.75rem;
   font-size: var(--fs-h4);
   line-height: var(--lh-heading-small);
 }
-.biblia-versete {
-  font-size: 1.125rem;
-  line-height: var(--lh-big-text);
-}
-/* Un tap pe verset il alege (pentru copiere / distribuire) */
+/* Un verset pe rand: numarul in margine, textul aliniat dupa el. Zona
+   intreaga se apasa; padding-ul e aerul dintre versete. */
 .biblia-verset {
-  border-radius: 0.2rem;
+  --margine: 2rem; /* locul numarului */
+  margin: 0 -0.5rem;
+  padding: 0.4rem 0.5rem 0.4rem calc(0.5rem + var(--margine));
+  text-indent: calc(-1 * var(--margine));
+  font-size: 1.125rem;
+  line-height: 1.7;
+  border-radius: 0.4rem;
   cursor: pointer;
-  scroll-margin-top: 7rem;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.2s ease;
+  /* Colturile revin abia dupa ce s-a sters fundalul (vezi mai jos) */
+  transition: background-color 0.2s ease, border-radius 0s 0.2s;
 }
 .biblia-nr {
-  margin-right: 0.25em;
-  font-size: 0.65em;
+  display: inline-block;
+  width: var(--margine);
+  text-indent: 0;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--accent);
 }
 /* Versetele din adresa (&v=16) si cele alese */
 .biblia-verset.evidentiat {
-  background-color: hsla(204, 54%, 48%, 0.13);
+  background-color: #e7f1f7;
 }
 .biblia-verset.selectat {
-  background-color: hsla(204, 54%, 48%, 0.28);
+  background-color: #cbe0ee;
 }
-.biblia-mesaj {
-  margin: 1em 0;
-  color: var(--small-text-color-light);
+.biblia-verset.selectat .biblia-nr {
+  color: var(--accent-hover);
 }
-.biblia-mesaj + .btn {
-  margin-bottom: 1em;
+/* Cate sunt la rand arata ca un singur bloc: raman rotunjite doar colturile
+   de la capete. Suprapunerea de 1px acopera firul alb care s-ar vedea intre
+   ele pe unele ecrane (de aceea fundalurile nu sunt transparente). */
+.biblia-verset:is(.selectat, .evidentiat) + :is(.selectat, .evidentiat) {
+  margin-top: -1px;
+  padding-top: calc(0.4rem + 1px);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  transition: background-color 0.2s ease;
+}
+.biblia-verset:is(.selectat, .evidentiat):has(+ :is(.selectat, .evidentiat)) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  transition: background-color 0.2s ease;
 }
 
-/* Sub text: capitolul de dinainte / de dupa, sau bifa zilei */
-.biblia-jos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1em;
-  margin-top: 2.5em;
-  padding-top: 1.5em;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+/* Cele sase culori de marker: butoanele din bara si versetele subliniate */
+[data-culoare="galben"] {
+  --culoare: #ffe769;
 }
-.biblia-jos .btn {
-  font-size: var(--fs-body);
+[data-culoare="portocaliu"] {
+  --culoare: #ffad66;
 }
+[data-culoare="roz"] {
+  --culoare: #ff9ec4;
+}
+[data-culoare="mov"] {
+  --culoare: #bfa3ff;
+}
+[data-culoare="albastru"] {
+  --culoare: #a0e4ff;
+}
+[data-culoare="verde"] {
+  --culoare: #a9ea85;
+}
+/* Markerul merge pe cuvinte, rand cu rand, ca pe hartie, nu pe tot
+   dreptunghiul versetului. Ce iese la stanga si la dreapta e umbra, nu
+   padding: asa randurile nu se rup altfel cand subliniezi. */
+.biblia-verset[data-culoare] .biblia-cuvinte {
+  padding: 0.12em 0;
+  background-color: var(--culoare);
+  border-radius: 0.2em;
+  box-shadow: -0.2em 0 var(--culoare), 0.2em 0 var(--culoare);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (max-width: 600px) {
+  .biblia-verset {
+    --margine: 1.75rem;
+    font-size: 1.0625rem;
+  }
+}
+
 .biblia-sursa {
-  margin-top: 2.5em;
+  margin-top: 2.5rem;
   font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  text-align: center;
   color: var(--small-text-color-light);
 }
 
 /* ======================================
     Bara de jos: versetele alese
    ====================================== */
+/* Pe telefon: referinta, culorile (stranse pana apesi pe „Însemnează”), apoi
+   butoanele: doua cu text si, sub X, „Copiază”, doar cu iconita */
 .biblia-actiuni {
   position: fixed;
-  left: 50%;
-  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: var(--jos);
   z-index: 50;
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  max-width: calc(100% - 2rem);
-  padding: 0.5em 0.5em 0.5em 1em;
+  display: grid;
+  grid-template-columns: auto auto 3rem;
+  column-gap: 0.5rem;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 0.5rem;
   color: #fff;
-  background-color: var(--background-color-dark);
-  border-radius: 0.5rem;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
-  transform: translateX(-50%);
+  animation: biblia-actiuni 0.2s ease-out;
 }
-.biblia-actiuni[hidden] {
-  display: none;
+@keyframes biblia-actiuni {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .biblia-actiuni {
+    animation: none;
+  }
+}
+/* Fundalul e pe ::before, ca la .pwa-anunt (layout.css): altfel Safari pe
+   iPhone ar colora bara de adrese cu el */
+.biblia-actiuni::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--background-color-dark);
+  border-radius: 0.75rem;
+  box-shadow: 0 0.5rem 2rem rgba(8, 20, 27, 0.35);
 }
 .biblia-actiuni-ref {
-  min-width: 0;
-  margin-right: 0.25em;
-  overflow: hidden;
-  font-size: var(--fs-small);
+  grid-column: 1 / -1;
+  padding: 0.75rem 3rem 1rem 0.5rem; /* la dreapta, locul X-ului */
   font-weight: 700;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+}
+/* Culorile se desfac deasupra butoanelor (.desface, layout.css). Cea pe care
+   o au deja versetele alese are un X: inca o apasare o sterge. */
+.biblia-culori {
+  grid-column: 1 / -1;
+}
+.biblia-culori > div {
+  display: flex;
+  gap: 0.5rem;
+}
+.biblia-culori button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--dark-text-color);
+  background-color: var(--culoare);
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.biblia-culori button:not([aria-pressed="true"]) svg {
+  display: none;
+}
+.biblia-culori button:focus-visible {
+  outline-offset: -4px; /* conturul nu iese din zona care se strange */
+}
+@media (hover: hover) {
+  .biblia-culori button:hover {
+    opacity: 0.75;
+  }
+}
+.biblia-culori button:active {
+  opacity: 0.75;
 }
 .biblia-actiune {
   display: inline-flex;
   align-items: center;
-  gap: 0.4em;
-  flex-shrink: 0;
-  padding: 0.55em 0.8em;
-  font: inherit;
-  font-size: var(--fs-small);
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0;
+  font-size: clamp(0.8125rem, 4vw, 1rem); /* incape si pe telefoanele mici */
   font-weight: 700;
   color: #fff;
-  white-space: nowrap;
-  background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 0.25rem;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: none;
+  border-radius: 0.5rem;
   cursor: pointer;
-}
-.biblia-actiune:active {
-  background-color: var(--accent);
-  border-color: var(--accent);
 }
 @media (hover: hover) {
   .biblia-actiune:hover {
     background-color: var(--accent);
+  }
+}
+.biblia-actiune:active {
+  background-color: var(--accent);
+}
+/* Aprinse: „Însemnează” cat se vad culorile, „Copiază” o clipa dupa ce a
+   copiat, cu o bifa in locul iconitei */
+.biblia-actiune-marker[aria-expanded="true"],
+.biblia-actiune-copiaza.copiat {
+  background-color: var(--accent);
+}
+.biblia-actiune-copiaza.copiat svg:first-child,
+.biblia-actiune-copiaza:not(.copiat) svg:last-child {
+  display: none;
+}
+.biblia-actiune-inchide {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.5rem;
+  width: 3rem;
+  min-height: 2.75rem;
+  background-color: transparent;
+}
+/* Pe calculator: un singur rand, in mijloc, cu culorile deasupra lui */
+@media (min-width: 860px) {
+  .biblia-actiuni {
+    grid-template-columns: repeat(5, auto);
+    align-items: center;
+    width: fit-content;
+    max-width: none;
+  }
+  .biblia-culori {
+    grid-row: 1;
+  }
+  .biblia-actiuni-ref {
+    grid-column: auto;
+    padding: 0 0.75rem;
+  }
+  .biblia-actiune {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+  }
+  .biblia-actiune-copiaza,
+  .biblia-actiune-inchide {
+    width: 2.75rem;
+    padding: 0;
+  }
+  .biblia-actiune-inchide {
+    position: static;
+  }
+}
+
+/* ======================================
+    Doar /biblia
+   ====================================== */
+/* Cand schimbi capitolul, pagina se opreste la inceputul cititorului */
+#cititor {
+  scroll-margin-top: var(--meniu);
+}
+/* Titlul capitolului e chiar butonul de sus */
+#cititor .biblia-capitol-titlu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Sagetile spre capitolele vecine, in josul ecranului, la stanga si la dreapta
+   (la mijloc distrag de la citit): ele raman pe loc, iar textul se deruleaza.
+   Se opresc odata cu el: sunt in aceeasi celula de grila (.biblia-pagina). */
+.biblia-pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.biblia-pagina > * {
+  grid-area: 1 / 1;
+}
+.biblia-margini {
+  position: sticky;
+  bottom: 2rem;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-self: end;
+  justify-self: center;
+  width: min(57rem, calc(100% - 1.5rem));
+  pointer-events: none; /* trece si peste text: apasarile ajung la versete */
+}
+.biblia-margini .btn-sageata {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.5rem;
+  pointer-events: auto;
+}
+@media (min-width: 601px) {
+  /* Textul le lasa loc pe margini si pe ecranele mai inguste */
+  #cititor .container {
+    width: calc(100% - 10rem);
+  }
+}
+/* Pe telefon n-au loc langa text, asa ca stau peste el. Pleaca in jos cat
+   derulezi spre sfarsit (.ascunse, din biblia.js) si cat ai versete alese,
+   fiindca acolo e bara lor. La sfarsit au locul lor, sub ultimul verset. */
+@media (max-width: 600px) {
+  .biblia-pagina .container {
+    padding-bottom: 4.5rem;
+  }
+  .biblia-margini {
+    bottom: var(--jos);
+  }
+  .biblia-margini .btn-sageata {
+    --sageata-fundal: #fff;
+    box-shadow: 0 0.25rem 1rem rgba(8, 20, 27, 0.18);
+  }
+  .biblia-margini .btn-sageata:disabled {
+    visibility: hidden; /* sters, peste text, ar arata ca o pata */
+  }
+  .biblia-margini.ascunse,
+  html:has(.biblia-actiuni:not([hidden])) .biblia-margini {
+    translate: 0 calc(100% + var(--jos));
+    visibility: hidden;
+  }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .biblia-margini {
+    transition: translate 0.3s ease, visibility 0.3s;
+  }
+}
+
+/* Butonul cu capitolul („Geneza 1”) si, lipita de el, traducerea */
+#cititor .biblia-bara .container {
+  justify-content: flex-start;
+  gap: 0;
+}
+.alege-buton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  min-width: 5.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  font-size: clamp(1rem, 4.4vw, 1.125rem);
+  font-weight: 700;
+  color: var(--dark-text-color);
+  background-color: #fff;
+  border: 1px solid rgba(8, 20, 27, 0.15);
+  border-radius: 0.5rem 0 0 0.5rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+@media (hover: hover) {
+  .alege-buton:hover {
     border-color: var(--accent);
   }
 }
-.biblia-actiune-inchide {
-  padding: 0.55em;
+.alege-buton:active {
+  border-color: var(--accent);
+}
+/* Un nume prea lung se scurteaza; numarul capitolului se vede mereu */
+.alege-buton-carte {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
+/* Traducerea. Deocamdata e una singura, asa ca nu se apasa: arata ca un buton,
+   dar e doar scrisa. */
+.biblia-traducere {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.7rem;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--small-text-color-light);
+  background-color: #fff;
+  border: 1px solid rgba(8, 20, 27, 0.15);
+  border-left: none; /* linia dintre ele e a butonului */
+  border-radius: 0 0.5rem 0.5rem 0;
+  cursor: default;
+}
+
+/* --- Fereastra „Alege capitolul” ---
+   Lista cartilor; celei apasate i se vad capitolele, iar capitolul apasat se
+   deschide imediat. Pe telefon vine de jos, ca un meniu al telefonului, se
+   poate trage inapoi, iar capitolele se desfac sub carte (.desface,
+   layout.css). De la 601px e o caseta in mijloc, cu cartile in stanga si
+   capitolele in dreapta. */
+.alege {
+  --aer: 1rem; /* la stanga si la dreapta */
+  --ascunsa: 0 100%; /* de unde vine si unde pleaca */
+  --ascunsa-opac: 1;
+  width: 100%;
+  max-width: none;
+  height: 88vh;
+  height: 88dvh;
+  max-height: none;
+  margin: auto 0 0;
+  overflow: hidden;
+  color: var(--dark-text-color);
+  background-color: #fff;
+  border: none;
+  border-radius: 1rem 1rem 0 0;
+}
+.alege::backdrop {
+  background-color: rgba(8, 20, 27, 0.5);
+}
+/* Intra si iese lin; .pleaca o pune biblia.js cat dureaza iesirea */
+@media (prefers-reduced-motion: no-preference) {
+  .alege[open] {
+    animation: alege-vine 0.35s cubic-bezier(0.2, 0, 0, 1);
+    transition: translate 0.2s ease; /* cand ii dai drumul prea devreme */
+  }
+  .alege[open]::backdrop {
+    animation: alege-fundal-vine 0.35s ease;
+  }
+  .alege.pleaca {
+    animation: alege-pleaca 0.25s ease-in forwards;
+  }
+  .alege.pleaca::backdrop {
+    animation: alege-fundal-pleaca 0.25s ease-in forwards;
+  }
+  .alege.trasa {
+    transition: none; /* sta lipita de deget */
+  }
+}
+@keyframes alege-vine {
+  from {
+    opacity: var(--ascunsa-opac);
+    translate: var(--ascunsa);
+  }
+}
+@keyframes alege-pleaca {
+  to {
+    opacity: var(--ascunsa-opac);
+    translate: var(--ascunsa);
+  }
+}
+@keyframes alege-fundal-vine {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes alege-fundal-pleaca {
+  to {
+    opacity: 0;
+  }
+}
 @media (max-width: 600px) {
-  .biblia-versete {
-    font-size: 1.0625rem;
+  /* Pagina de dedesubt ramane pe loc */
+  html:has(.alege[open]:not(.pleaca)) {
+    overflow: hidden;
   }
-  /* Pe telefon bara ocupa latimea ecranului */
-  .biblia-actiuni {
-    left: 1rem;
-    right: 1rem;
-    max-width: none;
-    transform: none;
+  /* Se vede un testament odata, ales din butoanele de sus; titlurile sunt
+     pentru fereastra de pe calculator */
+  .alt-testament,
+  .alege-parte,
+  .alege-nume {
+    display: none;
   }
-  .biblia-actiuni-ref {
-    flex: 1;
+  /* Aici fereastra se trage in jos; X-ul ramane pentru cititoarele de ecran */
+  .alege-inchide {
+    clip-path: inset(50%);
+  }
+}
+.alege-cutie {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Sus, pe telefon: manerul si, sub el, testamentele; de toata zona se trage
+   in jos ca sa se inchida. Pe calculator, doar X-ul. */
+.alege-cap {
+  position: relative;
+  flex-shrink: 0;
+  padding-top: 1.5rem;
+  background-color: var(--background-color-light);
+  touch-action: none;
+}
+.alege-cap::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: calc(50% - 1.25rem);
+  width: 2.5rem;
+  height: 0.25rem;
+  background-color: rgba(8, 20, 27, 0.2);
+  border-radius: 0.125rem;
+}
+/* Titlul, doar pentru cititoarele de ecran; primeste focusul la deschidere */
+.alege-titlu {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.alege-inchide {
+  position: absolute;
+  top: 1.1875rem;
+  right: 0.8125rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--dark-text-color);
+  background: none;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .alege-inchide:hover {
+    background-color: rgba(8, 20, 27, 0.07);
+  }
+}
+.alege-inchide:active {
+  background-color: rgba(8, 20, 27, 0.07);
+}
+
+/* Vechiul / Noul Testament: doua file simple, pe o linie subtire care desparte
+   si lista de ele; sub cea aleasa, linia e mai groasa */
+.alege-testament {
+  display: flex;
+  padding: 0 var(--aer);
+  border-bottom: 1px solid rgba(8, 20, 27, 0.12);
+}
+.alege-testament button {
+  flex: 1;
+  min-height: 2.75rem;
+  margin-bottom: -1px; /* linia ei vine peste cea subtire */
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--small-text-color-light);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .alege-testament button:hover {
+    color: var(--dark-text-color);
+  }
+}
+.alege-testament button:active {
+  color: var(--dark-text-color);
+}
+.alege-testament button[aria-pressed="true"] {
+  color: var(--dark-text-color);
+  border-bottom-color: var(--dark-text-color);
+}
+
+/* Lista, cu derularea ei. Cat se desfac capitolele, locul randurilor il tine
+   biblia.js, nu browserul (overflow-anchor). */
+.alege-lista {
+  flex: 1;
+  min-height: 0;
+  padding: 0.75rem var(--aer) calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  overflow: hidden auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+/* Safari pe iPhone: bara lui de jos sta peste pagina; ultimele carti trebuie
+   sa poata urca deasupra ei */
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: browser) and (max-width: 600px) {
+    .alege-lista {
+      padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
+}
+/* O carte; sageata se intoarce cand i se vad capitolele */
+.alege-carte {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0 0.5rem;
+  font-size: 1.0625rem;
+  text-align: left;
+  color: var(--dark-text-color);
+  background: none;
+  border: none;
+  border-top: 1px solid rgba(8, 20, 27, 0.08);
+  cursor: pointer;
+}
+.alege-parte + .alege-carte {
+  border-top-color: transparent;
+}
+@media (hover: hover) {
+  .alege-carte:hover {
+    background-color: rgba(8, 20, 27, 0.05);
+  }
+}
+.alege-carte:active {
+  background-color: rgba(8, 20, 27, 0.05);
+}
+.alege-carte svg {
+  color: var(--accent);
+  transition: transform var(--desfacere);
+}
+.alege-carte[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.alege-carte[aria-expanded="true"] {
+  font-weight: 700;
+}
+.alege-capitole .biblia-grid {
+  padding: 0.25rem 0.5rem 1.25rem;
+}
+
+@media (min-width: 601px) {
+  .alege {
+    --aer: 0.75rem;
+    --ascunsa: 0 1rem;
+    --ascunsa-opac: 0;
+    width: min(50rem, calc(100% - 2rem));
+    height: min(42rem, calc(100% - 4rem));
+    margin: auto;
+    border-radius: 0.75rem;
+    box-shadow: 0 1.5rem 4rem rgba(8, 20, 27, 0.35);
+  }
+  /* Sus ramane doar X-ul, peste capitole */
+  .alege-cap {
+    position: static;
+    padding: 0;
+  }
+  .alege-cap::before,
+  .alege-testament {
+    display: none;
+  }
+
+  /* Stanga: amandoua testamentele, unul sub altul */
+  .alege-lista {
+    width: 40%;
+    padding-top: 0;
+    scroll-padding-top: 3rem; /* titlul testamentului */
+    background-color: var(--background-color-light);
+    border-right: 1px solid rgba(8, 20, 27, 0.08);
+  }
+  /* Testamentul: discret, cu o linie subtire sub el. Ramane sus cat derulezi
+     prin cartile lui, pana il impinge celalalt. */
+  .alege-parte {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    height: 2.5rem;
+    margin: 0 calc(var(--aer) * -1) 0.5rem;
+    padding: 0 calc(var(--aer) + 1rem);
+    font-size: 0.9375rem;
+    color: var(--small-text-color-light);
+    background-color: var(--background-color-light);
+    border-bottom: 1px solid rgba(8, 20, 27, 0.12);
+  }
+  #cartiNT {
+    margin-top: 1.25rem;
+  }
+  .alege-carte {
+    min-height: 3rem;
+    padding: 0 1rem;
+    border-top: none;
+    border-radius: 0.5rem;
+  }
+  .alege-carte svg {
+    display: none;
+  }
+  .alege-carte[aria-expanded="true"] {
+    color: #fff;
+    background-color: var(--accent);
+  }
+
+  /* Dreapta: numele cartii si capitolele. In pagina stau tot sub cartea lor;
+     de aici sunt asezate langa lista, fiecare in acelasi loc. */
+  .alege-capitole {
+    position: absolute;
+    inset: 0 0 0 40%;
+    display: block;
+    padding: 0 1.5rem 1.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    transition: none;
+  }
+  .alege-capitole.strans {
+    display: none;
+  }
+  .alege-capitole > div {
+    overflow: visible;
+  }
+  .alege-nume {
+    position: sticky;
+    top: 0;
+    padding: 1.5rem 3rem 1.25rem 0; /* la dreapta, locul X-ului */
+    font-size: 1.75rem;
+    line-height: var(--lh-heading-small);
+    background-color: #fff;
+  }
+  .alege-capitole .biblia-grid {
+    grid-template-columns: repeat(auto-fill, minmax(3.75rem, 1fr));
+    padding: 0;
+  }
+  .alege-capitole .biblia-grid button {
+    min-height: 3.5rem;
+  }
+}
+@media (min-width: 601px) and (prefers-reduced-motion: no-preference) {
+  .alege-capitole {
+    animation: capitole-apar 0.2s ease;
+  }
+}
+@keyframes capitole-apar {
+  from {
+    opacity: 0;
+  }
+}
+/* Telefonul culcat: aproape tot ecranul */
+@media (max-height: 480px) {
+  .alege {
+    height: calc(100% - 1rem);
   }
 }

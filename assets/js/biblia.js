@@ -1,406 +1,251 @@
 // ── Biblia: cititorul (/biblia) ───────────────────────────────────────
-// Alegi cartea si capitolul; textul vine din api/biblie/ (vezi
-// assets/js/biblia-comun.js, incarcat inainte, cu tot ce tine de plan).
-// Fiecare carte se descarca doar cand e nevoie de ea si ramane in memorie.
+// Un capitol pe ecran. Butonul de sus („Geneza 1”) deschide fereastra in
+// care alegi cartea si capitolul; sagetile din josul ecranului trec la
+// capitolul vecin.
+// Textul si versetele alese vin din assets/js/biblia-comun.js.
 //
 // Adresa paginii pastreaza locul (se poate trimite cuiva):
 //   ?c=JHN.3            un capitol
-//   ?c=JHN.3&v=16-18    plus versetele evidentiate
-//   ?zi=12-17           lectura unei zile din plan (de pe /plan-de-citire),
-//                       doar azi sau o zi trecuta
-//   fara nimic          Geneza 1
+//   ?c=JHN.3&v=16-18    plus versetele evidentiate (asa vine versetul zilei)
+//   fara nimic          capitolul la care ai ramas, sau Geneza 1
+// „La care ai ramas” sta doar in browser (localStorage „bibliaLoc”, vezi
+// /data-consent) si se schimba doar cand alegi tu un capitol pe pagina, nu
+// cand vii printr-un link.
 (function () {
   const B = window.Biblia;
-  const { CARTI, NR_VT, indexCarte, numeCarte, nrCapitole, titluCapitol,
-    ziAzi, etichetaZi, etichetaPasaj, ziVecina } = B;
-  const SITE = 'https://sperantaperg.at/biblia';
+  const { CARTI, NR_VT, indexCarte, numeCarte, nrCapitole, titluCapitol } = B;
   const $ = id => document.getElementById(id);
+  const CHEIE = 'bibliaLoc';
 
-  const descarcate = new Map(); // cod -> Promise cu { nume, capitole }
-  function carte(cod) {
-    if (!descarcate.has(cod)) {
-      descarcate.set(cod, fetch(`/api/biblie/${cod}.json`)
-        .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-        .catch(e => { descarcate.delete(cod); throw e; }));
-    }
-    return descarcate.get(cod);
+  let cod = 'GEN', cap = 1; // capitolul de pe ecran
+
+  // ── Capitolul ───────────────────────────────────────────────────────
+  // „JHN.3” -> ['JHN', 3]; null daca nu exista cartea. Un capitol prea mare
+  // devine ultimul din carte.
+  function citesteLoc(loc) {
+    const m = /^([1-3]?[A-Z]{2,3})\.(\d{1,3})$/.exec((loc || '').toUpperCase());
+    if (!m || indexCarte(m[1]) < 0) return null;
+    return [m[1], Math.min(Math.max(+m[2], 1), nrCapitole(m[1]))];
   }
 
-  // ── Cititorul ───────────────────────────────────────────────────────
-  const text = $('bibliaText');
-  const alegeCarte = $('alegeCarte');
-  const alegeCapitol = $('alegeCapitol');
-  const grid = $('gridCapitole');
-  const inapoi = $('inapoi');
-  const inainte = $('inainte');
-
-  // Ce e afisat: { tip: 'capitol', cod, cap } sau { tip: 'zi', lz }
-  let afisat = null;
-  let cerere = 0; // doar ultima cerere se afiseaza (clickuri rapide)
-
-  // Lista cartilor, pe Vechiul si Noul Testament
-  [['Vechiul Testament', CARTI.slice(0, NR_VT)], ['Noul Testament', CARTI.slice(NR_VT)]]
-    .forEach(([eticheta, lista]) => {
-      const grup = document.createElement('optgroup');
-      grup.label = eticheta;
-      lista.forEach(([cod, nume]) => grup.appendChild(new Option(nume, cod)));
-      alegeCarte.appendChild(grup);
-    });
-
-  function construiesteGrid(cod, capCurent) {
-    grid.textContent = '';
-    for (let n = 1; n <= nrCapitole(cod); n++) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'biblia-grid-nr' + (n === capCurent ? ' activ' : '');
-      b.textContent = n;
-      b.dataset.cap = n;
-      grid.appendChild(b);
-    }
+  // Capitolul de dinainte (-1) / de dupa (1), trecand si in cartea vecina
+  function vecin(pas) {
+    if (cap + pas >= 1 && cap + pas <= nrCapitole(cod)) return [cod, cap + pas];
+    const alta = CARTI[indexCarte(cod) + pas];
+    return alta ? [alta[0], pas > 0 ? 1 : alta[2]] : null;
   }
-  function deschideGrid(deschis) {
-    grid.hidden = !deschis;
-    alegeCapitol.setAttribute('aria-expanded', String(deschis));
-  }
+  const sageti = document.querySelector('.biblia-margini');
+  const spreVecini = [...sageti.children]; // data-pas="-1" si "1"
+  spreVecini.forEach(b => b.addEventListener('click', () => mergi(vecin(+b.dataset.pas))));
 
-  // Capitolul de dinainte / de dupa, trecand si dintr-o carte in alta
-  function vecin(cod, cap, pas) {
-    let i = indexCarte(cod), c = cap + pas;
-    if (c < 1) { i--; if (i < 0) return null; c = CARTI[i][2]; }
-    if (c > CARTI[i][2]) { i++; if (i >= CARTI.length) return null; c = 1; }
-    return { cod: CARTI[i][0], cap: c };
+  // Pe telefon sagetile stau peste text: pleaca in jos cand derulezi spre
+  // sfarsit si revin cand derulezi inapoi, cand s-a terminat textul si la
+  // fiecare capitol nou. Pe calculator .ascunse nu schimba nimic (CSS).
+  let yDinainte = 0;
+  function arataSagetile() {
+    sageti.classList.remove('ascunse');
+    yDinainte = window.scrollY;
+  }
+  window.addEventListener('scroll', () => {
+    const y = Math.max(window.scrollY, 0); // pe iPhone pagina se trage si mai sus de 0
+    const laSfarsit = sageti.parentNode.getBoundingClientRect().bottom
+      <= window.innerHeight - parseFloat(getComputedStyle(sageti).bottom);
+    if (!laSfarsit && Math.abs(y - yDinainte) < 8) return; // degetul abia s-a miscat
+    sageti.classList.toggle('ascunse', !laSfarsit && y > yDinainte);
+    yDinainte = y;
+  }, { passive: true });
+
+  // versete = [de, pana], evidentiate si aduse in ecran (din adresa)
+  async function arata(codNou, capNou, versete) {
+    cod = codNou;
+    cap = capNou;
+    $('butonCarte').textContent = cod === 'PSA' ? 'Psalmul' : numeCarte(cod);
+    $('butonCap').textContent = nrCapitole(cod) === 1 ? '' : cap;
+    spreVecini.forEach(b => { b.disabled = !vecin(+b.dataset.pas); });
+    arataSagetile();
+    history.replaceState(null, '', `${location.pathname}?c=${cod}.${cap}`
+      + (versete ? `&v=${versete[0]}${versete[1] > versete[0] ? '-' + versete[1] : ''}` : ''));
+
+    if (!await B.arata([[cod, cap, cap]], () => arata(cod, cap, versete))) return;
+
+    if (versete) evidentiaza(versete);
   }
 
-  function seteazaAdresa(cautare) {
-    history.replaceState(null, '', location.pathname + cautare);
+  function evidentiaza([de, pana]) {
+    const alese = [...B.text.querySelectorAll('.biblia-verset')]
+      .filter(v => +v.dataset.v >= de && +v.dataset.v <= pana);
+    alese.forEach(v => v.classList.add('evidentiat'));
+    if (alese.length) alese[0].scrollIntoView({ block: 'center', behavior: 'instant' });
+    arataSagetile(); // a sarit pagina, n-ai derulat tu
   }
 
-  // Cititorul urca in ecran doar daca utilizatorul a coborat sub inceputul lui
-  function urcaLaCititor() {
-    const sus = $('cititor').getBoundingClientRect().top;
-    if (sus < 0) $('cititor').scrollIntoView({ behavior: 'smooth' });
-  }
-
-  function seIncarca(nr) {
-    // Mesajul apare doar daca dureaza, ca la un capitol deja descarcat
-    // sa nu clipeasca
-    setTimeout(() => {
-      if (nr === cerere && text.getAttribute('aria-busy') === 'true') {
-        text.textContent = '';
-        const p = document.createElement('p');
-        p.className = 'biblia-mesaj';
-        p.textContent = 'Se încarcă…';
-        text.appendChild(p);
-      }
-    }, 200);
-    text.setAttribute('aria-busy', 'true');
-  }
-  function eroare(nr, reincearca) {
-    if (nr !== cerere) return;
-    text.removeAttribute('aria-busy');
-    text.textContent = '';
-    const p = document.createElement('p');
-    p.className = 'biblia-mesaj';
-    p.textContent = 'Textul nu s-a putut încărca. Verifică internetul și încearcă din nou.';
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'btn';
-    b.textContent = 'Încearcă din nou';
-    b.addEventListener('click', reincearca);
-    text.append(p, b);
-  }
-
-  function blocCapitol(cod, cap, versete) {
-    const sect = document.createElement('section');
-    sect.className = 'biblia-capitol';
-    const h = document.createElement('h2');
-    h.className = 'biblia-capitol-titlu';
-    h.textContent = titluCapitol(cod, cap);
-    const p = document.createElement('p');
-    p.className = 'biblia-versete';
-    versete.forEach((t, i) => {
-      const v = document.createElement('span');
-      v.className = 'biblia-verset';
-      v.dataset.cod = cod;
-      v.dataset.cap = cap;
-      v.dataset.v = i + 1;
-      const nr = document.createElement('sup');
-      nr.className = 'biblia-nr';
-      nr.textContent = i + 1;
-      v.append(nr, t);
-      p.append(v, ' ');
-    });
-    sect.append(h, p);
-    return sect;
-  }
-
-  // Butoanele de sub text: capitolul de dinainte / de dupa
-  function josCapitole(cod, cap) {
-    const jos = document.createElement('div');
-    jos.className = 'biblia-jos';
-    [[vecin(cod, cap, -1), 'inapoi'], [vecin(cod, cap, 1), 'inainte']].forEach(([v, sens]) => {
-      if (!v) { jos.appendChild(document.createElement('span')); return; }
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = `btn btn-transparent biblia-jos-${sens}`;
-      const nume = titluCapitol(v.cod, v.cap);
-      b.textContent = sens === 'inapoi' ? `‹ ${nume}` : `${nume} ›`;
-      b.addEventListener('click', () => { arataCapitol(v.cod, v.cap); urcaLaCititor(); });
-      jos.appendChild(b);
-    });
-    return jos;
-  }
-
-  async function arataCapitol(cod, cap, versete) {
-    const nr = ++cerere;
-    afisat = { tip: 'capitol', cod, cap };
-    anuleazaSelectia();
-    alegeCarte.value = cod;
-    alegeCapitol.textContent = nrCapitole(cod) === 1 ? 'Capitolul 1' : `Capitolul ${cap}`;
-    construiesteGrid(cod, cap);
-    deschideGrid(false);
-    inapoi.disabled = !vecin(cod, cap, -1);
-    inainte.disabled = !vecin(cod, cap, 1);
-    inapoi.setAttribute('aria-label', 'Capitolul anterior');
-    inainte.setAttribute('aria-label', 'Capitolul următor');
-    // Un capitol oarecare: fara eticheta deasupra (doar la lectura unei zile)
-    $('cititorEticheta').hidden = true;
-    seteazaAdresa(`?c=${cod}.${cap}` + (versete ? `&v=${versete[0]}${versete[1] > versete[0] ? '-' + versete[1] : ''}` : ''));
-    seIncarca(nr);
-    let date;
-    try { date = await carte(cod); } catch (e) { return eroare(nr, () => arataCapitol(cod, cap, versete)); }
-    if (nr !== cerere) return;
-    text.removeAttribute('aria-busy');
-    text.textContent = '';
-    text.append(blocCapitol(cod, cap, date.capitole[cap - 1] || []), josCapitole(cod, cap));
-    if (versete) evidentiaza(cod, cap, versete);
-  }
-
-  async function arataZi(lz) {
-    // O zi care n-a venit inca (si din adresa): lectura de azi
-    if (lz > ziAzi) return arataZi(ziAzi);
-    const segmente = B.plan && B.plan[lz];
-    if (!segmente) {
-      // 29 februarie (sau o zi gresita in adresa): lectura de dinainte
-      const inainte = B.plan && Object.keys(B.plan).filter(k => k < lz).pop();
-      return inainte ? arataZi(inainte) : arataCapitol('GEN', 1);
-    }
-    const nr = ++cerere;
-    afisat = { tip: 'zi', lz };
-    anuleazaSelectia();
-    const [primaCarte] = segmente[0];
-    alegeCarte.value = primaCarte;
-    alegeCapitol.textContent = 'Capitolul';
-    construiesteGrid(primaCarte, 0);
-    deschideGrid(false);
-    inapoi.disabled = !ziVecina(lz, -1);
-    inainte.disabled = !ziVecina(lz, 1);
-    inapoi.setAttribute('aria-label', 'Lectura zilei anterioare');
-    inainte.setAttribute('aria-label', 'Lectura zilei următoare');
-    $('cititorEticheta').textContent = `Lectura din ${etichetaZi(lz)}`;
-    $('cititorEticheta').hidden = false;
-    seteazaAdresa(`?zi=${lz}`);
-    seIncarca(nr);
-    let cartile;
-    try {
-      cartile = await Promise.all(segmente.map(([cod]) => carte(cod)));
-    } catch (e) { return eroare(nr, () => arataZi(lz)); }
-    if (nr !== cerere) return;
-    text.removeAttribute('aria-busy');
-    text.textContent = '';
-    segmente.forEach(([cod, de, pana], i) => {
-      for (let cap = de; cap <= pana; cap++) {
-        text.appendChild(blocCapitol(cod, cap, cartile[i].capitole[cap - 1] || []));
-      }
-    });
-
-    // Sub lectura: bifa zilei si lectura urmatoare
-    const jos = document.createElement('div');
-    jos.className = 'biblia-jos biblia-jos-zi';
-    const eticheta = document.createElement('label');
-    eticheta.className = 'biblia-bifa biblia-jos-bifa';
-    const bifa = document.createElement('input');
-    bifa.type = 'checkbox';
-    bifa.dataset.zi = lz;
-    bifa.checked = B.eCitita(lz);
-    bifa.addEventListener('change', () => B.bifeaza(lz, bifa.checked));
-    eticheta.append(bifa, ` Am citit lectura din ${etichetaZi(lz)}`);
-    jos.appendChild(eticheta);
-    // Lectura urmatoare (doar daca nu e maine), altfel inapoi la plan
-    const urm = ziVecina(lz, 1);
-    if (urm) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'btn btn-transparent';
-      b.textContent = 'Lectura următoare ›';
-      b.addEventListener('click', () => { arataZi(urm); urcaLaCititor(); });
-      jos.appendChild(b);
-    } else {
-      const a = document.createElement('a');
-      a.className = 'btn btn-transparent';
-      a.href = B.pagina('plan-de-citire');
-      a.textContent = 'Planul de citire ›';
-      jos.appendChild(a);
-    }
-    text.appendChild(jos);
-  }
-
-  // Versetele din adresa (&v=16-18): evidentiate si aduse in ecran
-  function evidentiaza(cod, cap, [de, pana]) {
-    let primul = null;
-    text.querySelectorAll('.biblia-verset').forEach(v => {
-      const n = +v.dataset.v;
-      if (v.dataset.cod === cod && +v.dataset.cap === cap && n >= de && n <= pana) {
-        v.classList.add('evidentiat');
-        if (!primul) primul = v;
-      }
-    });
-    if (primul) primul.scrollIntoView({ block: 'center' });
-  }
-
-  // ── Comenzile cititorului ───────────────────────────────────────────
-  alegeCarte.addEventListener('change', () => { arataCapitol(alegeCarte.value, 1); });
-  alegeCapitol.addEventListener('click', () => {
-    if (afisat && afisat.tip === 'zi') construiesteGrid(alegeCarte.value, 0);
-    deschideGrid(grid.hidden);
-  });
-  grid.addEventListener('click', e => {
-    const b = e.target.closest('.biblia-grid-nr');
-    if (b) arataCapitol(alegeCarte.value, +b.dataset.cap);
-  });
-  function pas(sens) {
-    if (!afisat) return;
-    if (afisat.tip === 'zi') {
-      const lz = ziVecina(afisat.lz, sens);
-      if (lz) arataZi(lz);
-    } else {
-      const v = vecin(afisat.cod, afisat.cap, sens);
-      if (v) arataCapitol(v.cod, v.cap);
+  // Alt capitol, ales de pe pagina: il tinem minte, iar textul nou se citeste
+  // de la inceput (daca pagina era derulata mai jos)
+  async function mergi(loc) {
+    if (!loc) return;
+    try { localStorage.setItem(CHEIE, loc.join('.')); } catch (e) { /* browser fara stocare */ }
+    await arata(...loc);
+    if (B.text.getBoundingClientRect().top < B.subBara()) {
+      $('cititor').scrollIntoView({ behavior: 'instant' });
     }
   }
-  inapoi.addEventListener('click', () => pas(-1));
-  inainte.addEventListener('click', () => pas(1));
 
-  // ── Selectia de versete: copiaza / distribuie ───────────────────────
-  // Un tap pe un verset il selecteaza (inca un tap il deselecteaza); se pot
-  // alege mai multe din acelasi capitol. Jos apare bara cu actiunile.
-  const bara = $('bibliaActiuni');
-  let selectate = []; // elementele .biblia-verset, in ordinea din text
+  // ── Fereastra: cartea, apoi capitolul ───────────────────────────────
+  // Lista cartilor; celei apasate i se vad capitolele, iar capitolul apasat se
+  // deschide imediat. Pe telefon fereastra vine de jos, se poate trage inapoi,
+  // iar capitolele se desfac sub carte; pe calculator e o caseta in mijloc, cu
+  // cartile in stanga si capitolele in dreapta (CSS).
+  const fereastra = $('alege');
+  const lista = $('alegeLista');
+  const calculator = matchMedia('(min-width: 601px)');
+  const testamente = [...document.querySelectorAll('[data-testament]')];
+  const randul = c => lista.querySelector(`[data-cod="${c}"]`);
+  let desfacuta = ''; // cartea cu capitolele la vedere
 
-  function anuleazaSelectia() {
-    selectate.forEach(v => v.classList.remove('selectat'));
-    selectate = [];
-    bara.hidden = true;
-  }
+  // Un rand: cartea si, strans sub ea, locul capitolelor (si la cartile de un
+  // singur capitol, ca Obadia: il alegi tu)
+  const SAGEATA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+  const scrieRand = ([c, nume]) => `
+    <button class="alege-carte" type="button" data-cod="${c}" aria-expanded="false" aria-controls="capitole${c}">${nume}${SAGEATA}</button>
+    <div class="alege-capitole desface strans" id="capitole${c}"><div>
+      <h4 class="alege-nume">${nume}</h4>
+      <div class="biblia-grid"></div>
+    </div></div>`;
+  $('cartiVT').insertAdjacentHTML('beforeend', CARTI.slice(0, NR_VT).map(scrieRand).join(''));
+  $('cartiNT').insertAdjacentHTML('beforeend', CARTI.slice(NR_VT).map(scrieRand).join(''));
 
-  // „Ioan 3:16-18” sau „Ioan 3:16, 18”
-  function referinta() {
-    const { cod, cap } = selectate[0].dataset;
-    const nr = selectate.map(v => +v.dataset.v);
-    const bucati = [];
-    nr.forEach(n => {
-      const u = bucati[bucati.length - 1];
-      if (u && n === u[1] + 1) u[1] = n; else bucati.push([n, n]);
-    });
-    const lista = bucati.map(([a, b]) => (b > a ? `${a}-${b}` : `${a}`)).join(', ');
-    return `${numeCarte(cod)} ${cap}:${lista}`;
-  }
-  function textSelectat() {
-    return selectate.map(v => v.lastChild.textContent).join(' ');
-  }
-  function linkSelectie() {
-    const { cod, cap } = selectate[0].dataset;
-    const nr = selectate.map(v => +v.dataset.v);
-    const de = Math.min(...nr), pana = Math.max(...nr);
-    return `${SITE}?c=${cod}.${cap}&v=${de}${pana > de ? '-' + pana : ''}`;
-  }
-
-  text.addEventListener('click', e => {
-    const v = e.target.closest('.biblia-verset');
-    if (!v) return;
-    // Alt capitol decat cel selectat: selectia incepe de la capat
-    if (selectate.length && (selectate[0].dataset.cod !== v.dataset.cod || selectate[0].dataset.cap !== v.dataset.cap)) {
-      anuleazaSelectia();
+  function arataCapitolele(c, da) {
+    const panou = randul(c).nextElementSibling;
+    const grila = panou.querySelector('.biblia-grid');
+    if (!grila.firstChild) { // prima data cand se vad
+      grila.innerHTML = Array.from({ length: nrCapitole(c) }, (_, i) =>
+        `<button type="button" aria-label="${titluCapitol(c, i + 1)}">${i + 1}</button>`).join('');
     }
-    if (selectate.includes(v)) {
-      v.classList.remove('selectat');
-      selectate = selectate.filter(x => x !== v);
-    } else {
-      v.classList.add('selectat');
-      selectate.push(v);
-      selectate.sort((a, b) => a.dataset.v - b.dataset.v);
+    randul(c).setAttribute('aria-expanded', String(da));
+    panou.classList.toggle('strans', !da);
+  }
+  // Se vad capitolele unei singure carti ('' = ale niciuneia)
+  function desface(c) {
+    if (desfacuta) arataCapitolele(desfacuta, false);
+    if (c) arataCapitolele(c, true);
+    desfacuta = c;
+  }
+
+  // La cati pixeli de marginea de sus a listei e un rand
+  const locul = buton => buton.getBoundingClientRect().top - lista.getBoundingClientRect().top;
+
+  // Pe telefon, cat o carte se desface si alta se strange, randurile se misca.
+  // Cel apasat ramane unde l-ai atins (de = locul lui) sau urca lin, atat cat
+  // sa i se vada capitolele.
+  const AER = 12; // deasupra lui; dedesubt, cat are lista in CSS
+  let miscare = 0; // conteaza doar ultima
+  function tineLaVedere(buton, de) {
+    const asta = ++miscare;
+    const panou = buton.nextElementSibling;
+    const inaltime = panou.firstElementChild.scrollHeight;
+    const jos = lista.clientHeight - parseFloat(getComputedStyle(lista).paddingBottom);
+    const la = Math.max(Math.min(de, jos - buton.offsetHeight - inaltime), AER);
+    const sfarsit = performance.now() + 500; // putin peste --desfacere (layout.css)
+    (function pas() {
+      if (asta !== miscare) return;
+      const cat = Math.min(panou.offsetHeight / inaltime, 1); // cat s-a desfacut deja
+      lista.scrollTop += locul(buton) - de - (la - de) * cat;
+      if (performance.now() < sfarsit) requestAnimationFrame(pas);
+    })();
+  }
+  // Daca derulezi tu, lista nu se mai misca singura
+  ['wheel', 'touchmove'].forEach(tip => lista.addEventListener(tip, () => { miscare++; }, { passive: true }));
+
+  lista.addEventListener('click', e => {
+    const buton = e.target.closest('button');
+    if (!buton) return;
+    const c = buton.dataset.cod; // nimic la un capitol
+    if (!c) {
+      inchide();
+      mergi([desfacuta, +buton.textContent]);
+    } else if (c !== desfacuta) {
+      const de = locul(buton);
+      desface(c);
+      if (!calculator.matches) tineLaVedere(buton, de);
+      B.carte(c).catch(() => { /* se cere din nou la capitol */ }); // textul, din timp
+    } else if (!calculator.matches) {
+      desface(''); // pe telefon, inca o apasare o strange
     }
-    bara.hidden = !selectate.length;
-    if (selectate.length) $('actiuniRef').textContent = referinta();
   });
 
-  $('actiuneInchide').addEventListener('click', anuleazaSelectia);
-
-  $('actiuneCopiaza').addEventListener('click', async () => {
-    if (!selectate.length) return;
-    const continut = `„${textSelectat()}”\n— ${referinta()}`;
-    let ok = false;
-    try { await navigator.clipboard.writeText(continut); ok = true; } catch (e) {
-      // Browsere vechi sau pagina fara https: varianta clasica
-      const t = document.createElement('textarea');
-      t.value = continut;
-      t.setAttribute('readonly', '');
-      t.style.position = 'fixed';
-      t.style.opacity = '0';
-      document.body.appendChild(t);
-      t.select();
-      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
-      t.remove();
-    }
-    // Doar textul se schimba; iconita ramane
-    const eticheta = $('actiuneCopiaza').querySelector('span');
-    eticheta.textContent = ok ? 'Copiat!' : 'Nu s-a putut copia';
-    setTimeout(() => { eticheta.textContent = 'Copiază'; }, 1600);
-  });
-
-  // Ca la versetul zilei: meniul de share al telefonului; unde nu exista,
-  // WhatsApp. Formatarea e cea din WhatsApp (_cursiv_, *gros*).
-  $('actiuneDistribuie').addEventListener('click', async () => {
-    if (!selectate.length) return;
-    const mesaj = `_„${textSelectat()}”_\n— *${referinta()}*\n\n${linkSelectie()}`;
-    if (navigator.share) {
-      try { await navigator.share({ title: referinta(), text: mesaj }); } catch (e) { /* anulat */ }
-      return;
-    }
-    window.open('https://wa.me/?text=' + encodeURIComponent(mesaj), '_blank', 'noopener');
-  });
-
-  // ── Legatura spre plan (sus) si bifa de sub lectura unei zile ───────
-  function actualizeazaPlan() {
-    if (!B.plan) return;
-    const segmente = B.plan[ziAzi];
-    $('spreplanAzi').textContent = segmente
-      ? `Azi: ${etichetaPasaj(segmente)}`
-      : 'Azi e zi de recuperare';
-    $('spreplan').href = B.pagina('plan-de-citire');
-    $('spreplan').hidden = false;
-    const jos = document.querySelector('.biblia-jos-bifa input');
-    if (jos) jos.checked = B.eCitita(jos.dataset.zi);
+  // Butoanele Vechiul / Noul Testament, doar pe telefon (CSS)
+  function arataTestamentul(id) {
+    miscare++;
+    testamente.forEach(b => {
+      const acesta = b.dataset.testament === id;
+      b.setAttribute('aria-pressed', String(acesta));
+      $(b.dataset.testament).classList.toggle('alt-testament', !acesta);
+    });
+    lista.scrollTop = 0;
   }
-  B.laSchimbare(actualizeazaPlan);
+  testamente.forEach(b => b.addEventListener('click', () => arataTestamentul(b.dataset.testament)));
+
+  // Se deschide la cartea pe care o citesti, cu capitolele ei la vedere
+  $('alegeButon').addEventListener('click', () => {
+    const buton = randul(cod);
+    arataTestamentul(buton.parentNode.id);
+    desface(cod);
+    lista.querySelectorAll('[aria-current]').forEach(b => b.removeAttribute('aria-current'));
+    buton.setAttribute('aria-current', 'true');
+    buton.nextElementSibling.querySelectorAll('button')[cap - 1].setAttribute('aria-current', 'true');
+    fereastra.showModal();
+    // Pe calculator, deasupra lui ramane titlul testamentului (CSS)
+    lista.scrollTop += locul(buton) - (calculator.matches ? 48 : AER);
+    $('alegeTitlu').focus(); // pentru cititoarele de ecran
+  });
+
+  // Pleaca lin (animatia din CSS), apoi se inchide de-adevaratelea
+  async function inchide() {
+    fereastra.classList.add('pleaca');
+    await Promise.allSettled(fereastra.getAnimations().map(a => a.finished));
+    fereastra.close();
+    fereastra.classList.remove('pleaca');
+    fereastra.style.translate = '';
+  }
+  $('alegeInchide').addEventListener('click', inchide);
+  // Apasarea pe langa ea; Esc sau „Inapoi” pe Android
+  fereastra.addEventListener('click', e => { if (e.target === fereastra) inchide(); });
+  fereastra.addEventListener('cancel', e => { e.preventDefault(); inchide(); });
+
+  // Pe telefon se trage in jos de sus (maner, testamente): mult sau repede se
+  // inchide, altfel revine la loc. Pana la 8px e doar o apasare.
+  const maner = fereastra.querySelector('.alege-cap');
+  let deLa = null; // unde si cand a pornit degetul
+  maner.addEventListener('pointerdown', e => {
+    deLa = calculator.matches ? null : { y: e.clientY, t: e.timeStamp };
+  });
+  maner.addEventListener('pointermove', e => {
+    if (!deLa || !e.buttons) return;
+    const tras = Math.max(e.clientY - deLa.y, 0);
+    if (!fereastra.classList.contains('trasa')) {
+      if (tras < 8) return;
+      maner.setPointerCapture(e.pointerId);
+      fereastra.classList.add('trasa');
+    }
+    fereastra.style.translate = `0 ${tras}px`;
+  });
+  ['pointerup', 'pointercancel'].forEach(tip => maner.addEventListener(tip, e => {
+    if (!fereastra.classList.contains('trasa')) return;
+    const tras = e.clientY - deLa.y;
+    const repede = tras > 30 && tras / (e.timeStamp - deLa.t) > 0.5; // px pe milisecunda
+    fereastra.classList.remove('trasa');
+    if (tras > 90 || repede) inchide(); else fereastra.style.translate = '';
+  }));
 
   // ── Pornire: ce cere adresa ─────────────────────────────────────────
-  function dinAdresa() {
-    const q = new URLSearchParams(location.search);
-    const c = /^([1-3]?[A-Z]{2,3})\.(\d{1,3})$/.exec((q.get('c') || '').toUpperCase());
-    if (c && indexCarte(c[1]) >= 0) {
-      const cap = Math.min(Math.max(+c[2], 1), nrCapitole(c[1]));
-      const v = /^(\d{1,3})(?:-(\d{1,3}))?$/.exec(q.get('v') || '');
-      const versete = v ? [+v[1], Math.max(+v[1], +(v[2] || v[1]))] : null;
-      return () => arataCapitol(c[1], cap, versete);
-    }
-    const zi = q.get('zi');
-    if (zi && /^\d{2}-\d{2}$/.test(zi) && B.plan) return () => arataZi(zi);
-    return () => arataCapitol('GEN', 1);
+  const cerut = new URLSearchParams(location.search);
+  const dinAdresa = citesteLoc(cerut.get('c'));
+  if (dinAdresa) {
+    const v = /^(\d{1,3})(?:-(\d{1,3}))?$/.exec(cerut.get('v') || '');
+    arata(...dinAdresa, v && [+v[1], Math.max(+v[1], +(v[2] || 0))]);
+  } else {
+    let ramas = null;
+    try { ramas = localStorage.getItem(CHEIE); } catch (e) { /* browser fara stocare */ }
+    arata(...(citesteLoc(ramas) || ['GEN', 1]));
   }
-
-  B.incarcaPlan()
-    .then(actualizeazaPlan)
-    .catch(() => { /* fara plan: ramane doar cititorul */ })
-    .finally(() => { dinAdresa()(); });
 })();

@@ -56,6 +56,13 @@
             <li><a href="/">Acasă</a></li>
             <li><a href="/noutati/">Noutăți</a></li>
             <li class="has-dropdown">
+              <span class="dropdown-title">Biblia</span>
+              <ul class="dropdown">
+                <li><a href="/plan-de-citire">Plan de citire</a></li>
+                <li><a href="/biblia">Citește Biblia</a></li>
+              </ul>
+            </li>
+            <li class="has-dropdown">
               <span class="dropdown-title">Cunoaște-ne</span>
               <ul class="dropdown">
                 <li><a href="/sunt-nou">Sunt nou</a></li>
@@ -100,6 +107,12 @@
         <ul>
           <li><a href="/">Acasă</a></li>
           <li><a href="/noutati/">Noutăți</a></li>
+          <li class="mobile-divider-item"><hr class="mobile-divider" /></li>
+          <li class="mobile-category-item">
+            <span class="mobile-category">Biblia</span>
+          </li>
+          <li class="mobile-sub-link"><a href="/plan-de-citire">Plan de citire</a></li>
+          <li class="mobile-sub-link"><a href="/biblia">Citește Biblia</a></li>
           <li class="mobile-divider-item"><hr class="mobile-divider" /></li>
           <li class="mobile-category-item">
             <span class="mobile-category">Cunoaște-ne</span>
@@ -401,11 +414,11 @@
           <div class="container-item">
             <div class="accordion">
               <div class="accordion-item active">
-                <button class="accordion-title">
+                <button class="accordion-title" type="button" aria-expanded="true">
                   Biblia
                   <span class="arrow"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
                 </button>
-                <div class="accordion-content">
+                <div class="accordion-content desface"><div>
                   <p>
                     Noi credem că cele șaizeci și șase de cărți ale Vechiului și
                     Noului Testament constituie în întregime Cuvântul lui
@@ -416,14 +429,14 @@
                     infailibil al lui Dumnezeu în forma sa originală, fără
                     eroare și pe deplin demn de încredere.
                   </p>
-                </div>
+                </div></div>
               </div>
               <div class="accordion-item">
-                <button class="accordion-title text-headline">
+                <button class="accordion-title" type="button" aria-expanded="false">
                   Dumnezeul Triunic
                   <span class="arrow"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
                 </button>
-                <div class="accordion-content text-content">
+                <div class="accordion-content desface strans"><div>
                   <p>
                     Noi credem într-un singur Dumnezeu viu și adevărat, veșnic
                     existent <strong>(Ioan 17:3)</strong>, care Se manifestă în
@@ -442,14 +455,14 @@
                     Persoană
                     <strong>(Ioan 1:1-4; Faptele Apostolilor 5:3-4).</strong>
                   </p>
-                </div>
+                </div></div>
               </div>
               <div class="accordion-item">
-                <button class="accordion-title text-headline">
+                <button class="accordion-title" type="button" aria-expanded="false">
                   Natura omenirii
                   <span class="arrow"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
                 </button>
-                <div class="accordion-content text-content">
+                <div class="accordion-content desface strans"><div>
                   <p>
                     Noi credem că Dumnezeu a creat omul în Eden, bărbat și
                     femeie, după chipul și asemănarea Sa, într-o stare de
@@ -472,14 +485,14 @@
                     Dumnezeu; altfel, omenirea rămâne sub condamnare eternă
                     <strong>(Geneza 3:1-6; Romani 1:18, 32; 3:10-19).</strong>
                   </p>
-                </div>
+                </div></div>
               </div>
               <div class="accordion-item">
-                <button class="accordion-title text-headline">
+                <button class="accordion-title" type="button" aria-expanded="false">
                   Mântuirea
                   <span class="arrow"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
                 </button>
-                <div class="accordion-content text-content">
+                <div class="accordion-content desface strans"><div>
                   <p>
                     Noi credem că Domnul Isus Christos este Mântuitorul rânduit
                     de Dumnezeu încă din veșnicie, înainte de întemeierea lumii,
@@ -522,14 +535,14 @@
                       >(Romani 13:13–14; Galateni 5:22–24; 1 Ioan 2:6).</strong
                     >
                   </p>
-                </div>
+                </div></div>
               </div>
               <div class="accordion-item">
-                <button class="accordion-title text-headline">
+                <button class="accordion-title" type="button" aria-expanded="false">
                   Biserica
                   <span class="arrow"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
                 </button>
-                <div class="accordion-content text-content">
+                <div class="accordion-content desface strans"><div>
                   <p>
                     Noi credem că, în momentul în care o persoană crede cu
                     adevărat în Domnul Isus Christos ca Mântuitor personal, ea
@@ -559,14 +572,14 @@
                     răscumpărată prin jertfa lui Isus Christos, spre lauda
                     gloriei lui Dumnezeu <strong>(Efeseni 1:12, 14).</strong>
                   </p>
-                </div>
+                </div></div>
               </div>
               <div class="accordion-item">
-                <button class="accordion-title text-headline">
+                <button class="accordion-title" type="button" aria-expanded="false">
                   Botezul și Cina Domnului
                   <span class="arrow"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
                 </button>
-                <div class="accordion-content text-content">
+                <div class="accordion-content desface strans"><div>
                   <p>
                     Noi credem că botezul creștin este un act de ascultare și o
                     mărturie publică a mântuirii primite prin credință, rezervat
@@ -594,14 +607,14 @@
                     prin botez. Cina Domnului este astfel un act de comuniune
                     sfântă și o reafirmare solemnă a legământului cu Dumnezeu.
                   </p>
-                </div>
+                </div></div>
               </div>
               <div class="accordion-item">
-                <button class="accordion-title text-headline">
+                <button class="accordion-title" type="button" aria-expanded="false">
                   Botezul cu Duhul Sfânt
                   <span class="arrow"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
                 </button>
-                <div class="accordion-content text-content">
+                <div class="accordion-content desface strans"><div>
                   <p>
                     Noi credem că Botezul cu Duhul Sfânt este o lucrare
                     distinctă și ulterioară convertirii și sfințirii
@@ -625,14 +638,14 @@
                     <strong>(Faptele Apostolilor 2:4; 10:44–46; 19:6)</strong>,
                     ca semn vizibil al umplerii cu Duhul Sfânt.
                   </p>
-                </div>
+                </div></div>
               </div>
               <div class="accordion-item">
-                <button class="accordion-title text-headline">
+                <button class="accordion-title" type="button" aria-expanded="false">
                   Darurile spirituale
                   <span class="arrow"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
                 </button>
-                <div class="accordion-content text-content">
+                <div class="accordion-content desface strans"><div>
                   <p>
                     Noi credem că o manifestare evidentă a lucrării Duhului
                     Sfânt în Biserică o reprezintă darurile Duhului Sfânt,
@@ -657,14 +670,14 @@
                     evitând orice tulburare sau dezbinare
                     <strong>(1 Corinteni 14:12, 26).</strong>
                   </p>
-                </div>
+                </div></div>
               </div>
               <div class="accordion-item">
-                <button class="accordion-title text-headline">
+                <button class="accordion-title" type="button" aria-expanded="false">
                   Roada Duhului
                   <span class="arrow"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
                 </button>
-                <div class="accordion-content text-content">
+                <div class="accordion-content desface strans"><div>
                   <p>
                     Noi credem că viața plină de Duhul Sfânt se va manifesta
                     prin roadele Duhului, care sunt expresia firească a unei
@@ -673,14 +686,14 @@
                     facerea de bine, credincioșia, blândețea și înfrânarea
                     poftelor <strong>(Galateni 5:22-23).</strong>
                   </p>
-                </div>
+                </div></div>
               </div>
               <div class="accordion-item">
-                <button class="accordion-title text-headline">
+                <button class="accordion-title" type="button" aria-expanded="false">
                   Viitorul Bisericii
                   <span class="arrow"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
                 </button>
-                <div class="accordion-content text-content">
+                <div class="accordion-content desface strans"><div>
                   <p>
                     Noi credem și așteptăm cu nădejde întoarcerea glorioasă,
                     vizibilă, personală și premilenială a Domnului Isus
@@ -703,7 +716,7 @@
                       21:1-4).</strong
                     >
                   </p>
-                </div>
+                </div></div>
               </div>
             </div>
           </div>

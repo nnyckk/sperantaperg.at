@@ -145,7 +145,7 @@
     text-align: left;
     border: none;
     cursor: pointer;
-    transition: background 0.3s, padding .3s;
+    transition: background 0.3s, padding var(--desfacere);
   }
   .accordion-item:first-of-type {
     border-top: 2px solid var(--first-accent-color);
@@ -166,12 +166,8 @@
     margin: 0 0 1.2em 0;
     line-height: var(--lh-big-text);
   }
-  .accordion-content {
-    max-height: 0;
-    overflow: hidden;
-    transition: .2s ease;
-  }
-  
+  /* Textul se desface cu .desface, iar titlul si sageata se misca in acelasi
+     ritm: --desfacere (layout.css) */
   .accordion-item.active .accordion-title {
     background: transparent;
     padding-left: .5em;
@@ -180,7 +176,7 @@
     display: flex;
     align-items: center;
     flex-shrink: 0;
-    transition: transform 0.3s;
+    transition: transform var(--desfacere);
     margin-left: 1rem;
   }
   .accordion-item.active .arrow {

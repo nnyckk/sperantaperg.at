@@ -72,11 +72,14 @@
     if (!sageti || !prev || !next) return;
 
     const max = () => track.scrollWidth - track.clientWidth;
-    // Unde incepe fiecare card, masurat de la inceputul randului
+    // Unde se opreste randul la fiecare card, masurat de la inceputul lui:
+    // putin inaintea cardului, cat scroll-padding-left din index.css, ca in
+    // stanga sa se vada o bucatica din cel dinainte
     function pozitii() {
       const carduri = [...track.querySelectorAll('.index-noutati-card')];
       const start = carduri.length ? carduri[0].offsetLeft : 0;
-      return carduri.map(c => Math.min(c.offsetLeft - start, max()));
+      const bucatica = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+      return carduri.map(c => Math.max(0, Math.min(c.offsetLeft - start - bucatica, max())));
     }
     const mergiLa = left => track.scrollTo({ left, behavior: 'smooth' });
 

@@ -519,6 +519,10 @@ section.banner-daruieste {
   overflow-x: auto;
   padding-bottom: 0.5em;
   scroll-snap-type: x mandatory;
+  /* Dupa un pas, in stanga ramane o bucatica din cardul dinainte (24px; pe
+     telefon 12px, mai jos), ca sa se vada ca mai e ceva si acolo; 1em e
+     spatiul dintre carduri. La inceput primul card sta lipit de margine. */
+  scroll-padding-left: calc(1em + 24px);
   scroll-behavior: smooth;
   /* Scrollbar hidden - navigation via arrows */
   scrollbar-width: none;
@@ -541,9 +545,7 @@ section.banner-daruieste {
   .sermon .recent-sermons-controls {
     display: none;
   }
-  /* Dupa swipe, in stanga ramane o bucatica (12px) din cardul dinainte, ca
-     sa se vada ca mai e ceva si acolo; 1em e spatiul dintre carduri. La
-     inceput primul card sta lipit de margine. */
+  /* Pe ecran mic, bucatica din stanga e mai ingusta */
   .sermon .recent-sermons-track {
     scroll-padding-left: calc(1em + 12px);
   }
@@ -754,10 +756,13 @@ section.banner-daruieste {
   overflow-x: auto;
   /* Loc sus si jos pentru ridicarea si umbra de la hover (ca pe /noutati):
      randul taie tot ce iese din el. Marginile negative pastreaza spatiile
-     de dinainte. Doar sus/jos, ca in stanga sa nu apara un card taiat. */
+     de dinainte. */
   padding: 1.5em 0 2.75em;
   margin: -1.5em 0 -2.25em;
   scroll-snap-type: x mandatory;
+  /* Dupa un pas, in stanga ramane o bucatica din cardul dinainte, ca la
+     predici (.recent-sermons-track); index-noutati.js tine cont de ea */
+  scroll-padding-left: calc(var(--gap) + 24px);
   scroll-behavior: smooth;
   /* Bara de derulare ascunsa: pe calculator se merge cu sagetile */
   scrollbar-width: none;
@@ -908,8 +913,7 @@ section.banner-daruieste {
 @media (max-width: 1025px) {
   .index-noutati-track {
     --vizibile: 2;
-    /* Dupa swipe, in stanga ramane o bucatica din cardul dinainte, ca la
-       predici (.recent-sermons-track) */
+    /* Pe ecran mic, bucatica din stanga e mai ingusta */
     scroll-padding-left: calc(var(--gap) + 12px);
   }
   /* Fara sageti, butonul ramane in stanga, aliniat cu titlul si cardurile */

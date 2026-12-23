@@ -47,6 +47,7 @@
   align-items: center;
   gap: 1em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .nav-links-list li a {
   padding: 0.8em 0.5em;
@@ -311,12 +312,32 @@
   text-decoration: underline;
 }
 
+/* Meniul are sase intrari: pe ecranele mai inguste ia mai putin loc
+   (margini, spatii si litere mai mici), ca sa ramana pe un singur rand */
+@media (max-width: 1365px) {
+  .navigation-wrapper {
+    padding: 2em 4em;
+  }
+  #navigationWrapper.scrolled {
+    padding: 0.75em 4em;
+  }
+  .nav-links-list {
+    gap: 0.5em;
+  }
+  .nav-links-list li a,
+  .dropdown-title {
+    font-size: var(--fs-body);
+  }
+}
 @media (max-width: 1150px) {
+  .navigation-wrapper {
+    padding: 2em;
+  }
+  #navigationWrapper.scrolled {
+    padding: 0.75em 2em;
+  }
   .logo img {
     width: 12em;
-  }
-  .nav-links-list li a {
-    font-size: var(--fs-body);
   }
 }
 
@@ -519,6 +540,10 @@
 .nav-mobile-drawer.active li:nth-child(10) { animation-delay: 0.41s; }
 .nav-mobile-drawer.active li:nth-child(11) { animation-delay: 0.43s; }
 .nav-mobile-drawer.active li:nth-child(12) { animation-delay: 0.45s; }
+.nav-mobile-drawer.active li:nth-child(13) { animation-delay: 0.47s; }
+.nav-mobile-drawer.active li:nth-child(14) { animation-delay: 0.49s; }
+.nav-mobile-drawer.active li:nth-child(15) { animation-delay: 0.51s; }
+.nav-mobile-drawer.active li:nth-child(16) { animation-delay: 0.53s; }
 
 @media (max-width: 1025px) {
   .navigation-wrapper.has-mobile-nav {

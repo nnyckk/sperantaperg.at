@@ -158,6 +158,10 @@ html {
   --card-hover-lift: translateY(-4px);
   --card-hover-shadow: 0 6px 18px rgba(8, 20, 27, 0.08);
   --card-hover-transition: transform 0.28s ease, box-shadow 0.28s ease;
+
+  /* Efectul de desfacere („Vezi toata luna”, „Vezi toate”): cat dureaza si
+     cu ce ritm. Componenta .desface il foloseste (mai jos). */
+  --desfacere: 0.4s cubic-bezier(0.3, 0, 0.1, 1);
 }
 
 /* =========================
@@ -302,6 +306,8 @@ html.no-scroll .nav-mobile-bar {
                                    (/hopeyouth, /kids; JS in carousel.js)
    Anunturi  .pwa-anunt            „pune site-ul pe ecranul principal”, pe
                                    telefon (creat de pwa.js)
+   Efecte    .desface              continut care se deschide si se strange
+                                   lin („Vezi toate”); .strans = strans
 
    Pe toate paginile layout.css se incarca inaintea CSS-ului paginii. Ca sa
    schimbi o componenta doar pe o pagina, scrii regula in CSS-ul paginii
@@ -937,6 +943,43 @@ html.no-scroll .nav-mobile-bar {
 .pwa-anunt-inchide svg {
   width: 1.1rem;
   height: 1.1rem;
+}
+/* --- Desfacere lina („Vezi toate” / „Vezi doar prima”) ---
+   Continutul se intinde si se strange lin, oricat ar fi de inalt, iar ce e
+   sub el aluneca odata cu el. JS-ul doar pune si scoate .strans; continutul e
+   deja in pagina.
+     <div class="desface strans"><div> ... </div></div>
+   Un singur copil, fara padding si margini pe el. Sageata butonului se
+   intoarce in acelasi ritm: transition: transform var(--desfacere).
+   Daca inauntru sunt carduri cu umbra, se adauga .desface-carduri: taietura
+   lasa loc umbrei din jurul lor. */
+.desface {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.desface > * {
+  min-height: 0;
+  overflow: hidden;
+}
+.desface.strans {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+}
+.desface-carduri > * {
+  overflow: visible;
+  clip-path: inset(-1.25rem);
+}
+.desface-carduri.strans > * {
+  clip-path: inset(0 -1.25rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desface {
+    transition: all var(--desfacere);
+  }
+  .desface-carduri > * {
+    transition: clip-path var(--desfacere);
+  }
 }
 /* ===================== sfarsit COMPONENTE ===================== */
 

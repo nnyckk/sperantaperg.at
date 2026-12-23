@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="ro">
+<!-- data-citire: pagina de citit; pe telefon, sus ramane doar bara subtire
+     cu capitolul (biblia.css) -->
+<html lang="ro" data-citire>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -56,6 +58,13 @@
             <li><a href="/">Acasă</a></li>
             <li><a href="/noutati/">Noutăți</a></li>
             <li class="has-dropdown">
+              <span class="dropdown-title">Biblia</span>
+              <ul class="dropdown">
+                <li><a href="/plan-de-citire">Plan de citire</a></li>
+                <li><a href="/biblia">Citește Biblia</a></li>
+              </ul>
+            </li>
+            <li class="has-dropdown">
               <span class="dropdown-title">Cunoaște-ne</span>
               <ul class="dropdown">
                 <li><a href="/sunt-nou">Sunt nou</a></li>
@@ -102,6 +111,12 @@
           <li><a href="/noutati/">Noutăți</a></li>
           <li class="mobile-divider-item"><hr class="mobile-divider" /></li>
           <li class="mobile-category-item">
+            <span class="mobile-category">Biblia</span>
+          </li>
+          <li class="mobile-sub-link"><a href="/plan-de-citire">Plan de citire</a></li>
+          <li class="mobile-sub-link"><a href="/biblia">Citește Biblia</a></li>
+          <li class="mobile-divider-item"><hr class="mobile-divider" /></li>
+          <li class="mobile-category-item">
             <span class="mobile-category">Cunoaște-ne</span>
           </li>
           <li class="mobile-sub-link"><a href="/sunt-nou">Sunt nou</a></li>
@@ -129,48 +144,58 @@
       </div>
     </div>
 
-    <!-- Cititorul: cartea, capitolul, textul. Adresa pastreaza locul
-         (?c=JHN.3&v=16, ?zi=12-17), vezi assets/js/biblia.js. Planul de
-         citire e pe pagina lui, /plan-de-citire. -->
-    <section class="biblia-cititor big-container" id="cititor" aria-label="Biblia">
-      <div class="container">
-        <!-- Spre planul de citire; apare cand se incarca planul -->
-        <a class="biblia-spreplan" id="spreplan" href="/plan-de-citire" hidden>
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          <span class="biblia-spreplan-text"><strong>Biblia într-un an</strong><span id="spreplanAzi"></span></span>
-          <span class="biblia-spreplan-sageata" aria-hidden="true">›</span>
-        </a>
-        <h2 class="small-text-light" id="cititorEticheta" hidden></h2>
-        <div class="biblia-bara">
-          <label class="biblia-ascuns" for="alegeCarte">Cartea</label>
-          <select class="biblia-alege" id="alegeCarte"></select>
-          <button class="biblia-alege" id="alegeCapitol" type="button" aria-expanded="false" aria-controls="gridCapitole">Capitolul</button>
-          <div class="biblia-sageti">
-            <button class="btn-sageata btn-sageata-deschis btn-sageata-inapoi" id="inapoi" type="button" aria-label="Capitolul anterior"><span aria-hidden="true"></span></button>
-            <button class="btn-sageata btn-sageata-deschis btn-sageata-inainte" id="inainte" type="button" aria-label="Capitolul următor"><span aria-hidden="true"></span></button>
-          </div>
+    <!-- Cititorul: un capitol pe ecran (assets/js/biblia.js). Butonul de sus
+         deschide fereastra #alege; adresa pastreaza locul (?c=JHN.3&v=16).
+         Planul de citire e pe pagina lui, /plan-de-citire. -->
+    <section class="biblia-cititor" id="cititor" aria-label="Textul Bibliei">
+      <div class="biblia-bara">
+        <div class="container">
+          <button class="alege-buton" id="alegeButon" type="button" aria-haspopup="dialog">
+            <span class="biblia-ascuns">Alege capitolul. Acum:</span>
+            <span class="alege-buton-carte" id="butonCarte">&nbsp;</span>
+            <span id="butonCap"></span>
+          </button>
+          <!-- Traducerea; un buton adevarat cand vor fi mai multe -->
+          <span class="biblia-traducere" title="Traducerea Dumitru Cornilescu">VDC</span>
         </div>
-        <div class="biblia-grid" id="gridCapitole" hidden></div>
-        <div class="biblia-text" id="bibliaText"></div>
-        <p class="biblia-sursa">Traducerea Dumitru Cornilescu (VDC)</p>
+      </div>
+      <div class="biblia-pagina">
+        <!-- Sagetile stau in josul ecranului: langa text, iar pe telefon peste
+             el, de unde pleaca la derulat in jos (biblia.js) -->
+        <div class="biblia-margini">
+          <button class="btn-sageata btn-sageata-deschis btn-sageata-inapoi" type="button" data-pas="-1" aria-label="Capitolul anterior"><span aria-hidden="true"></span></button>
+          <button class="btn-sageata btn-sageata-deschis btn-sageata-inainte" type="button" data-pas="1" aria-label="Capitolul următor"><span aria-hidden="true"></span></button>
+        </div>
+        <div class="container">
+          <div class="biblia-text" id="bibliaText"></div>
+        </div>
+      </div>
+      <div class="container">
+        <p class="biblia-sursa">Traducerea Dumitru Cornilescu (VDC).</p>
       </div>
     </section>
 
-    <!-- Apare jos cand alegi unul sau mai multe versete -->
-    <div class="biblia-actiuni" id="bibliaActiuni" hidden>
-      <span class="biblia-actiuni-ref" id="actiuniRef"></span>
-      <button class="biblia-actiune" id="actiuneCopiaza" type="button">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        <span>Copiază</span>
-      </button>
-      <button class="biblia-actiune" id="actiuneDistribuie" type="button">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-        <span>Distribuie</span>
-      </button>
-      <button class="biblia-actiune biblia-actiune-inchide" id="actiuneInchide" type="button" aria-label="Renunță la versetele alese">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
+    <!-- Fereastra „Alege capitolul”: cartile si capitolele le scrie biblia.js.
+         Pe telefon vine de jos, iar capitolele se desfac sub carte; pe
+         calculator, cartile sunt in stanga si capitolele in dreapta. -->
+    <dialog class="alege" id="alege" aria-labelledby="alegeTitlu">
+      <div class="alege-cutie">
+        <div class="alege-cap">
+          <h2 class="alege-titlu" id="alegeTitlu" tabindex="-1">Alege capitolul</h2>
+          <button class="alege-inchide" id="alegeInchide" type="button" aria-label="Închide">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+          <div class="alege-testament" role="group" aria-label="Testamentul">
+            <button type="button" data-testament="cartiVT" aria-pressed="true">Vechiul Testament</button>
+            <button type="button" data-testament="cartiNT" aria-pressed="false">Noul Testament</button>
+          </div>
+        </div>
+        <div class="alege-lista" id="alegeLista">
+          <div id="cartiVT"><h3 class="alege-parte">Vechiul Testament</h3></div>
+          <div id="cartiNT"><h3 class="alege-parte">Noul Testament</h3></div>
+        </div>
+      </div>
+    </dialog>
 
     <!-- Footer -->
     <footer class="big-container-footer dark">
