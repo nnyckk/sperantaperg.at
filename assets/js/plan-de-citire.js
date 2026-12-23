@@ -209,9 +209,10 @@
 
   // Patratele unei luni, in saptamani intregi, de luni pana duminica: la capete
   // intra si zile din lunile vecine (se vad doar in „Saptamana asta”). La
-  // sfarsit, legenda: pe randul de sub ele sau, cand sunt sase saptamani, chiar
-  // pe al saselea, dupa luni si marti (mai multe zile n-are niciodata).
-  const LEGENDA = $('calGrila').firstElementChild;
+  // sfarsit, legenda de pe telefon (CSS): pe randul de sub ele sau, cand sunt
+  // sase saptamani, chiar pe al saselea, dupa luni si marti (mai multe zile
+  // n-are niciodata).
+  const LEGENDA = document.querySelector('.plan-legenda');
   function zileleLunii(care, citite, lipsa) {
     const prima = new Date(Date.UTC(+an, care - 1, 1, 12));
     const ultima = new Date(Date.UTC(+an, care, 0, 12));

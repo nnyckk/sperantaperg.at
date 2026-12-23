@@ -86,14 +86,14 @@
     column-gap: 2rem;
     align-items: start;
   }
-  /* Destul de inalt ca in calendarul de langa el sa incapa sase saptamani;
-     butoanele stau jos */
+  /* Destul de inalt ca in calendarul de langa el sa incapa sase saptamani si
+     legenda; butoanele stau jos */
   .plan-grila .plan-azi {
     grid-area: azi;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 17rem;
+    min-height: 18.5rem;
   }
   .plan-grila .plan-azi-butoane {
     margin-top: auto;
@@ -301,15 +301,13 @@ a.plan-zi:active {
   background-color: var(--accent-hover);
 }
 
-/* Legenda, doar la luna intreaga: pe randul de sub ultima saptamana (i-l da
-   JS-ul). E in grila, ca sa vina si sa plece odata cu zilele lunii ei, dar
-   fara sa le mute (absolute). */
+/* Legenda. Pe calculator sta jos in card, in acelasi loc in orice luna. Pe
+   telefon e chiar sub ultima saptamana, ca „Vezi doar saptamana” sa fie
+   aproape: fiecare luna o are pe a ei, in grila, pe randul dat de JS, ca sa
+   gliseze odata cu zilele. */
 .plan-legenda {
-  position: absolute;
-  inset: 0;
   display: flex;
-  flex-wrap: wrap;
-  align-content: center;
+  align-items: center;
   gap: 0.125rem 1.25rem;
   font-size: var(--fs-small);
   color: var(--small-text-color-light);
@@ -319,9 +317,16 @@ a.plan-zi:active {
   align-items: center;
   gap: 0.5rem;
 }
-/* Pe telefon mai stransa, ca sa incapa pe un rand */
 @media (max-width: 859px) {
+  .plan-calendar > .plan-legenda {
+    display: none;
+  }
+  /* Mai stransa, ca sa incapa pe un rand */
   .plan-legenda {
+    position: absolute;
+    inset: 0;
+    flex-wrap: wrap;
+    align-content: center;
     column-gap: 0.75rem;
     font-size: 0.8125rem;
   }
@@ -455,7 +460,7 @@ a.plan-zi:active {
     transform: translateY(calc(var(--rand) * var(--pas) * -1));
   }
   .plan-calendar:not(.desfacut) #calGrila .plan-zi:not(.sapt),
-  .plan-calendar:not(.desfacut) #calGrila .plan-legenda,
+  .plan-calendar:not(.desfacut) .plan-legenda,
   .plan-calendar:not(.desfacut) .plan-doar-luna:not(.pleaca),
   .plan-calendar.desfacut .plan-doar-sapt {
     opacity: 0;
@@ -496,11 +501,11 @@ a.plan-zi:active {
     --zi: 1.75rem;
     --aer: 1.75rem; /* pana la marginea cardului */
     display: grid;
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: auto auto 1fr auto;
     grid-template-columns: minmax(0, 1fr);
     align-self: stretch;
-    min-height: 27rem;
-    padding: 1.75rem var(--aer);
+    min-height: 28.5rem;
+    padding: 1.75rem var(--aer) 1.5rem;
     background-color: #fff;
     border: var(--rama);
     border-radius: var(--colturi);
@@ -512,6 +517,12 @@ a.plan-zi:active {
   }
   .plan-calendar-cap {
     min-height: 2.25rem;
+  }
+  .plan-legenda {
+    margin-top: 0.75rem;
+  }
+  .plan-calendar-grila .plan-legenda {
+    display: none;
   }
   .plan-zi:not(.citit, .inchis) {
     background-color: var(--background-color-light);
