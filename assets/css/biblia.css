@@ -29,9 +29,9 @@ html {
     --meniu: 0rem;
   }
 }
-/* --jos: la cat de marginea de jos a ecranului stau bara versetelor alese si,
-   pe telefon, sagetile. Safari pe iPhone isi tine bara peste pagina, deci
-   acolo urca deasupra ei; in aplicatia instalata ea nu exista. */
+/* --jos: la cat de marginea de jos a ecranului stau sagetile si bara
+   versetelor alese. Safari pe iPhone isi tine bara peste pagina, deci acolo
+   urca deasupra ei; in aplicatia instalata ea nu exista. */
 html {
   --jos: calc(0.75rem + env(safe-area-inset-bottom, 0px));
 }
@@ -40,6 +40,11 @@ html {
     html {
       --jos: calc(3.5rem + env(safe-area-inset-bottom, 0px));
     }
+  }
+}
+@media (min-width: 601px) {
+  html {
+    --jos: max(2rem, env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -72,12 +77,23 @@ html:not([data-citire]) .vedere-lectura {
 /* ==============
     Hero
    ============== */
-/* Fara poza: doar fundalul inchis, cu o nuanta usoara */
 .biblia-hero {
+  --umbra-jos: 0.55; /* cat de mult se intuneca poza spre coltul din dreapta */
   height: 40vh;
   min-height: 16rem;
   padding-bottom: 2.5em;
-  background: linear-gradient(160deg, hsl(202, 50%, 13%) 0%, var(--background-color-dark) 100%);
+  background: linear-gradient(
+      160deg,
+      rgba(8, 20, 27, 0.92) 0%,
+      rgba(8, 20, 27, var(--umbra-jos)) 100%
+    ),
+    url("../img/backgrounds/bible_background.webp") center / cover no-repeat;
+  /* Sub poza (cat se incarca): culoarea inchisa a sectiunii */
+  background-color: var(--background-color-dark);
+}
+/* La lectura unei zile are si scris mic: poza mai intunecata, ca sa se citeasca */
+html[data-citire] .biblia-hero {
+  --umbra-jos: 0.75;
 }
 /* Pe telefon si tableta: cat titlul, ca pagina sa inceapa repede */
 @media (max-width: 1025px) {
@@ -164,7 +180,7 @@ html:not([data-citire]) .vedere-lectura {
     Textul
    ============== */
 .biblia-cititor {
-  padding-bottom: 4.5rem;
+  padding-bottom: 3.5rem;
   color: var(--dark-text-color);
   background-color: #fff;
 }
@@ -297,7 +313,7 @@ html:not([data-citire]) .vedere-lectura {
   transition: background-color 0.2s ease;
 }
 
-/* Cele sase culori de marker: butoanele din bara si versetele subliniate */
+/* Cele sapte culori de marker: butoanele din bara si versetele subliniate */
 [data-culoare="galben"] {
   --culoare: #ffe769;
 }
@@ -312,6 +328,9 @@ html:not([data-citire]) .vedere-lectura {
 }
 [data-culoare="albastru"] {
   --culoare: #a0e4ff;
+}
+[data-culoare="turcoaz"] {
+  --culoare: #4fdcc0;
 }
 [data-culoare="verde"] {
   --culoare: #a9ea85;
@@ -334,11 +353,18 @@ html:not([data-citire]) .vedere-lectura {
   }
 }
 
+/* Ultimul rand, inalt cat sagetile (3rem): aici se opresc ele, in dreapta si
+   in stanga lui, si bara versetelor alese, peste el */
 .biblia-sursa {
-  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  margin-top: 1.75rem;
   font-size: var(--fs-small);
   line-height: var(--lh-body);
   text-align: center;
+  text-wrap: balance;
   color: var(--small-text-color-light);
 }
 
@@ -346,18 +372,18 @@ html:not([data-citire]) .vedere-lectura {
     Bara de jos: versetele alese
    ====================================== */
 /* Pe telefon: referinta, culorile (stranse pana apesi pe „Însemnează”), apoi
-   butoanele: doua cu text si, sub X, „Copiază”, doar cu iconita */
+   butoanele: doua cu text si, sub X, „Copiază”, doar cu iconita.
+   E ultima in .biblia-cititor: sta in josul ecranului cat se vede textul si se
+   opreste odata cu el, pe randul cu traducerea (-3rem), nu trece peste subsol. */
 .biblia-actiuni {
-  position: fixed;
-  left: 0.75rem;
-  right: 0.75rem;
+  position: sticky;
   bottom: var(--jos);
   z-index: 50;
   display: grid;
   grid-template-columns: auto auto 3rem;
   column-gap: 0.5rem;
-  max-width: 28rem;
-  margin: 0 auto;
+  width: min(28rem, calc(100% - 1.5rem));
+  margin: -3rem auto 0;
   padding: 0.5rem;
   color: #fff;
   animation: biblia-actiuni 0.2s ease-out;
@@ -466,28 +492,39 @@ html:not([data-citire]) .vedere-lectura {
   min-height: 2.75rem;
   background-color: transparent;
 }
-/* Pe calculator: un singur rand, in mijloc, cu culorile deasupra lui */
+/* Pe calculator: un singur rand, in mijloc, cu culorile deasupra lui. E la
+   acelasi nivel cu sagetile si inalta cat ele (3rem), ca un singur meniu. */
 @media (min-width: 860px) {
   .biblia-actiuni {
     grid-template-columns: repeat(5, auto);
     align-items: center;
     width: fit-content;
-    max-width: none;
+    padding: 0.25rem;
+  }
+  .biblia-actiuni::before {
+    border-radius: 0.5rem;
   }
   .biblia-culori {
     grid-row: 1;
+  }
+  .biblia-culori button {
+    height: 2.5rem;
+  }
+  .biblia-culori button,
+  .biblia-actiune {
+    border-radius: 0.35rem;
   }
   .biblia-actiuni-ref {
     grid-column: auto;
     padding: 0 0.75rem;
   }
   .biblia-actiune {
-    min-height: 2.75rem;
+    min-height: 2.5rem;
     padding: 0 1rem;
   }
   .biblia-actiune-copiaza,
   .biblia-actiune-inchide {
-    width: 2.75rem;
+    width: 2.5rem;
     padding: 0;
   }
   .biblia-actiune-inchide {
@@ -513,7 +550,8 @@ html:not([data-citire]) .vedere-lectura {
 
 /* Sagetile spre capitolele vecine, in josul ecranului, la stanga si la dreapta
    (la mijloc distrag de la citit): ele raman pe loc, iar textul se deruleaza.
-   Se opresc odata cu el: sunt in aceeasi celula de grila (.biblia-pagina). */
+   Se opresc odata cu el, pe randul cu traducerea: sunt in aceeasi celula de
+   grila (.biblia-pagina). */
 .biblia-pagina {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -523,7 +561,7 @@ html:not([data-citire]) .vedere-lectura {
 }
 .biblia-margini {
   position: sticky;
-  bottom: 2rem;
+  bottom: var(--jos);
   z-index: 10;
   display: flex;
   justify-content: space-between;
@@ -546,13 +584,10 @@ html:not([data-citire]) .vedere-lectura {
 }
 /* Pe telefon n-au loc langa text, asa ca stau peste el. Pleaca in jos cat
    derulezi spre sfarsit (.ascunse, din biblia.js) si cat ai versete alese,
-   fiindca acolo e bara lor. La sfarsit au locul lor, sub ultimul verset. */
+   fiindca acolo e bara lor. La sfarsit au locul lor, langa traducere. */
 @media (max-width: 600px) {
-  .biblia-pagina .container {
-    padding-bottom: 4.5rem;
-  }
-  .biblia-margini {
-    bottom: var(--jos);
+  #cititor .biblia-sursa {
+    padding: 0 3rem;
   }
   .biblia-margini .btn-sageata {
     --sageata-fundal: #fff;
@@ -561,7 +596,11 @@ html:not([data-citire]) .vedere-lectura {
   .biblia-margini .btn-sageata:disabled {
     visibility: hidden; /* sters, peste text, ar arata ca o pata */
   }
-  .biblia-margini.ascunse,
+  .biblia-margini.ascunse {
+    translate: 0 calc(100% + var(--jos));
+    visibility: hidden;
+  }
+  /* Separat: un browser fara :has() ar sari peste toata regula */
   html:has(.biblia-actiuni:not([hidden])) .biblia-margini {
     translate: 0 calc(100% + var(--jos));
     visibility: hidden;
@@ -983,4 +1022,15 @@ html:has(.alege[open]:not(.pleaca)) {
   .alege {
     height: calc(100% - 1rem);
   }
+}
+/* iPhone cu iOS mai vechi de 15.4, care nu stie <dialog>: aceeasi fereastra,
+   asezata de noi (.alege-simpla o pune biblia.js) */
+.alege:not([open]) {
+  display: none;
+}
+.alege-simpla {
+  position: fixed;
+  inset: 0;
+  z-index: 1000; /* peste meniul site-ului */
+  box-shadow: 0 0 0 100vmax rgba(8, 20, 27, 0.5);
 }

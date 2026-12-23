@@ -177,6 +177,7 @@
             <div class="plan-progres-bara" id="planBara" role="progressbar" aria-label="Zile citite din plan" aria-valuemin="0" aria-valuemax="365" aria-valuenow="0">
               <span class="plan-progres-plin" id="planBaraPlin"></span>
             </div>
+            <a class="buton-text" id="planAltAn" href="/plan-de-citire" hidden></a>
           </div>
 
           <!-- Lectura de azi -->
@@ -207,13 +208,15 @@
             <div class="plan-calendar-zile" aria-hidden="true">
               <span>L</span><span>Ma</span><span>Mi</span><span>J</span><span>V</span><span>S</span><span>D</span>
             </div>
-            <div class="plan-fereastra"><div class="plan-calendar-grila" id="calGrila"></div></div>
-            <div class="plan-legenda plan-doar-luna desface">
-              <ul>
-                <li><span class="plan-mostra citit"></span> Citit</li>
-                <li><span class="plan-mostra azi"></span> Azi</li>
-                <li><span class="plan-mostra ratat"></span> De recuperat</li>
-              </ul>
+            <div class="plan-fereastra">
+              <!-- Zilele le pune plan-de-citire.js, cu legenda dupa ele -->
+              <div class="plan-calendar-grila" id="calGrila">
+                <ul class="plan-legenda">
+                  <li><span class="plan-mostra citit"></span> Citit</li>
+                  <li><span class="plan-mostra azi"></span> Azi</li>
+                  <li><span class="plan-mostra ratat"></span> De recuperat</li>
+                </ul>
+              </div>
             </div>
             <button class="buton-text plan-desfa" id="calToata" type="button" aria-expanded="false" aria-controls="calGrila">
               <span>Vezi toată luna</span>
@@ -225,7 +228,10 @@
                celelalte la „Vezi toate” -->
           <div class="plan-restante desface desface-carduri" id="planRestante" hidden>
             <div>
-              <h2 class="plan-titlu">De recuperat</h2>
+              <div class="plan-restante-cap">
+                <h2 class="plan-titlu">De recuperat</h2>
+                <button class="buton-text" id="planTot" type="button">Am citit tot până azi</button>
+              </div>
               <ul id="planPrima"></ul>
             </div>
           </div>

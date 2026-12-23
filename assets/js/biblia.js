@@ -6,14 +6,14 @@
 //
 // Adresa paginii pastreaza locul (se poate trimite cuiva):
 //   ?c=JHN.3            un capitol
-//   ?c=JHN.3&v=16-18    plus versetele evidentiate (asa vine versetul zilei)
+//   ?c=JHN.3&v=16-18,20 plus versetele evidentiate (asa vine versetul zilei)
 //   fara nimic          capitolul la care ai ramas, sau Geneza 1
 // „La care ai ramas” sta doar in browser (localStorage „bibliaLoc”, vezi
 // /data-consent) si se schimba doar cand alegi tu un capitol pe pagina, nu
 // cand vii printr-un link.
 (function () {
   const B = window.Biblia;
-  const { CARTI, NR_VT, indexCarte, numeCarte, nrCapitole, titluCapitol } = B;
+  const { CARTI, NR_VT, indexCarte, numeLaCapitol, nrCapitole, titluCapitol } = B;
   const $ = id => document.getElementById(id);
   const CHEIE = 'bibliaLoc';
 
@@ -48,32 +48,32 @@
   }
   window.addEventListener('scroll', () => {
     const y = Math.max(window.scrollY, 0); // pe iPhone pagina se trage si mai sus de 0
-    const laSfarsit = sageti.parentNode.getBoundingClientRect().bottom
+    const laSfarsit = B.text.parentNode.getBoundingClientRect().bottom
       <= window.innerHeight - parseFloat(getComputedStyle(sageti).bottom);
     if (!laSfarsit && Math.abs(y - yDinainte) < 8) return; // degetul abia s-a miscat
     sageti.classList.toggle('ascunse', !laSfarsit && y > yDinainte);
     yDinainte = y;
   }, { passive: true });
 
-  // versete = [de, pana], evidentiate si aduse in ecran (din adresa)
+  // versete = „16-18,20”, din adresa: evidentiate si aduse in ecran
   async function arata(codNou, capNou, versete) {
     cod = codNou;
     cap = capNou;
-    $('butonCarte').textContent = cod === 'PSA' ? 'Psalmul' : numeCarte(cod);
+    $('butonCarte').textContent = numeLaCapitol(cod);
     $('butonCap').textContent = nrCapitole(cod) === 1 ? '' : cap;
     spreVecini.forEach(b => { b.disabled = !vecin(+b.dataset.pas); });
     arataSagetile();
-    history.replaceState(null, '', `${location.pathname}?c=${cod}.${cap}`
-      + (versete ? `&v=${versete[0]}${versete[1] > versete[0] ? '-' + versete[1] : ''}` : ''));
+    history.replaceState(null, '', `${location.pathname}?c=${cod}.${cap}${versete ? `&v=${versete}` : ''}`);
 
     if (!await B.arata([[cod, cap, cap]], () => arata(cod, cap, versete))) return;
 
     if (versete) evidentiaza(versete);
   }
 
-  function evidentiaza([de, pana]) {
+  function evidentiaza(versete) {
+    const intervale = versete.split(',').map(i => i.split('-').map(Number));
     const alese = [...B.text.querySelectorAll('.biblia-verset')]
-      .filter(v => +v.dataset.v >= de && +v.dataset.v <= pana);
+      .filter(({ dataset: { v } }) => intervale.some(([de, pana = de]) => v >= de && v <= pana));
     alese.forEach(v => v.classList.add('evidentiat'));
     if (alese.length) alese[0].scrollIntoView({ block: 'center', behavior: 'instant' });
     arataSagetile(); // a sarit pagina, n-ai derulat tu
@@ -96,6 +96,11 @@
   // iar capitolele se desfac sub carte; pe calculator e o caseta in mijloc, cu
   // cartile in stanga si capitolele in dreapta (CSS).
   const fereastra = $('alege');
+  if (!fereastra.showModal) { // iPhone cu iOS mai vechi de 15.4
+    fereastra.classList.add('alege-simpla');
+    fereastra.showModal = () => fereastra.setAttribute('open', '');
+    fereastra.close = () => fereastra.removeAttribute('open');
+  }
   const lista = $('alegeLista');
   const calculator = matchMedia('(min-width: 601px)');
   const testamente = [...document.querySelectorAll('[data-testament]')];
@@ -242,8 +247,8 @@
   const cerut = new URLSearchParams(location.search);
   const dinAdresa = citesteLoc(cerut.get('c'));
   if (dinAdresa) {
-    const v = /^(\d{1,3})(?:-(\d{1,3}))?$/.exec(cerut.get('v') || '');
-    arata(...dinAdresa, v && [+v[1], Math.max(+v[1], +(v[2] || 0))]);
+    const versete = cerut.get('v');
+    arata(...dinAdresa, /^\d{1,3}(-\d{1,3})?(,\d{1,3}(-\d{1,3})?)*$/.test(versete) ? versete : '');
   } else {
     let ramas = null;
     try { ramas = localStorage.getItem(CHEIE); } catch (e) { /* browser fara stocare */ }

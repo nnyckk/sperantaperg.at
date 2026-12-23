@@ -86,8 +86,18 @@
     column-gap: 2rem;
     align-items: start;
   }
+  /* Destul de inalt ca in calendarul de langa el sa incapa sase saptamani;
+     butoanele stau jos */
   .plan-grila .plan-azi {
     grid-area: azi;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 17rem;
+  }
+  .plan-grila .plan-azi-butoane {
+    margin-top: auto;
+    padding-top: 1.75rem;
   }
   .plan-grila .plan-calendar {
     grid-area: luna;
@@ -166,8 +176,15 @@
    doar saptamana de azi, iar .desfacut arata luna (trecerea dintre ele e la
    sfarsitul sectiunii) */
 .plan-calendar {
-  --zi: 2.875rem; /* inaltimea unei zile */
+  --zi: 2.875rem; /* inaltimea unei zile (pe calculator, cea mai mica) */
   --spatiu: 0.375rem; /* dintre doua zile */
+  --aer: 5.5vw; /* de la zile pana unde se vad cand gliseaza (aici, ecranul) */
+}
+/* In lateral, swipe spre alta luna (JS). Scris si pe fereastra, fiindca taie
+   ce iese din ea si unele browsere nu mai tin cont de parintele ei. */
+.plan-calendar,
+.plan-fereastra {
+  touch-action: pan-y pinch-zoom;
 }
 .plan-calendar-cap {
   display: grid;
@@ -180,7 +197,8 @@
 .plan-calendar-cap .plan-doar-sapt {
   grid-area: 1 / 1 / 2 / 3;
 }
-#calLuna {
+#calLuna,
+.plan-titlu.pleaca {
   grid-area: 1 / 1;
 }
 #calSageti {
@@ -189,9 +207,18 @@
   gap: 0.5rem;
   margin-left: 1rem;
 }
-#calSageti .btn-sageata {
-  width: 2.75rem;
-  height: 2.75rem;
+/* Pe telefon mici si fara contur, ca la versetul zilei: se vede ca merge si cu
+   swipe */
+@media (max-width: 859px) {
+  #calSageti .btn-sageata {
+    --sageata-fundal: transparent;
+    --sageata-contur: transparent;
+    width: 2.75rem; /* zona de apasare, mai mare decat ce se vede */
+    height: 2.75rem;
+  }
+  #calSageti .btn-sageata:not(:active) span {
+    border-color: var(--small-text-color-light);
+  }
 }
 .plan-calendar-zile,
 .plan-calendar-grila {
@@ -214,7 +241,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: var(--zi);
   font-weight: 700;
   color: var(--dark-text-color);
   background-color: #fff;
@@ -275,21 +301,33 @@ a.plan-zi:active {
   background-color: var(--accent-hover);
 }
 
-/* Legenda, doar la luna intreaga */
+/* Legenda, doar la luna intreaga: pe randul de sub ultima saptamana (i-l da
+   JS-ul). E in grila, ca sa vina si sa plece odata cu zilele lunii ei, dar
+   fara sa le mute (absolute). */
 .plan-legenda {
-  margin-top: 1.25rem;
-  font-size: var(--fs-small);
-  color: var(--small-text-color-light);
-}
-.plan-legenda ul {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+  align-content: center;
+  gap: 0.125rem 1.25rem;
+  font-size: var(--fs-small);
+  color: var(--small-text-color-light);
 }
 .plan-legenda li {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+}
+/* Pe telefon mai stransa, ca sa incapa pe un rand */
+@media (max-width: 859px) {
+  .plan-legenda {
+    column-gap: 0.75rem;
+    font-size: 0.8125rem;
+  }
+  .plan-legenda li {
+    gap: 0.375rem;
+  }
 }
 .plan-mostra {
   position: relative;
@@ -334,37 +372,96 @@ a.plan-zi:active {
   visibility: hidden;
 }
 
-/* Saptamana <-> luna, pe telefon. Grila are mereu luna intreaga, dar se vede
-   printr-o fereastra: cat un rand in „Saptamana asta”, cu grila urcata pana
-   la randul de azi, sau cat toate. La desfacere fereastra creste, saptamana
-   aluneca la locul ei in luna, iar celelalte apar in jurul ei. Din JS vin
-   --rand (al catelea e randul de azi, de la 0) si --randuri (cate sunt). */
+/* Zilele se vad printr-o fereastra. Cand schimbi luna, cea noua vine din partea
+   sagetii apasate (--spre, din JS), iar cea veche pleaca in cealalta. Numele
+   lunii sta pe loc: cel vechi se stinge cat apare cel nou. La fel vine si
+   „Saptamana asta”, cand o ceri din alta luna. */
+.plan-fereastra {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* 4px sus si jos: rama zilei de azi iese putin din patrat */
+  margin: -4px calc(var(--aer) * -1);
+  padding: 4px var(--aer);
+  overflow: hidden;
+}
+/* E loc mereu de sase saptamani, chiar daca luna are patru sau cinci: asa
+   zilele au aceeasi marime in orice luna */
+.plan-calendar-grila {
+  position: relative;
+  grid-area: 1 / 1;
+  grid-template-rows: repeat(6, minmax(var(--zi), 1fr));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plan-calendar.gliseaza #calGrila {
+    animation: luna-vine var(--desfacere);
+    transition: none; /* vine gata asezata, nu se strange pe drum */
+  }
+  .plan-calendar.gliseaza #calLuna {
+    animation: nume-vine 0.3s ease;
+    transition: none;
+  }
+  .plan-titlu.pleaca {
+    animation: nume-pleaca 0.3s ease forwards;
+  }
+  .plan-calendar-grila.pleaca {
+    animation: luna-pleaca var(--desfacere) forwards;
+  }
+  /* Dupa swipe zilele pornesc de unde le-a lasat degetul (--tras), din mers */
+  .plan-calendar.deget {
+    --desfacere: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .plan-calendar.deget .plan-calendar-grila {
+    transition: translate var(--desfacere);
+  }
+}
+@keyframes luna-vine {
+  from {
+    translate: calc(var(--spre) * (100% + var(--aer)) + var(--tras)) 0;
+  }
+}
+@keyframes luna-pleaca {
+  from {
+    translate: var(--tras) 0;
+  }
+  to {
+    translate: calc(var(--spre) * -1 * (100% + var(--aer))) 0;
+  }
+}
+@keyframes nume-vine {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes nume-pleaca {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Saptamana <-> luna, pe telefon. Grila are mereu luna intreaga, dar
+   fereastra e cat un rand in „Saptamana asta”, cu grila urcata pana la randul
+   de azi, sau cat luna si legenda. La desfacere fereastra creste, saptamana
+   aluneca la locul ei in luna, iar celelalte apar in jurul ei. --rand (al
+   catelea e randul de azi, de la 0) vine din JS. */
 @media (max-width: 859px) {
   .plan-fereastra {
     --pas: calc(var(--zi) + var(--spatiu));
-    height: calc(var(--randuri) * var(--pas) - var(--spatiu) + 8px);
-    /* 4px de jur imprejur: rama zilei de azi iese putin din patrat */
-    margin: -4px;
-    padding: 4px;
-    overflow: hidden;
+    height: calc(min(6, var(--saptamani) + 1) * var(--pas) - var(--spatiu) + 8px);
   }
   .plan-calendar:not(.desfacut) .plan-fereastra {
     height: calc(var(--zi) + 8px);
   }
-  .plan-calendar:not(.desfacut) .plan-calendar-grila {
+  .plan-calendar:not(.desfacut) #calGrila {
     transform: translateY(calc(var(--rand) * var(--pas) * -1));
   }
-  .plan-calendar:not(.desfacut) .plan-legenda {
-    grid-template-rows: 0fr;
-    margin-top: 0;
-  }
-  .plan-calendar:not(.desfacut) .plan-zi:not(.sapt),
-  .plan-calendar:not(.desfacut) .plan-doar-luna,
+  .plan-calendar:not(.desfacut) #calGrila .plan-zi:not(.sapt),
+  .plan-calendar:not(.desfacut) #calGrila .plan-legenda,
+  .plan-calendar:not(.desfacut) .plan-doar-luna:not(.pleaca),
   .plan-calendar.desfacut .plan-doar-sapt {
     opacity: 0;
     visibility: hidden;
   }
-  .plan-calendar:not(.desfacut) .plan-zi.sapt {
+  .plan-calendar:not(.desfacut) #calGrila .plan-zi.sapt {
     opacity: 1;
     visibility: visible;
   }
@@ -379,6 +476,7 @@ a.plan-zi:active {
 @media (max-width: 859px) and (prefers-reduced-motion: no-preference) {
   .plan-fereastra,
   .plan-calendar-grila,
+  .plan-legenda,
   .plan-doar-luna,
   .plan-doar-sapt {
     transition: all var(--desfacere);
@@ -393,14 +491,16 @@ a.plan-zi:active {
   #calToata {
     display: none;
   }
-  /* Cardul are aceeasi inaltime in orice luna: randurile de zile impart
-     locul, fie ca sunt patru sau sase */
+  /* Un card inalt cat coloana din stanga; zilele cresc cat e loc */
   .plan-calendar {
-    display: flex;
-    flex-direction: column;
+    --zi: 1.75rem;
+    --aer: 1.75rem; /* pana la marginea cardului */
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
     align-self: stretch;
-    min-height: 24.5rem;
-    padding: 1.75rem;
+    min-height: 27rem;
+    padding: 1.75rem var(--aer);
     background-color: #fff;
     border: var(--rama);
     border-radius: var(--colturi);
@@ -410,16 +510,8 @@ a.plan-zi:active {
   .plan-grila:has(.plan-restante:not([hidden], .strans)) .plan-calendar {
     min-height: 0;
   }
-  .plan-fereastra {
-    display: grid;
-    flex: 1;
-  }
-  .plan-calendar-grila {
-    grid-auto-rows: 1fr;
-  }
-  .plan-zi {
-    height: auto;
-    min-height: 1.75rem;
+  .plan-calendar-cap {
+    min-height: 2.25rem;
   }
   .plan-zi:not(.citit, .inchis) {
     background-color: var(--background-color-light);
@@ -431,8 +523,19 @@ a.plan-zi:active {
 .plan-restante.strans {
   margin-top: 0;
 }
-.plan-restante .plan-titlu {
+/* Titlul si, in dreapta, „Am citit tot pana azi” */
+.plan-restante-cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
   margin-bottom: 1rem;
+}
+#planTot {
+  /* Zona de apasare iese din rand; textul se termina in linie cu cardurile */
+  margin: -0.75rem -0.75rem -0.75rem 0;
+  font-size: var(--fs-small);
 }
 /* Celelalte zile si „Vezi toate”, lipite de prima */
 .plan-grila .plan-celelalte {
@@ -524,6 +627,11 @@ a.plan-zi:active {
   transition: width 0.4s ease;
 }
 
+/* In ianuarie, spre zilele ramase din anul trecut (si de acolo inapoi) */
+#planAltAn {
+  margin: 0.25rem 0 0 -0.75rem; /* textul, in linie cu bara */
+}
+
 /* ======================================
     Vederea 2: lectura unei zile
    ====================================== */
@@ -603,8 +711,8 @@ a.plan-zi:active {
 /* ======================================
     Notificarea de dupa „Am citit”
    ====================================== */
-/* Un toast mic, pe un rand, sus: sta putin si pleaca singur (animatia ii e
-   toata viata, apoi JS-ul il scoate). */
+/* Un toast mic, pe un rand, sus: sta putin (--sta) si pleaca singur, apoi
+   JS-ul il scoate */
 #planNotificare {
   position: fixed;
   top: 6.75rem;
@@ -632,7 +740,32 @@ a.plan-zi:active {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 0.5rem;
   box-shadow: 0 0.5rem 1.5rem rgba(8, 20, 27, 0.3);
-  animation: notificare 3s ease both;
+  animation: notificare 0.25s ease, notificare-pleaca 0.3s ease var(--sta, 2.7s) forwards;
+}
+/* „Anulează”, dupa „Am citit tot pana azi”: sta mai mult, sa ai timp de el */
+.plan-notificare:has(button) {
+  --sta: 8s;
+}
+.plan-notificare button {
+  min-height: 2.75rem;
+  margin: -0.7rem -1rem -0.7rem -0.35rem; /* toastul ramane la fel de inalt */
+  padding: 0 1rem 0 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: hsl(204, 60%, 64%);
+  background: none;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  .plan-notificare button:hover {
+    color: #fff;
+  }
+}
+.plan-notificare button:active {
+  color: #fff;
 }
 /* In lectura, sub bara subtire */
 html[data-citire] #planNotificare {
@@ -664,15 +797,15 @@ html[data-citire] #planNotificare {
   color: #fff;
 }
 @keyframes notificare {
-  0%,
-  100% {
+  from {
     opacity: 0;
     translate: 0 var(--de-sus, -1rem);
   }
-  8%,
-  90% {
-    opacity: 1;
-    translate: 0 0;
+}
+@keyframes notificare-pleaca {
+  to {
+    opacity: 0;
+    translate: 0 var(--de-sus, -1rem);
   }
 }
 /* Mai putina miscare: doar apare si dispare */

@@ -149,7 +149,7 @@ for ($v = $v1; $v <= $v2; $v++) {
 $text = implode(' ', $versete);
 if (function_exists('mb_strtoupper')) $text = mb_strtoupper(mb_substr($text, 0, 1)) . mb_substr($text, 1);
 
-$referinta = $biblie['nume'] . ' ' . $cap . ':' . $v1 . ($v2 !== $v1 ? '-' . $v2 : '');
+$referinta = ($carte === 'PSA' ? 'Psalmul' : $biblie['nume']) . ' ' . $cap . ':' . $v1 . ($v2 !== $v1 ? '-' . $v2 : '');
 $bibleCom  = 'https://www.bible.com/bible/' . $BIBLE_COM_ID . '/';
 
 $raspuns = [

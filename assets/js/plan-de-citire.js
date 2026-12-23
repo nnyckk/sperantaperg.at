@@ -11,6 +11,8 @@
 //                              si ce ai de recuperat
 //   /plan-de-citire?zi=01-06   lectura unei zile, citita aici, cu „Am citit”
 //                              la sfarsit (textul il pune biblia-comun.js)
+// Cu &an=2027, dupa Anul Nou, amandoua arata planul acelui an: in ianuarie, cui
+// i-au ramas cateva zile le poate termina (legatura e sub bara de progres).
 // Pana la INCEPUT se vede doar anuntul cu ziua in care pornim.
 //
 // Progresul sta doar in browser (localStorage „planCitire”, vezi
@@ -23,7 +25,6 @@
   const $ = id => document.getElementById(id);
   const PAGINA = B.pagina('plan-de-citire');
   const cititor = document.documentElement.hasAttribute('data-citire'); // vederea 2
-  const linkZi = lz => `${PAGINA}?zi=${lz}`;
 
   // ── Zilele ──────────────────────────────────────────────────────────
   // Ziua de azi in Austria, ca la versetul zilei: „2027-01-06”
@@ -47,28 +48,45 @@
     if (/^\d{4}-\d{2}-\d{2}$/.test(zi)) return zi;
     return ziuaAcum() < INCEPUT ? '2027-02-06' : null;
   }
-  // Se pune o singura data, ca bifele facute la incercare sa ramana
+  // Se pune o singura data, ca bifele facute la incercare sa ramana. Anului
+  // de dinainte (?azi=2028-01-03) ii lipsesc ultimele trei zile.
   function progresDeProba() {
     if (localStorage.getItem('planProba') === deProba) return;
     const sarite = ['01-09', '01-10', '01-19', '01-27'];
-    const citite = zile.filter(lz => lz < ziAzi && !sarite.includes(lz));
-    localStorage.setItem(CHEIE, JSON.stringify({ [an]: { citite } }));
+    const citite = zile.filter(lz => lz < deProba.slice(5) && !sarite.includes(lz));
+    const stare = { [anAzi]: { citite } };
+    if (dupaAnulNou) stare[anulTrecut] = { citite: zile.slice(0, -3) };
+    localStorage.setItem(CHEIE, JSON.stringify(stare));
     localStorage.setItem('planProba', deProba);
   }
 
   const deProba = ziDeProba();
   const azi = deProba || ziuaAcum();
   const aInceput = azi >= INCEPUT;
-  const an = (aInceput ? azi : INCEPUT).slice(0, 4);
-  // Zilele planului sunt „LL-ZZ”; inainte de inceput toate sunt in viitor
-  const ziAzi = aInceput ? azi.slice(5) : '00-00';
+  const anAzi = (aInceput ? azi : INCEPUT).slice(0, 4);
+  const anulTrecut = String(anAzi - 1);
+  // Ianuarie, cu un an de citit in urma (nu si in primul, 2027)
+  const dupaAnulNou = azi.slice(5, 7) === '01' && anulTrecut >= INCEPUT.slice(0, 4);
+
+  // Anul planului de pe ecran: cel de azi sau, cu ?an=, unul incheiat
+  const cerut = new URLSearchParams(location.search);
+  const incheiat = /^\d{4}$/.test(cerut.get('an')) && cerut.get('an') >= INCEPUT.slice(0, 4) && cerut.get('an') < anAzi;
+  const an = incheiat ? cerut.get('an') : anAzi;
+  const linkPlan = incheiat ? `${PAGINA}?an=${an}` : PAGINA;
+  const linkZi = lz => `${linkPlan}${incheiat ? '&' : '?'}zi=${lz}`;
+  // Zilele planului sunt „LL-ZZ”. Pana la ziAzi se pot deschide: inainte de
+  // inceput niciuna, iar dintr-un an incheiat toate.
+  const ziAzi = incheiat ? '12-31' : aInceput ? azi.slice(5) : '00-00';
 
   const dataDin = lz => new Date(`${an}-${lz}T12:00:00Z`);
   const iso = d => d.toISOString().slice(0, 10);
   const urmatoareaZi = d => d.setUTCDate(d.getUTCDate() + 1);
-  // „6 ianuarie”; cu ziua saptamanii: „miercuri, 6 ianuarie”
-  const eticheta = (lz, cuZiua) => dataDin(lz).toLocaleDateString('ro-RO',
-    { weekday: cuZiua ? 'long' : undefined, day: 'numeric', month: 'long', timeZone: 'UTC' });
+  // „6 ianuarie”; cu ziua saptamanii: „miercuri, 6 ianuarie”; intr-un an
+  // incheiat se vede si anul
+  const eticheta = (lz, cuZiua) => dataDin(lz).toLocaleDateString('ro-RO', {
+    weekday: cuZiua ? 'long' : undefined, day: 'numeric', month: 'long',
+    year: incheiat ? 'numeric' : undefined, timeZone: 'UTC',
+  });
 
   // „13 minute”, „20 de minute” (de la 20 in sus se pune „de”)
   const cate = (n, ce) => `${n} ${n % 100 >= 20 || n % 100 === 0 ? 'de ' : ''}${ce}`;
@@ -100,36 +118,45 @@
     if (inMemorie) return inMemorie;
     try { return JSON.parse(localStorage.getItem(CHEIE)) || {}; } catch (e) { return {}; }
   }
-  function zileCitite() {
-    const s = toataStarea()[an];
+  function zileCitite(anul = an) {
+    const s = toataStarea()[anul];
     return new Set(s && Array.isArray(s.citite) ? s.citite : []);
   }
-  function comutaBifa(lz) {
+  // Pune sau scoate bifa zilelor date; intoarce toate zilele citite
+  function scrieBifele(zilele, citit) {
     const citite = zileCitite();
-    const bifat = !citite.delete(lz);
-    if (bifat) citite.add(lz);
+    zilele.forEach(lz => { if (citit) citite.add(lz); else citite.delete(lz); });
     const stare = { ...toataStarea(), [an]: { citite: [...citite].sort() } };
     try { localStorage.setItem(CHEIE, JSON.stringify(stare)); } catch (e) { inMemorie = stare; }
+    return citite;
+  }
+  function comutaBifa(lz) {
+    const bifat = !zileCitite().has(lz);
+    const citite = scrieBifele([lz], bifat);
     if (bifat) anunta(citite); else $('planNotificare').replaceChildren();
   }
   const cateCitite = citite => zile.filter(lz => citite.has(lz)).length;
-  // Zilele de recuperat: necitite, de la prima zi bifata pana ieri. Nu de la
-  // 1 ianuarie: cine incepe in martie n-are 60 de restante.
-  function restante(citite) {
+  // Zilele de recuperat: necitite, de la prima zi bifata pana ieri (dintr-un an
+  // incheiat, pana la sfarsit). Nu de la 1 ianuarie: cine incepe in martie
+  // n-are 60 de restante.
+  function restante(citite, totAnul = incheiat) {
     const prima = zile.find(lz => citite.has(lz));
-    return prima ? zile.filter(lz => lz > prima && lz < ziAzi && !citite.has(lz)) : [];
+    return prima ? zile.filter(lz => lz > prima && (totAnul || lz < ziAzi) && !citite.has(lz)) : [];
   }
 
   // Dupa fiecare „Am citit”, un toast mic care pleaca singur: „Ești la zi”
   // cand azi e citit si nu mai e nimic de recuperat
   function anunta(citite) {
     const laZi = citite.has(ziAzi) && !restante(citite).length;
+    toast(`<strong>${laZi ? 'Ești la zi' : 'Încă o zi citită'}</strong> <span>${cateCitite(citite)} din ${zile.length}</span>`);
+  }
+  function toast(continut) {
     const card = document.createElement('div');
     card.className = 'plan-notificare';
-    card.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 9 17 20 6"/></svg>
-      <strong>${laZi ? 'Ești la zi' : 'Încă o zi citită'}</strong> <span>${cateCitite(citite)} din ${zile.length}</span>`;
-    card.addEventListener('animationend', e => { if (e.target === card) card.remove(); });
+    card.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 9 17 20 6"/></svg> ${continut}`;
+    card.addEventListener('animationend', e => { if (e.animationName === 'notificare-pleaca') card.remove(); });
     $('planNotificare').replaceChildren(card);
+    return card;
   }
 
   // Deseneaza din nou cand bifele s-au schimbat in alta fila sau cand te
@@ -141,7 +168,13 @@
 
   // ═══ Vederea 1: planul ══════════════════════════════════════════════
 
-  function deseneazaAzi(citite) {
+  function deseneazaAzi(citite, lipsa) {
+    if (incheiat) { // in locul lecturii de azi, cat a mai ramas din anul lui
+      $('planData').textContent = `Planul din ${an}`;
+      $('planPasaj').textContent = lipsa.length ? `Mai ai ${cateZile(lipsa.length)}` : 'Nimic de recuperat';
+      $('planButoane').hidden = true;
+      return;
+    }
     const lectura = plan[ziAzi];
     $('planData').textContent = `Azi, ${eticheta(ziAzi)}`;
     $('planButoane').hidden = !lectura;
@@ -174,18 +207,15 @@
     return l;
   }
 
-  function deseneazaCalendarul(citite, lipsa) {
-    const prima = new Date(Date.UTC(+an, luna - 1, 1, 12));
-    const ultima = new Date(Date.UTC(+an, luna, 0, 12));
+  // Patratele unei luni, in saptamani intregi, de luni pana duminica: la capete
+  // intra si zile din lunile vecine (se vad doar in „Saptamana asta”). La
+  // sfarsit, legenda: pe randul de sub ele sau, cand sunt sase saptamani, chiar
+  // pe al saselea, dupa luni si marti (mai multe zile n-are niciodata).
+  const LEGENDA = $('calGrila').firstElementChild;
+  function zileleLunii(care, citite, lipsa) {
+    const prima = new Date(Date.UTC(+an, care - 1, 1, 12));
+    const ultima = new Date(Date.UTC(+an, care, 0, 12));
     const luneaAsta = +lunea(dataDin(ziAzi));
-    const nume = prima.toLocaleDateString('ro-RO', { month: 'long', timeZone: 'UTC' });
-    $('calLuna').textContent = `${nume.charAt(0).toUpperCase()}${nume.slice(1)} ${an}`;
-    $('calSageti').hidden = lunaAzi === 1; // in ianuarie nu ai unde merge
-    $('calInapoi').disabled = luna <= 1;
-    $('calInainte').disabled = luna >= lunaAzi;
-
-    // Saptamani intregi, de luni pana duminica: la capete intra si zile din
-    // lunile vecine (se vad doar in „Saptamana asta”)
     const celule = [];
     for (const d = lunea(prima); d <= ultima || d.getUTCDay() !== 1; urmatoareaZi(d)) {
       const lz = iso(d).slice(5);
@@ -198,7 +228,7 @@
       zi.classList.toggle('inchis', !deschis);
       zi.classList.toggle('azi', iso(d) === azi);
       zi.classList.toggle('sapt', +lunea(d) === luneaAsta);
-      zi.classList.toggle('alta-luna', d.getUTCMonth() !== luna - 1);
+      zi.classList.toggle('alta-luna', d.getUTCMonth() !== care - 1);
       zi.innerHTML = d.getUTCDate() + (citit ? SVG_BIFA : '');
       if (deschis) {
         zi.href = linkZi(lz);
@@ -207,12 +237,135 @@
       }
       celule.push(zi);
     }
+    const saptamani = celule.length / 7, legenda = LEGENDA.cloneNode(true);
+    legenda.style.gridArea = saptamani > 5 ? '6 / 3 / 7 / 8' : `${saptamani + 1} / 1 / ${saptamani + 2} / 8`;
+    return [...celule, legenda];
+  }
+
+  const eLuna = care => care >= 1 && care <= lunaAzi; // se poate merge la ea
+  function deseneazaCalendarul(citite, lipsa) {
+    const nume = new Date(Date.UTC(+an, luna - 1, 1, 12)).toLocaleDateString('ro-RO', { month: 'long', timeZone: 'UTC' });
+    $('calLuna').textContent = `${nume.charAt(0).toUpperCase()}${nume.slice(1)} ${an}`;
+    $('calSageti').hidden = lunaAzi === 1; // in ianuarie nu ai unde merge
+    $('calInapoi').disabled = !eLuna(luna - 1);
+    $('calInainte').disabled = !eLuna(luna + 1);
+    const celule = zileleLunii(luna, citite, lipsa);
     $('calGrila').replaceChildren(...celule);
-    // Pentru trecerea saptamana <-> luna (CSS): cate randuri sunt si al
-    // catelea e cel de azi
+    // Pentru CSS: cate saptamani are luna si a cata e cea de azi
     const primaDinSapt = celule.findIndex(zi => zi.classList.contains('sapt'));
-    $('planCalendar').style.setProperty('--randuri', celule.length / 7);
+    $('planCalendar').style.setProperty('--saptamani', Math.floor(celule.length / 7));
     $('planCalendar').style.setProperty('--rand', Math.max(primaDinSapt, 0) / 7);
+  }
+
+  // Alta luna: zilele noi gliseaza din partea sagetii apasate, iar cele vechi
+  // pleaca in cealalta. Ce pleaca (zilele si numele) sunt copii, sterse dupa
+  // animatia lor (CSS). Cu tot = false, din luna noua se vede doar saptamana;
+  // tras = unde le-a lasat degetul, la swipe.
+  function schimbaLuna(noua, tot, tras = 0) {
+    const calendar = $('planCalendar');
+    scoateCopiile(); // la apasari rapide
+    const deSchimbat = [$('calGrila'), $('calLuna')];
+    const copii = deSchimbat.map(element => {
+      const copie = element.cloneNode(true);
+      copie.removeAttribute('id');
+      copie.classList.add('pleaca');
+      copie.inert = true;
+      return copie;
+    });
+
+    calendar.classList.toggle('deget', tras !== 0);
+    calendar.style.setProperty('--tras', `${tras}px`);
+    calendar.style.setProperty('--spre', Math.sign(noua - luna));
+    luna = noua;
+    desfaCalendarul(tot);
+    deseneazaPlanul();
+    asaza(calendar); // ca animatia sa porneasca de la capat
+    calendar.classList.add('gliseaza');
+    deSchimbat.forEach((element, i) => {
+      element.after(copii[i]);
+      Promise.allSettled(copii[i].getAnimations().map(a => a.finished)).then(() => {
+        copii[i].remove();
+        if (!calendar.querySelector('.pleaca')) scoateCopiile();
+      });
+    });
+  }
+  // Animatia s-a terminat sau incepe alta
+  function scoateCopiile() {
+    $('planCalendar').querySelectorAll('.pleaca, .vecina').forEach(c => c.remove());
+    $('planCalendar').classList.remove('gliseaza', 'deget');
+  }
+
+  // Swipe, ca la versetul zilei: zilele urmeaza degetul, cu luna vecina langa
+  // ele. La ridicare, daca a mers un sfert din latime sau repede, se trece la
+  // ea; altfel revin la loc. La capete (ianuarie, luna de azi) se misca doar
+  // putin, ca un elastic. Cine a cerut mai putina miscare in sistem: zilele nu
+  // urmeaza degetul, luna se schimba pe loc.
+  const telefon = matchMedia('(max-width: 859px)');
+  const faraMiscare = matchMedia('(prefers-reduced-motion: reduce)');
+  let deget = null; // de unde a pornit, cat a mers si spre ce luna
+  function degetulJos(e) {
+    degetulSus(true); // al doilea deget opreste swipe-ul
+    const saptamana = telefon.matches && !$('planCalendar').classList.contains('desfacut');
+    if (saptamana || e.touches.length !== 1) return;
+    const { clientX: x, clientY: y } = e.touches[0];
+    deget = { x, y, t: e.timeStamp, dx: 0, viteza: 0, tras: 0, pas: 0 };
+  }
+  function degetulMerge(e) {
+    if (!deget) return;
+    const dx = e.touches[0].clientX - deget.x, dy = e.touches[0].clientY - deget.y;
+    if (!deget.pas) { // primii pixeli hotarasc: swipe sau derularea paginii
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+      if (Math.abs(dx) <= Math.abs(dy)) { deget = null; return; }
+      scoateCopiile();
+    }
+    deget.viteza = (dx - deget.dx) / Math.max(e.timeStamp - deget.t, 1); // px pe milisecunda
+    deget.dx = dx;
+    deget.t = e.timeStamp;
+    const pas = dx > 0 ? -1 : 1; // spre dreapta, luna dinainte
+    const alta = pas !== deget.pas;
+    deget.pas = pas;
+    if (faraMiscare.matches) return;
+
+    const grila = $('calGrila');
+    if (alta) {
+      scoateCopiile();
+      if (eLuna(luna + pas)) {
+        const citite = zileCitite(), vecina = document.createElement('div');
+        vecina.className = 'plan-calendar-grila vecina';
+        vecina.inert = true;
+        vecina.append(...zileleLunii(luna + pas, citite, restante(citite)));
+        grila.after(vecina);
+      }
+    }
+    deget.tras = eLuna(luna + pas) ? dx : dx / 4;
+    muta(pas, deget.tras, 'none');
+  }
+  // Zilele si, langa ele, luna vecina, la x pixeli de locul lor
+  function muta(pas, x, tranzitie) {
+    const grila = $('calGrila'), vecina = $('planCalendar').querySelector('.vecina');
+    grila.style.transition = tranzitie;
+    grila.style.translate = x ? `${x}px` : '';
+    if (!vecina) return;
+    vecina.style.transition = tranzitie;
+    vecina.style.translate = `calc(${pas} * (100% + var(--aer)) + ${x}px)`;
+  }
+  function degetulSus(anulat) {
+    if (!deget) return;
+    const { dx, viteza, tras, pas } = deget;
+    deget = null;
+    if (!pas) return;
+    const grila = $('calGrila'), departe = Math.abs(dx);
+    const destul = departe > grila.offsetWidth / 4 || (departe > 30 && viteza * -pas > 0.4);
+    if (!anulat && destul && eLuna(luna + pas)) {
+      muta(pas, 0, '');
+      schimbaLuna(luna + pas, true, tras);
+      return;
+    }
+    $('planCalendar').classList.add('deget'); // ritmul revenirii (CSS)
+    muta(pas, 0, '');
+    Promise.allSettled(grila.getAnimations().map(a => a.finished)).then(() => {
+      if (!deget && !$('planCalendar').querySelector('.pleaca')) scoateCopiile();
+    });
   }
 
   function desfaCalendarul(tot) {
@@ -249,6 +402,7 @@
   function scrieToate(lipsa) {
     if (lipsa.length < 2) sePliaza('planRestul', true);
     sePliaza('planToate', lipsa.length < 2);
+    $('planTot').hidden = lipsa.length <= 5; // cateva se bifeaza usor din casute
     butonToate.setAttribute('aria-expanded', String(toateSeVad()));
     butonToate.querySelector('span').textContent = toateSeVad() ? 'Vezi doar prima' : `Vezi toate (${lipsa.length})`;
   }
@@ -286,6 +440,36 @@
     deseneazaPlanul();
     sePliaza('planRestante', false); // gata pentru data viitoare
   }
+  // „Am citit tot pana azi”: se bifeaza toate casutele, apoi sectiunea se
+  // strange. Pot fi zeci de zile, asa ca notificarea are „Anulează”.
+  async function bifeazaTot() {
+    const lipsa = restante(zileCitite());
+    if (!lipsa.length) return;
+    inPlecare++;
+    document.querySelectorAll('.plan-rand button').forEach(b => b.setAttribute('aria-pressed', 'true'));
+    scrieBifele(lipsa, true);
+    deseneazaPlanul();
+    toast(`<strong>${cate(lipsa.length, 'zile')} bifate</strong> <button type="button">Anulează</button>`)
+      .querySelector('button').addEventListener('click', () => anuleazaTot(lipsa));
+    await pauza(700);
+
+    const gata = !restante(zileCitite()).length; // nu si daca ai anulat deja
+    ['planRestante', 'planRestul', 'planToate'].forEach(id => gata && sePliaza(id, true));
+    await pauza(400);
+
+    inPlecare--;
+    deseneazaPlanul();
+    sePliaza('planRestante', false);
+  }
+  // Inapoi in lista; daca apucase sa se stranga, se desface lin
+  function anuleazaTot(zilele) {
+    $('planNotificare').replaceChildren();
+    scrieBifele(zilele, false);
+    if (!inPlecare) sePliaza('planRestante', true);
+    deseneazaPlanul();
+    asaza($('planRestante'));
+    if (!inPlecare) sePliaza('planRestante', false);
+  }
   // Un element abia pus in pagina isi schimba starea lin doar daca browserul
   // l-a asezat deja; citirea marimii il obliga s-o faca pe loc
   const asaza = element => element.getBoundingClientRect();
@@ -300,12 +484,22 @@
     $('planBara').setAttribute('aria-valuemax', zile.length);
   }
 
+  // Sub bara de progres: in ianuarie, cui i-a ramas cel mult o luna din anul
+  // trecut, planul acelui an; de acolo, inapoi la cel de acum
+  function deseneazaAltAn() {
+    const ramase = !incheiat && dupaAnulNou ? restante(zileCitite(anulTrecut), true).length : 0;
+    $('planAltAn').hidden = !incheiat && (ramase < 1 || ramase > 31);
+    $('planAltAn').href = incheiat ? PAGINA : `${PAGINA}?an=${anulTrecut}`;
+    $('planAltAn').textContent = incheiat ? `Planul din ${anAzi}` : `Mai ai ${cateZile(ramase)} din ${anulTrecut}`;
+  }
+
   function deseneazaPlanul() {
     const citite = zileCitite(), lipsa = restante(citite);
-    deseneazaAzi(citite);
+    deseneazaAzi(citite, lipsa);
     deseneazaCalendarul(citite, lipsa);
     if (!inPlecare) deseneazaRestantele(lipsa);
     deseneazaProgresul(citite);
+    deseneazaAltAn();
   }
 
   // Inainte de INCEPUT: cand pornim si cu ce
@@ -327,28 +521,28 @@
     }
     if (!aInceput) return deseneazaAnuntul();
 
+    if (incheiat) { // „saptamana asta” nu e in el: luna intreaga, si pe telefon
+      desfaCalendarul(true);
+      $('calToata').hidden = true;
+      $('planTot').textContent = 'Am citit tot';
+    }
     deseneazaPlanul();
     $('planContinut').hidden = false;
     laSchimbare(deseneazaPlanul);
     $('planBifa').addEventListener('click', () => { comutaBifa(ziAzi); deseneazaPlanul(); });
+    $('planTot').addEventListener('click', bifeazaTot);
     butonToate.addEventListener('click', () => {
       sePliaza('planRestul', toateSeVad());
       scrieToate(restante(zileCitite()));
     });
     $('calToata').addEventListener('click', () => {
-      // Din alta luna, intai cea de azi: in ea se strange saptamana
-      if (luna !== lunaAzi) {
-        luna = lunaAzi;
-        deseneazaPlanul();
-        asaza($('calGrila'));
-      }
-      desfaCalendarul(!$('planCalendar').classList.contains('desfacut'));
+      // Din alta luna, saptamana asta vine direct in locul ei
+      if (luna !== lunaAzi) schimbaLuna(lunaAzi, false);
+      else desfaCalendarul(!$('planCalendar').classList.contains('desfacut'));
     });
-    [['calInapoi', -1], ['calInainte', 1]].forEach(([id, pas]) => $(id).addEventListener('click', () => {
-      luna += pas;
-      desfaCalendarul(true);
-      deseneazaPlanul();
-    }));
+    [['calInapoi', -1], ['calInainte', 1]].forEach(([id, pas]) => $(id).addEventListener('click', () => schimbaLuna(luna + pas, true)));
+    [['touchstart', degetulJos], ['touchmove', degetulMerge], ['touchend', () => degetulSus()], ['touchcancel', () => degetulSus(true)]]
+      .forEach(([tip, fn]) => $('planCalendar').addEventListener(tip, fn, { passive: true }));
 
     // Textul zilei, cerut de acum: „Citeste” il gaseste deja descarcat
     if (plan[ziAzi] && !zileCitite().has(ziAzi)) {
@@ -359,7 +553,7 @@
   // ═══ Vederea 2: lectura unei zile ═══════════════════════════════════
 
   async function vedereaLectura(lz) {
-    $('lecturaData').textContent = lz === ziAzi ? `Azi, ${eticheta(lz)}` : eticheta(lz, true);
+    $('lecturaData').textContent = lz === ziAzi && !incheiat ? `Azi, ${eticheta(lz)}` : eticheta(lz, true);
     $('lecturaTitlu').textContent = pasaj(lz);
     $('lecturaMinute').textContent = `Cam ${cate(plan[lz].min, 'minute')}`;
     document.title = `${pasaj(lz)} - Plan de citire`;
@@ -425,7 +619,7 @@
   // „Plan” / „Inapoi la plan”: daca de acolo ai venit, te intoarce exact unde
   // erai (browserele fara Navigation API deschid planul ca pe un link)
   document.querySelectorAll('[data-inapoi]').forEach(a => {
-    a.href = PAGINA;
+    a.href = linkPlan;
     a.addEventListener('click', e => {
       if (!window.navigation || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const dinainte = navigation.entries()[navigation.currentEntry.index - 1];
@@ -437,12 +631,15 @@
   });
 
   // ── Pornire ─────────────────────────────────────────────────────────
-  const zi = new URLSearchParams(location.search).get('zi');
+  const zi = cerut.get('zi');
   incarcaPlanul().then(() => {
     if (deProba) progresDeProba();
     if (!cititor) vedereaPlan();
     else if (plan[zi] && zi <= ziAzi) vedereaLectura(zi);
-    else location.replace(PAGINA); // zi care n-a venit inca sau gresita
+    // Lectura din decembrie, ramasa deschisa peste Anul Nou
+    else if (plan[zi] && dupaAnulNou && zi > '12') {
+      location.replace(`${PAGINA}?an=${anulTrecut}&zi=${zi}`);
+    } else location.replace(PAGINA); // zi care n-a venit inca sau gresita
   }).catch(() => {
     B.mesaj(cititor ? B.text : $('planMesaj'),
       'Planul nu s-a putut încărca. Verifică internetul și încearcă din nou.',

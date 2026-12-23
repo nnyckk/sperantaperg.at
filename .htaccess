@@ -1,6 +1,6 @@
 # -------------------------------
 # .htaccess pentru site HTML custom
-# Rewrite URL fără .html + cache fonturi, imagini, CSS, JS
+# Rewrite URL fără .html + cache fonturi, imagini, CSS, JS, pagini
 # Compatibil Hostinger
 # -------------------------------
 
@@ -72,6 +72,14 @@ RewriteRule ^([a-zA-Z0-9_-]+)/?$ $1.html [L]
   # JavaScript
   <FilesMatch "\.(js|JS)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Paginile si datele (Biblia, planul de citire, echipa): browserul intreaba
+  # de fiecare data daca s-au schimbat, altfel ar arata zile intregi varianta
+  # veche dupa un upload. Neschimbate, nu se descarca din nou.
+  # /noutati are regula ei (noutati/.htaccess).
+  <FilesMatch "\.(html|json)$">
+    Header set Cache-Control "no-cache"
   </FilesMatch>
 
   # Service worker-ul aplicatiei: fara cache, ca telefoanele sa ia mereu

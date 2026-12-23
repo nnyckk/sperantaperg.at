@@ -2,7 +2,7 @@
 // Folosit de /biblia (cititorul, assets/js/biblia.js) si de /plan-de-citire
 // (lectura zilei, assets/js/plan-de-citire.js). Se incarca inaintea lor si
 // pune totul in window.Biblia: cartile, textul capitolelor (in #bibliaText)
-// si alegerea versetelor, care se pot insemna (cu sase culori), distribui si
+// si alegerea versetelor, care se pot insemna (cu sapte culori), distribui si
 // copia.
 //
 // Textul e Biblia Cornilescu din api/biblie/{COD}.json (o carte pe fisier,
@@ -45,9 +45,11 @@ window.Biblia = (function () {
   const indexCarte = cod => CARTI.findIndex(c => c[0] === cod);
   const numeCarte = cod => CARTI[indexCarte(cod)][1];
   const nrCapitole = cod => CARTI[indexCarte(cod)][2];
+  // Numele cartii cand dupa el vine un capitol: „Psalmul 23”, nu „Psalmii 23”
+  const numeLaCapitol = cod => (cod === 'PSA' ? 'Psalmul' : numeCarte(cod));
   // Titlul unui capitol: „Ioan 3”, „Psalmul 23”, „Obadia” (carte de un capitol)
   const titluCapitol = (cod, cap) => nrCapitole(cod) === 1 ? numeCarte(cod)
-    : `${cod === 'PSA' ? 'Psalmul' : numeCarte(cod)} ${cap}`;
+    : `${numeLaCapitol(cod)} ${cap}`;
 
   // Legatura spre o pagina a site-ului: pe server adresa curata (/biblia),
   // local (Live Server, fara .htaccess) cu .html, ca sa se poata testa
@@ -170,10 +172,10 @@ window.Biblia = (function () {
   }
 
   // ── Versetele subliniate ────────────────────────────────────────────
-  // Sase culori de marker (nuantele sunt in biblia.css). Raman doar in browser
+  // Sapte culori de marker (nuantele sunt in biblia.css). Raman doar in browser
   // (localStorage „bibliaSublinieri”, vezi /data-consent), pentru ambele
   // pagini: { "JHN.3.16": "galben" }.
-  const CULORI = ['galben', 'portocaliu', 'roz', 'mov', 'albastru', 'verde'];
+  const CULORI = ['galben', 'portocaliu', 'roz', 'mov', 'albastru', 'turcoaz', 'verde'];
   const CHEIE_SUBLINIERI = 'bibliaSublinieri';
   const locul = v => `${v.dataset.cod}.${v.dataset.cap}.${v.dataset.v}`;
   let sublinieri = {};
@@ -225,7 +227,7 @@ window.Biblia = (function () {
       <button class="biblia-actiune" type="button">${svg('<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>')}Distribuie</button>
       <button class="biblia-actiune biblia-actiune-copiaza" type="button" aria-label="Copiază">${svg('<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>')}${svg('<polyline points="20 6 9 17 4 12"/>')}</button>
       <button class="biblia-actiune biblia-actiune-inchide" type="button" aria-label="Renunță la versetele alese">${svg(X)}</button>`;
-    document.body.append(bara);
+    text.closest('.biblia-cititor').append(bara); // se opreste odata cu sectiunea (CSS)
     const [marker, butonDistribuie, butonCopiaza, inchide] = bara.querySelectorAll('.biblia-actiune');
     marker.addEventListener('click', () => arataCulorile(marker.getAttribute('aria-expanded') !== 'true'));
     culori().forEach(b => b.addEventListener('click', () => subliniaza(b.dataset.culoare)));
@@ -248,22 +250,24 @@ window.Biblia = (function () {
     arataCulorile(false); // data viitoare, din nou stranse
   }
 
-  const numere = () => alese.map(v => +v.dataset.v);
   const textAles = () => alese.map(v => v.lastChild.textContent).join(' ');
-  // „Ioan 3:16-18” sau „Ioan 3:16, 18”
-  function referinta() {
-    const { cod, cap } = alese[0].dataset;
+  // Numerele lor, cele la rand impreuna: „16-18, 20”
+  function numere(despartitor) {
     const bucati = [];
-    numere().forEach(n => {
-      const u = bucati[bucati.length - 1];
+    alese.forEach(v => {
+      const n = +v.dataset.v, u = bucati[bucati.length - 1];
       if (u && n === u[1] + 1) u[1] = n; else bucati.push([n, n]);
     });
-    return `${numeCarte(cod)} ${cap}:${bucati.map(([a, b]) => (b > a ? `${a}-${b}` : a)).join(', ')}`;
+    return bucati.map(([de, pana]) => (pana > de ? `${de}-${pana}` : de)).join(despartitor);
+  }
+  // „Ioan 3:16-18, 20” si linkul spre aceleasi versete
+  function referinta() {
+    const { cod, cap } = alese[0].dataset;
+    return `${numeLaCapitol(cod)} ${cap}:${numere(', ')}`;
   }
   function link() {
     const { cod, cap } = alese[0].dataset;
-    const nr = numere(), de = nr[0], pana = nr[nr.length - 1];
-    return `${SITE}?c=${cod}.${cap}&v=${de}${pana > de ? '-' + pana : ''}`;
+    return `${SITE}?c=${cod}.${cap}&v=${numere(',')}`;
   }
 
   text.addEventListener('click', e => {
@@ -287,10 +291,13 @@ window.Biblia = (function () {
 
   // Cand bara ajunge peste versetul ales, pagina urca atat cat el sa ramana la
   // vedere. 100px: aerul dintre ele, randul de culori si cat mai are bara de
-  // urcat (intra cu o animatie).
+  // urcat (intra cu o animatie). Cel mult pana la sfarsitul sectiunii: acolo
+  // bara e sub text si nu mai acopera nimic.
   function lasaLoc(v) {
     const acoperit = v.getBoundingClientRect().bottom - bara.getBoundingClientRect().top + 100;
-    if (acoperit > 0) window.scrollBy({ top: acoperit, behavior: 'smooth' });
+    const panaLaSfarsit = bara.parentNode.getBoundingClientRect().bottom - window.innerHeight;
+    const cat = Math.min(acoperit, panaLaSfarsit);
+    if (cat > 0) window.scrollBy({ top: cat, behavior: 'smooth' });
   }
 
   async function copiaza(buton) {
@@ -339,7 +346,7 @@ window.Biblia = (function () {
   }
 
   return {
-    CARTI, NR_VT, indexCarte, numeCarte, nrCapitole, titluCapitol,
+    CARTI, NR_VT, indexCarte, numeCarte, numeLaCapitol, nrCapitole, titluCapitol,
     pagina, subBara, mesaj, text, carte, arata,
   };
 })();
