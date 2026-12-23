@@ -694,11 +694,19 @@ html:not([data-citire]) .vedere-lectura {
     opacity: 0;
   }
 }
-@media (max-width: 600px) {
-  /* Pagina de dedesubt ramane pe loc */
+/* Cat e deschisa, pagina de dedesubt nu se deruleaza. Pe calculator bara de
+   derulare dispare, dar locul ei ramane (altfel pagina ar sari la dreapta),
+   in culoarea pe care o are pagina sub fundalul intunecat. */
+html:has(.alege[open]:not(.pleaca)) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+@media (min-width: 601px) {
   html:has(.alege[open]:not(.pleaca)) {
-    overflow: hidden;
+    background-color: #848a8d;
   }
+}
+@media (max-width: 600px) {
   /* Se vede un testament odata, ales din butoanele de sus; titlurile sunt
      pentru fereastra de pe calculator */
   .alt-testament,
@@ -834,17 +842,18 @@ html:not([data-citire]) .vedere-lectura {
   border: none;
   border-top: 1px solid rgba(8, 20, 27, 0.08);
   cursor: pointer;
+  transition: background-color 0.25s ease;
 }
 .alege-parte + .alege-carte {
   border-top-color: transparent;
 }
 @media (hover: hover) {
   .alege-carte:hover {
-    background-color: rgba(8, 20, 27, 0.05);
+    background-color: hsla(204, 54%, 48%, 0.07);
   }
 }
 .alege-carte:active {
-  background-color: rgba(8, 20, 27, 0.05);
+  background-color: hsla(204, 54%, 48%, 0.07);
 }
 .alege-carte svg {
   color: var(--accent);
@@ -855,6 +864,7 @@ html:not([data-citire]) .vedere-lectura {
 }
 .alege-carte[aria-expanded="true"] {
   font-weight: 700;
+  color: var(--accent-hover); /* ca „Am citit”, bifat */
 }
 .alege-capitole .biblia-grid {
   padding: 0.25rem 0.5rem 1.25rem;
@@ -918,8 +928,7 @@ html:not([data-citire]) .vedere-lectura {
     display: none;
   }
   .alege-carte[aria-expanded="true"] {
-    color: #fff;
-    background-color: var(--accent);
+    background-color: hsla(204, 54%, 48%, 0.16);
   }
 
   /* Dreapta: numele cartii si capitolele. In pagina stau tot sub cartea lor;
@@ -927,15 +936,17 @@ html:not([data-citire]) .vedere-lectura {
   .alege-capitole {
     position: absolute;
     inset: 0 0 0 40%;
+    z-index: 1;
     display: block;
     padding: 0 1.5rem 1.5rem;
+    background-color: #fff;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
     transition: none;
   }
   .alege-capitole.strans {
-    display: none;
+    z-index: 0;
   }
   .alege-capitole > div {
     overflow: visible;
@@ -956,14 +967,15 @@ html:not([data-citire]) .vedere-lectura {
     min-height: 3.5rem;
   }
 }
+/* Alta carte: capitolele ei apar peste cele vechi, care raman dedesubt pana
+   s-au acoperit de tot. Asa patratele comune nu clipesc, se schimba doar
+   numele si ce e in plus. */
 @media (min-width: 601px) and (prefers-reduced-motion: no-preference) {
   .alege-capitole {
-    animation: capitole-apar 0.2s ease;
+    transition: opacity 0.25s ease;
   }
-}
-@keyframes capitole-apar {
-  from {
-    opacity: 0;
+  .alege-capitole.strans {
+    transition: opacity 0s 0.25s, visibility 0s 0.25s;
   }
 }
 /* Telefonul culcat: aproape tot ecranul */

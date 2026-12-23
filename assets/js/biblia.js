@@ -122,6 +122,7 @@
         `<button type="button" aria-label="${titluCapitol(c, i + 1)}">${i + 1}</button>`).join('');
     }
     randul(c).setAttribute('aria-expanded', String(da));
+    if (da) panou.scrollTop = 0; // pe calculator are derularea lui
     panou.classList.toggle('strans', !da);
   }
   // Se vad capitolele unei singure carti ('' = ale niciuneia)

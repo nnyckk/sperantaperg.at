@@ -16,8 +16,9 @@ window.VerseteTooltip = function (zona, selector = 'strong') {
   const CARTI = {
     'Geneza': 'GEN', 'Exodul': 'EXO', 'Leviticul': 'LEV', 'Numeri': 'NUM',
     'Deuteronomul': 'DEU', 'Iosua': 'JOS', 'Judecătorii': 'JDG', 'Rut': 'RUT',
-    '1 Samuel': '1SA', '2 Samuel': '2SA', '1 Împăraților': '1KI',
-    '2 Împăraților': '2KI', '1 Cronici': '1CH', '2 Cronici': '2CH',
+    '1 Samuel': '1SA', '2 Samuel': '2SA', '1 Împărați': '1KI',
+    '2 Împărați': '2KI', '1 Împăraților': '1KI', '2 Împăraților': '2KI',
+    '1 Cronici': '1CH', '2 Cronici': '2CH',
     'Ezra': 'EZR', 'Neemia': 'NEH', 'Estera': 'EST', 'Iov': 'JOB',
     'Psalmii': 'PSA', 'Psalmul': 'PSA', 'Proverbele': 'PRO',
     'Eclesiastul': 'ECC', 'Cântarea Cântărilor': 'SNG', 'Isaia': 'ISA',
