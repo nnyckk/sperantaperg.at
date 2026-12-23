@@ -541,6 +541,12 @@ section.banner-daruieste {
   .sermon .recent-sermons-controls {
     display: none;
   }
+  /* Dupa swipe, in stanga ramane o bucatica (12px) din cardul dinainte, ca
+     sa se vada ca mai e ceva si acolo; 1em e spatiul dintre carduri. La
+     inceput primul card sta lipit de margine. */
+  .sermon .recent-sermons-track {
+    scroll-padding-left: calc(1em + 12px);
+  }
 }
 .sermon .sermon-card {
   flex: 0 0 auto;
@@ -902,6 +908,9 @@ section.banner-daruieste {
 @media (max-width: 1025px) {
   .index-noutati-track {
     --vizibile: 2;
+    /* Dupa swipe, in stanga ramane o bucatica din cardul dinainte, ca la
+       predici (.recent-sermons-track) */
+    scroll-padding-left: calc(var(--gap) + 12px);
   }
   /* Fara sageti, butonul ramane in stanga, aliniat cu titlul si cardurile */
   .index-noutati-arrows {

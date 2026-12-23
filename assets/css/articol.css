@@ -580,6 +580,102 @@ body {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
+/* ── Devotionale (categoria „devotional” din noutati.json) ──
+   Textul obisnuit e ca la celelalte articole (16px, acelasi spatiu intre
+   randuri, din .articol-text); in plus are accente albastre.
+   Linia de la subtitluri si versetele care se deschid la atingere vin
+   singure; blocurile de mai jos se aleg cu o clasa in textul din JSON (vezi
+   components/README_noutati.txt). */
+.articol-devotional h2 {
+  font-size: 1.5rem; /* 24px; pe telefon 20px (.articol-text h2, mai jos) */
+  margin: 2.2em 0 0.7em;
+  text-wrap: balance;
+}
+.articol-devotional h2::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-bottom: 0.65em;
+  border-radius: 3px;
+  background: var(--first-accent-color);
+}
+
+/* Intrebarea / subtitlul de la inceput: cel mai mare text din articol */
+.articol-devotional .devotional-subtitlu {
+  margin-bottom: 0;
+  font-size: clamp(1.45rem, 4.2vw, 1.75rem); /* 23–28px */
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--dark-text-color);
+  text-wrap: balance;
+}
+
+/* „H1”: fraza de inceput (asa ii zicem; in HTML e un <p>, pentru ca <h1> e
+   titlul articolului, din poza de sus) */
+.articol-devotional .devotional-intro {
+  font-size: 1.25rem; /* 20px, pe orice ecran */
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--dark-text-color);
+}
+
+/* Lista pe randuri: numele (<strong>) | textul | trimiterea (<em>) */
+.articol-devotional .devotional-lista {
+  margin: 1.75em 0 2em;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+.articol-devotional .devotional-lista li {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr auto;
+  gap: 0 1.25rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.95em 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  color: hsl(202, 10%, 22%);
+}
+.articol-devotional .devotional-lista strong {
+  color: var(--dark-text-color);
+}
+.articol-devotional .devotional-lista em {
+  font-size: 0.9375rem;
+  font-style: normal;
+  white-space: nowrap;
+  color: var(--small-text-color-light);
+}
+
+/* Intrebarea-cheie: citat ca la versete (bara si fundal albastru deschis),
+   dar ingrosat si putin mai mare */
+.articol-devotional .devotional-intrebare {
+  margin: 2.5em 0;
+  padding: 1.75em 1.5em;
+  font-style: normal;
+}
+.articol-devotional .devotional-intrebare p {
+  font-size: 1.25rem; /* 20px, ca „H1” */
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--dark-text-color);
+  text-wrap: balance;
+}
+
+@media (max-width: 600px) {
+  /* Pe telefon: numele sus, textul si trimiterea sub el */
+  .articol-devotional .devotional-lista li {
+    display: block;
+    line-height: 1.6;
+  }
+  .articol-devotional .devotional-lista strong {
+    display: block;
+  }
+  .articol-devotional .devotional-intrebare {
+    padding: 1.4em 1.1em;
+  }
+}
+
 /* ── Footer meta ── */
 .articol-footer-meta {
   display: flex;

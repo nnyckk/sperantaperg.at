@@ -3,7 +3,8 @@
         anunturi:     'Anunțuri',
         evenimente:   'Evenimente',
         misiuni:      'Misiuni',
-        departamente: 'Departamente'
+        departamente: 'Departamente',
+        devotional:   'Devoționale'
       };
 
       function formatData(dataStr) {
@@ -360,7 +361,7 @@
 
         document.getElementById('articolContent').innerHTML = `
           ${evenimentHtml(art)}
-          <div class="articol-text fadeIn">
+          <div class="articol-text${art.categorie === 'devotional' ? ' articol-devotional' : ''} fadeIn">
             ${bodyHtml}
           </div>
           ${galerieHtml}
@@ -380,6 +381,13 @@
           </div>
         `;
         initCalendar(art);
+
+        // La devotionale, trimiterile biblice din <em> si <strong> arata
+        // versetul la hover / atingere (versete-tooltip.js). Nu si in
+        // <blockquote>: acolo versetul e deja scris langa trimitere.
+        if (art.categorie === 'devotional' && window.VerseteTooltip) {
+          window.VerseteTooltip(document.querySelector('.articol-text'), 'em:not(blockquote *), strong:not(blockquote *)');
+        }
 
         observeFade();
 

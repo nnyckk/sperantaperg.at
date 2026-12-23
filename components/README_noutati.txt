@@ -35,6 +35,7 @@
   "evenimente"    → badge portocaliu
   "misiuni"       → badge verde
   "departamente"  → badge gri deschis
+  "devotional"    → badge auriu (texte și gânduri biblice)
 
 
 ----------------------------------------------------------------
@@ -128,6 +129,31 @@
            </ul>
 
            <p>Locuri <strong>limitate</strong> — înregistrează-te acum.</p>"
+
+
+----------------------------------------------------------------
+  DEVOȚIONALE ("categorie": "devotional")
+----------------------------------------------------------------
+
+  Textul obișnuit e ca la celelalte articole (16px). În plus: linie albastră
+  deasupra fiecărui <h2>.
+  Trimiterile biblice din <em> sau <strong>, de exemplu
+  <em>(Luca 2:13, 14)</em>, arată singure versetul la atingere. Nu și cele
+  din <blockquote>: acolo versetul e deja scris.
+
+  Blocuri speciale, toate opționale (în JSON, ghilimelele se scriu \"):
+
+    <p class="devotional-subtitlu">Întrebarea sau ideea de la început, mare</p>
+
+    <p class="devotional-intro">„H1”: fraza de început, 20px.</p>
+
+    <ul class="devotional-lista">
+      <li><strong>Nume</strong> ce a făcut <em>(Luca 2:17)</em></li>
+    </ul>
+
+    <blockquote class="devotional-intrebare">
+      <p>Ideea principală, îngroșată, 20px</p>
+    </blockquote>
 
 
 ----------------------------------------------------------------

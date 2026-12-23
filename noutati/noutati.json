@@ -88,7 +88,7 @@
   },
   {
     "id": 5,
-    "featured": true,
+    "featured": false,
     "titlu": "Bucuria are un Nume",
     "categorie": "evenimente",
     "data": "2026-12-12",
@@ -104,5 +104,21 @@
       "start": "2026-12-20T18:00",
       "sfarsit": "2026-12-20T20:00"
     }
+  },
+  {
+    "id": 6,
+    "featured": true,
+    "titlu": "Cerul s-a bucurat. Noi de ce nu?",
+    "categorie": "devotional",
+    "data": "2026-12-19",
+    "autor": "Ion Cuceru",
+    "poza": "/assets/img/noutati/id06/cover01.jpg",
+    "poze": [
+      "/assets/img/noutati/id06/img01.jpg"
+    ],
+    "rezumat": "Când și de ce sărbătorim Nașterea Domnului Isus? Dacă cerul s-a bucurat la nașterea Mântuitorului, noi de ce nu ne-am bucura?",
+    "text": "<p class=\"devotional-subtitlu\">Când și de ce sărbătorim Nașterea Domnului Isus?</p><blockquote><p>„Astăzi, în cetatea lui David, vi S-a născut un Mântuitor, care este Hristos, Domnul.”</p><p><strong>Luca 2:11</strong></p></blockquote><p class=\"devotional-intro\">Nașterea Domnului Isus Christos este o veste de mare bucurie pentru întreaga omenire!</p><p>Rugăciunea mea este ca, în aceste zile de Crăciun și în fiecare zi a anului, Fiul lui Dumnezeu să stea în centrul credinței și al vieții noastre.</p><h2>O întrebare care revine în fiecare decembrie</h2><p>Pe măsură ce se apropie Crăciunul, se aud tot mai des aceleași întrebări: <em>Este Crăciunul o sărbătoare creștină? Ar trebui să sărbătorim Nașterea Domnului Isus?</em></p><p>Este adevărat: Biblia nu ne spune data exactă a nașterii Lui și nici nu ne poruncește să o sărbătorim pe 25 decembrie.</p><p>Dar asta nu ne oprește să ne bucurăm și să-I mulțumim lui Dumnezeu pentru că L-a trimis pe Mântuitorul în lume.</p><h2>O bucurie care a umplut cerul și pământul</h2><p>Când S-a născut Domnul Isus, bucuria nu a rămas ascunsă. Ea s-a revărsat peste toți cei care au fost martori la acest moment:</p><ul class=\"devotional-lista\"><li><strong>Îngerii</strong> au cântat: „Slavă lui Dumnezeu!” <em>(Luca 2:13, 14)</em></li><li><strong>Păstorii</strong> au alergat să-L vadă cu ochii lor <em>(Luca 2:17, 20)</em></li><li><strong>Maria și Iosif</strong> au primit cu încredere planul lui Dumnezeu <em>(Luca 1:38; Matei 1:24)</em></li><li><strong>Simeon și Ana</strong> L-au recunoscut pe Mântuitorul așteptat <em>(Luca 2:25, 38)</em></li><li><strong>Magii</strong> s-au bucurat, I s-au închinat și I-au adus daruri <em>(Matei 2:10, 11)</em></li></ul><h2>Cel mai mare motiv de bucurie</h2><p>Gândește-te puțin: dacă nașterea unui copil aduce atâta bucurie într-o familie, cu cât mai mare este bucuria când în lume vine însuși Fiul lui Dumnezeu!</p><p>Isus a venit să ne aducă <strong>iertare</strong>, <strong>speranță</strong> și <strong>mântuire</strong>.</p><p>Poate nu cunoaștem ziua exactă în care S-a născut Domnul. Dar știm sigur că <strong>S-a născut</strong>! Iar acesta este un adevăr minunat, pentru care Îi putem mulțumi lui Dumnezeu din toată inima.</p><h2>Christos, în centrul sărbătorii</h2><p>Crăciunul este mult mai mult decât mese bogate, cadouri și tradiții. Să nu lăsăm toate acestea să-L împingă pe Christos la margine.</p><p>Să-L păstrăm pe El în centrul sărbătorii și, mai ales, în centrul vieții noastre!</p><blockquote class=\"devotional-intrebare\"><p>Dacă cerul s-a bucurat la nașterea Mântuitorului, noi de ce nu ne-am bucura?</p></blockquote><h2>Slavă lui Dumnezeu!</h2><p>Slavă lui Dumnezeu pentru darul Său nespus de mare: <strong>Isus Christos, Mântuitorul lumii!</strong></p><p>Sărbătoriți-L pe Christos cu bucurie, credință și recunoștință!</p>",
+    "nou": true,
+    "link": "#"
   }
 ]

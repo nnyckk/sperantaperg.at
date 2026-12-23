@@ -14,6 +14,7 @@ $CATEGORII = [
     'evenimente'   => 'Evenimente',
     'misiuni'      => 'Misiuni',
     'departamente' => 'Departamente',
+    'devotional'   => 'Devoționale',
 ];
 
 // Defaults, also used when the id is missing or the article doesn't exist.

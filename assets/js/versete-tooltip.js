@@ -8,12 +8,10 @@
 //
 // Folosire: <script src="assets/js/versete-tooltip.js" defer>, cu
 // data-versete="selector" pe <script> pentru zona in care se cauta
-// (implicit: tot <main>). Stilul e in CSS-ul paginii (.ref-verset,
-// .verset-tooltip).
-(function () {
-  const script = document.currentScript;
-  const ZONA = (script && script.dataset.versete) || 'main';
-
+// (implicit: tot <main>). Pe pagini cu text pus din JS (articol.js):
+// data-manual pe <script>, apoi VerseteTooltip(zona, selector) dupa ce
+// textul e in pagina. Stilul e in layout.css (.ref-verset, .verset-tooltip).
+window.VerseteTooltip = function (zona, selector = 'strong') {
   // Numele cartilor, ca in api/biblie/*.json → codul fisierului
   const CARTI = {
     'Geneza': 'GEN', 'Exodul': 'EXO', 'Leviticul': 'LEV', 'Numeri': 'NUM',
@@ -86,9 +84,8 @@
     el.append(frag);
   }
 
-  const zona = document.querySelector(ZONA);
   if (!zona) return;
-  zona.querySelectorAll('strong').forEach(marcheaza);
+  zona.querySelectorAll(selector).forEach(marcheaza);
   const refuri = zona.querySelectorAll('.ref-verset');
   if (!refuri.length) return;
 
@@ -110,6 +107,11 @@
   tip.id = 'versetTooltip';
   tip.setAttribute('role', 'tooltip');
   tip.hidden = true;
+  // Textul sta intr-un element al lui, care se deruleaza la pasajele lungi;
+  // casuta din jur nu taie nimic, ca sa poata iesi sageata din ea
+  const cutie = document.createElement('div');
+  cutie.className = 'verset-tooltip-continut';
+  tip.appendChild(cutie);
   document.body.appendChild(tip);
 
   let activ = null;      // trimiterea pentru care e deschisa casuta
@@ -124,11 +126,11 @@
       for (let v = a; v <= z; v++) if (cap[v - 1]) versete.push([v, cap[v - 1]]);
     });
     const ok = versete.some(Boolean);
-    tip.textContent = '';
+    cutie.textContent = '';
     const titlu = document.createElement('p');
     titlu.className = 'verset-tooltip-titlu';
     titlu.textContent = ref.dataset.titlu;
-    tip.append(titlu);
+    cutie.append(titlu);
     const p = document.createElement('p');
     p.className = 'verset-tooltip-text';
     if (!ok) p.textContent = 'Versetul nu a fost găsit.';
@@ -142,32 +144,46 @@
       }
       p.append(v[1] + ' ');
     });
-    tip.append(p);
+    cutie.append(p);
+    cutie.scrollTop = 0;
   }
 
   function mesaj(ref, text) {
-    tip.innerHTML = '';
+    cutie.textContent = '';
     const titlu = document.createElement('p');
     titlu.className = 'verset-tooltip-titlu';
     titlu.textContent = ref.dataset.titlu;
     const p = document.createElement('p');
     p.className = 'verset-tooltip-text verset-tooltip-stare';
     p.textContent = text;
-    tip.append(titlu, p);
+    cutie.append(titlu, p);
   }
 
   // Deasupra trimiterii daca are loc, altfel dedesubt; pe orizontala
-  // centrata pe ea, dar mereu in ecran
+  // centrata pe ea, dar mereu in ecran. Sageata casutei arata spre mijlocul
+  // trimiterii (--sageata), chiar daca marginea ecranului a impins casuta.
   function aseaza() {
     if (!activ) return;
-    const r = activ.getBoundingClientRect();
-    const margine = 12;
+    // O trimitere rupta pe doua randuri are doua dreptunghiuri: sageata
+    // arata spre cel de langa casuta
+    const randuri = activ.getClientRects();
+    if (!randuri.length) return;
+    const prim = randuri[0];
+    const ultim = randuri[randuri.length - 1];
+    const margine = 12;  // pana la marginea ecranului
+    const distanta = 12; // pana la trimitere; aici intra sageata
     const lat = tip.offsetWidth;
     const inalt = tip.offsetHeight;
-    let stanga = r.left + r.width / 2 - lat / 2;
+    const sus = prim.top - inalt - distanta >= margine;
+    const r = sus ? prim : ultim;
+    const mijloc = r.left + r.width / 2;
+    let stanga = mijloc - lat / 2;
     stanga = Math.max(margine, Math.min(stanga, document.documentElement.clientWidth - lat - margine));
-    const sus = r.top - inalt - 10 >= margine;
-    const top = sus ? r.top - inalt - 10 : r.bottom + 10;
+    const top = sus ? r.top - inalt - distanta : r.bottom + distanta;
+    // Nu mai aproape de 18px de capete, unde sunt colturile rotunjite
+    const sageata = Math.max(18, Math.min(mijloc - stanga, lat - 18));
+    tip.style.setProperty('--sageata', sageata + 'px');
+    tip.classList.toggle('verset-tooltip-dedesubt', !sus);
     tip.style.left = stanga + window.scrollX + 'px';
     tip.style.top = top + window.scrollY + 'px';
   }
@@ -225,4 +241,10 @@
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tip.hidden) inchide(); });
   window.addEventListener('resize', inchide);
+};
+
+(function () {
+  const date = document.currentScript ? document.currentScript.dataset : {};
+  if ('manual' in date) return;
+  window.VerseteTooltip(document.querySelector(date.versete || 'main'));
 })();

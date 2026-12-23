@@ -8,7 +8,8 @@
   const NR_NOUTATI = 6;
   const CATEGORII_LABEL = {
     anunturi: 'Anunțuri', evenimente: 'Evenimente',
-    misiuni: 'Misiuni', departamente: 'Departamente'
+    misiuni: 'Misiuni', departamente: 'Departamente',
+    devotional: 'Devoționale'
   };
 
   const track = document.getElementById('indexNoutatiTrack');

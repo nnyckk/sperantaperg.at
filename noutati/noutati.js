@@ -3,7 +3,8 @@
         anunturi:     'Anunțuri',
         evenimente:   'Evenimente',
         misiuni:      'Misiuni',
-        departamente: 'Departamente'
+        departamente: 'Departamente',
+        devotional:   'Devoționale'
       };
 
       function formatData(dataStr) {

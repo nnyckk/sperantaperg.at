@@ -111,6 +111,7 @@ html {
   --second-accent-color: hsl(23, 79%, 57%);
   --third-accent-color: hsl(130, 52%, 58%);
   --fourth-accent-color: hsl(270, 50%, 65%);
+  --fifth-accent-color: hsl(43, 80%, 58%);
 
   /* Hover Colors */
   --first-accent-color-hover: hsl(204, 54%, 28%);
@@ -570,6 +571,122 @@ html.no-scroll .nav-mobile-bar {
 .badge-evenimente   { background: var(--third-accent-color);      color: var(--background-color-dark); }
 .badge-misiuni      { background: var(--fourth-accent-color);     color: #fff; }
 .badge-departamente { background: var(--second-accent-color);     color: #fff; }
+.badge-devotional   { background: var(--fifth-accent-color);      color: var(--background-color-dark); }
+
+/* --- Trimiteri biblice cu versetul la hover / atingere ---
+   Le face assets/js/versete-tooltip.js, pe /ce-credem si la devotionale. */
+.ref-verset {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  border-radius: 0.2rem;
+  transition: color 0.15s;
+}
+.ref-verset[aria-describedby] {
+  color: var(--first-accent-color);
+}
+@media (hover: hover) {
+  .ref-verset:hover {
+    color: var(--first-accent-color);
+  }
+}
+.ref-verset:active {
+  color: var(--first-accent-color);
+}
+.ref-verset:focus-visible {
+  outline: 2px solid var(--first-accent-color);
+  outline-offset: 2px;
+}
+.verset-tooltip {
+  position: absolute;
+  z-index: 150;
+  width: max-content;
+  max-width: min(26rem, calc(100vw - 24px));
+  color: #fff;
+  background: hsl(204, 35%, 11%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.75rem 2rem rgba(8, 20, 27, 0.35);
+  animation: verset-tooltip 0.15s ease-out;
+}
+.verset-tooltip[hidden] {
+  display: none;
+}
+/* Sageata spre trimitere: un patrat rotit, pe jumatate iesit din casuta, in
+   dreptul trimiterii (--sageata, pus din JS). z-index: -1 il tine sub text. */
+.verset-tooltip::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: calc(var(--sageata, 50%) - 1px);
+  bottom: -0.4rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: inherit;
+  border: solid rgba(255, 255, 255, 0.1);
+  border-width: 0 1px 1px 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+/* Casuta sub trimitere (cand nu are loc deasupra): sageata e sus */
+.verset-tooltip-dedesubt::after {
+  top: -0.4rem;
+  bottom: auto;
+  border-width: 1px 0 0 1px;
+}
+.verset-tooltip-continut {
+  max-height: min(22rem, 60vh);
+  overflow-y: auto;
+  padding: 0.9rem 1rem;
+}
+/* Bara de derulare a pasajelor lungi: subtire, discreta, pe fundalul inchis.
+   scrollbar-* pentru Chrome/Edge/Firefox; ::-webkit-* pentru Safari */
+.verset-tooltip-continut {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+.verset-tooltip-continut::-webkit-scrollbar {
+  width: 0.4rem;
+}
+.verset-tooltip-continut::-webkit-scrollbar-track {
+  margin: 0.5rem 0;
+  background: transparent;
+}
+.verset-tooltip-continut::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 0.4rem;
+}
+.verset-tooltip-continut::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+@keyframes verset-tooltip {
+  from { opacity: 0; transform: translateY(0.25rem); }
+}
+.verset-tooltip p {
+  margin: 0;
+}
+.verset-tooltip-titlu {
+  margin-bottom: 0.4rem !important;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.65);
+}
+.verset-tooltip-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.verset-tooltip-text sup {
+  margin-right: 0.2em;
+  font-size: 0.65em;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.55);
+}
+.verset-tooltip-stare {
+  color: rgba(255, 255, 255, 0.65);
+}
+@media (prefers-reduced-motion: reduce) {
+  .verset-tooltip { animation: none; }
+}
 
 /* --- Card de persoana: pagina de echipa si liderii de pe /kids, /hopeyouth ---
    <div class="card-persoana">
@@ -726,8 +843,8 @@ html.no-scroll .nav-mobile-bar {
 /* --- Anunt aplicatie: „Speranta Perg pe telefon” ---
    Creat de pwa.js (nu e in HTML), doar pe telefon/tableta. Card alb fix
    jos pe ecran, cu iconita aplicatiei, text si buton „Instaleaza” in
-   culoarea temei (sau, pe iPhone, 3 pasi numerotati). Intra de
-   jos cand primeste clasa .vizibil. */
+   culoarea temei (pe iPhone butonul duce la /instaleaza). Intra de jos
+   cand primeste clasa .vizibil. */
 .pwa-anunt {
   position: fixed;
   left: 0.75rem;
@@ -763,78 +880,9 @@ html.no-scroll .nav-mobile-bar {
   transform: translateY(0);
 }
 /* iPhone: deasupra barii de jos a Safari (adresa + butoane), care
-   acopera partea de jos a paginii; sus iconita + titlu, dedesubt pasii */
+   acopera partea de jos a paginii */
 .pwa-anunt-ios {
   bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
-  display: block;
-  padding: 1.1rem 1.1rem 1.2rem;
-}
-.pwa-anunt-cap {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  padding-right: 2rem;
-}
-.pwa-anunt-cap .pwa-anunt-icon {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 0.7rem;
-}
-.pwa-anunt-cap strong {
-  display: block;
-  font-size: var(--fs-body);
-  font-weight: 700;
-}
-.pwa-anunt-pasi {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  margin: 1rem 0 0;
-  padding: 1rem 0 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.09);
-}
-.pwa-anunt-pasi li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.7rem;
-  font-size: var(--fs-small);
-  line-height: 1.45;
-  color: var(--small-text-color-light);
-}
-.pwa-anunt-pasi b {
-  font-weight: 600;
-  color: var(--dark-text-color);
-}
-/* Numarul pasului: patrat cu colturi rotunjite, in culoarea temei */
-.pwa-pas-nr {
-  width: 1.5rem;
-  height: 1.5rem;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0.35rem;
-  background-color: var(--accent);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-/* Iconita din Safari, in text, intr-o mica pastila */
-.pwa-anunt-ico {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5em;
-  height: 1.35em;
-  margin: 0 0.1em;
-  vertical-align: -0.35em;
-  border-radius: 0.3rem;
-  background-color: rgba(0, 0, 0, 0.06);
-  color: var(--accent);
-}
-.pwa-anunt-ico svg {
-  width: 0.95em;
-  height: 0.95em;
 }
 .pwa-anunt-icon {
   width: 3.5rem;

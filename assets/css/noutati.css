@@ -99,6 +99,12 @@
   color: #fff;
   box-shadow: 0 3px 10px rgba(225, 138, 49, 0.3);
 }
+.filter-btn[data-filter="devotional"].active {
+  background: var(--fifth-accent-color);
+  border-color: var(--fifth-accent-color);
+  color: var(--background-color-dark);
+  box-shadow: 0 3px 10px rgba(234, 187, 62, 0.3);
+}
 
 /* Search input */
 .noutati-search {
