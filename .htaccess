@@ -35,6 +35,10 @@ RewriteRule ^verset/([0-9]{4}-[0-9]{2}-[0-9]{2})/?$ versetul-zilei.php?zi=$1 [L]
 RewriteRule ^versetul-zilei/?$ versetul-zilei.php [L,QSA]
 RewriteRule ^versetul-zilei/([0-9]{4}-[0-9]{2}-[0-9]{2})(-portret)?\.jpg$ api/versetul-imagine.php?zi=$1&format=$2 [L]
 
+# Lectura zilei din planul de citire: linkul trimis cu „Distribuie”
+# (/lectura/2027-02-06) trece prin lectura.php pentru previzualizare
+RewriteRule ^lectura/([0-9]{4}-[0-9]{2}-[0-9]{2})/?$ lectura.php?zi=$1 [L]
+
 # Sitemap-ul se face din sitemap.php: paginile fixe + articolele din
 # noutati.json, deci o stire noua apare singura, fara sa editezi nimic.
 RewriteRule ^sitemap\.xml$ sitemap.php [L]

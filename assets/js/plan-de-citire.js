@@ -18,36 +18,16 @@
 // Progresul sta doar in browser (localStorage „planCitire”, vezi
 // /data-consent), pe ani: { "2027": { "citite": ["01-01", "01-02"] } }.
 (function () {
-  const INCEPUT = '2027-01-01';
-  const TZ = 'Europe/Vienna';
-  const CHEIE = 'planCitire';
+  // Din biblia-plan.js; deProba e ziua de proba, doar local
+  const { INCEPUT, CHEIE, ziuaAcum, deProba, lecturi, bifele } = window.BibliaPlan;
   const B = window.Biblia;
   const $ = id => document.getElementById(id);
   const PAGINA = B.pagina('plan-de-citire');
   const cititor = document.documentElement.hasAttribute('data-citire'); // vederea 2
 
   // ── Zilele ──────────────────────────────────────────────────────────
-  // Ziua de azi in Austria, ca la versetul zilei: „2027-01-06”
-  const ziuaAcum = () => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date());
-
-  // Proba, doar local (Live Server), ca planul sa se poata incerca inainte sa
-  // inceapa: pana la INCEPUT pagina arata ca pe 6 februarie, cu un progres de
-  // exemplu (tot ce a fost inainte e citit, in afara de patru zile).
-  // ?azi=2027-03-10 o arata la fel in alta zi, cat e deschisa fila; ?azi= o
-  // ia de la capat.
-  function ziDeProba() {
-    if (!/^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+)$/.test(location.hostname)) return null;
-    const adresa = new URL(location.href);
-    if (adresa.searchParams.has('azi')) {
-      sessionStorage.setItem('planAzi', adresa.searchParams.get('azi'));
-      localStorage.removeItem('planProba');
-      adresa.searchParams.delete('azi');
-      history.replaceState(null, '', adresa);
-    }
-    const zi = sessionStorage.getItem('planAzi');
-    if (/^\d{4}-\d{2}-\d{2}$/.test(zi)) return zi;
-    return ziuaAcum() < INCEPUT ? '2027-02-06' : null;
-  }
+  // Progresul de exemplu pentru ziua de proba (tot ce a fost inainte e citit,
+  // in afara de patru zile).
   // Se pune o singura data, ca bifele facute la incercare sa ramana. Anului
   // de dinainte (?azi=2028-01-03) ii lipsesc ultimele trei zile.
   function progresDeProba() {
@@ -60,7 +40,6 @@
     localStorage.setItem('planProba', deProba);
   }
 
-  const deProba = ziDeProba();
   const azi = deProba || ziuaAcum();
   const aInceput = azi >= INCEPUT;
   const anAzi = (aInceput ? azi : INCEPUT).slice(0, 4);
@@ -92,23 +71,14 @@
   const cate = (n, ce) => `${n} ${n % 100 >= 20 || n % 100 === 0 ? 'de ' : ''}${ce}`;
   const cateZile = n => (n === 1 ? '1 zi' : cate(n, 'zile'));
 
-  // „Geneza 1–3”, „Psalmul 119”, „Tit 1–3, Filimon”
-  const pasaj = lz => plan[lz].c.map(([cod, de, pana]) =>
-    (pana === de ? B.titluCapitol(cod, de) : `${B.numeCarte(cod)} ${de}–${pana}`)).join(', ');
+  const pasaj = lz => window.BibliaPlan.pasaj(plan[lz].c);
 
   // ── Planul ──────────────────────────────────────────────────────────
   const plan = {}; // „LL-ZZ” -> { min, c }
   let zile = [];   // zilele cu lectura, in ordine
 
   async function incarcaPlanul() {
-    const r = await fetch('/api/biblie/plan-un-an.json');
-    if (!r.ok) throw new Error(r.status);
-    const d = dataDin('01-01');
-    (await r.json()).forEach(lectura => {
-      if (iso(d).endsWith('-02-29')) urmatoareaZi(d); // zi de recuperare
-      plan[iso(d).slice(5)] = lectura;
-      urmatoareaZi(d);
-    });
+    Object.assign(plan, await lecturi(an));
     zile = Object.keys(plan);
   }
 
@@ -116,7 +86,7 @@
   let inMemorie = null; // daca browserul nu ne lasa sa scriem, tine cat e deschisa pagina
   function toataStarea() {
     if (inMemorie) return inMemorie;
-    try { return JSON.parse(localStorage.getItem(CHEIE)) || {}; } catch (e) { return {}; }
+    return bifele();
   }
   function zileCitite(anul = an) {
     const s = toataStarea()[anul];
@@ -191,6 +161,11 @@
     $('planCiteste').classList.toggle('btn-transparent', citit);
     $('planBifa').setAttribute('aria-pressed', String(citit));
   }
+
+  // Lectura de azi, trimisa altora (de ex. in grupul bisericii). Linkul cu ziua
+  // deschide direct textul, iar previzualizarea lui o face lectura.php.
+  const distribuieAzi = () => B.trimite(pasaj(ziAzi),
+    `*Plan de citire a Bibliei ${an}*\n${eticheta(ziAzi)}: ${pasaj(ziAzi)}\n\nhttps://sperantaperg.at/lectura/${azi}`);
 
   // Calendarul: pe telefon doar saptamana asta, cu „Vezi toata luna”; pe
   // calculator mereu luna intreaga. Grila are de fiecare data toata luna, iar
@@ -531,6 +506,7 @@
     $('planContinut').hidden = false;
     laSchimbare(deseneazaPlanul);
     $('planBifa').addEventListener('click', () => { comutaBifa(ziAzi); deseneazaPlanul(); });
+    $('planDistribuie').addEventListener('click', distribuieAzi);
     $('planTot').addEventListener('click', bifeazaTot);
     butonToate.addEventListener('click', () => {
       sePliaza('planRestul', toateSeVad());

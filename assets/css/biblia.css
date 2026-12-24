@@ -808,6 +808,7 @@ html:is([data-fundal="maro"], [data-fundal="inchis"]) .biblia-text:empty::before
   text-indent: calc(-1 * var(--margine));
   font-size: calc(1.125rem * var(--marime, 1)); /* --marime: din „Aa” */
   line-height: 1.7;
+  overflow-wrap: break-word; /* un cuvant mai lat decat ecranul (scris mare) */
   border-radius: 0.4rem;
   cursor: pointer;
   /* Colturile revin abia dupa ce s-a sters fundalul (vezi mai jos) */

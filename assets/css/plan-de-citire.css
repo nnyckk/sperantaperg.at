@@ -153,6 +153,35 @@
   align-items: center;
   justify-content: center;
 }
+/* „Am citit” si, lipit de el, „Distribuie”: doar iconita, intr-un patrat cu
+   contur sters */
+.plan-azi-rand {
+  display: flex;
+  gap: 0.75rem;
+}
+#planDistribuie {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  color: var(--accent);
+  background: none;
+  border: 2px solid hsla(var(--accent-cifre), 0.3);
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+@media (hover: hover) {
+  #planDistribuie:hover {
+    color: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+}
+#planDistribuie:active {
+  color: var(--accent-hover);
+  background-color: hsla(var(--accent-cifre), 0.16);
+}
 /* Pe telefon butoanele ocupa tot randul */
 @media (max-width: 600px) {
   .plan-card {
@@ -163,6 +192,9 @@
   }
   .plan-azi-butoane .btn {
     min-height: 3.25rem;
+  }
+  .plan-azi-rand .btn {
+    flex: 1;
   }
 }
 #planAnunt {

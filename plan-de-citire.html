@@ -36,8 +36,8 @@
       }
     </script>
     <link rel="stylesheet" href="assets/css/layout.css?v=10" />
-    <link rel="stylesheet" href="assets/css/biblia.css?v=02" />
-    <link rel="stylesheet" href="assets/css/plan-de-citire.css?v=02" />
+    <link rel="stylesheet" href="assets/css/biblia.css?v=03" />
+    <link rel="stylesheet" href="assets/css/plan-de-citire.css?v=03" />
     <link rel="stylesheet" href="assets/css/nav_footer.css?v=06" />
     <link rel="stylesheet" href="assets/css/cookie.css?v=03" />
     <!-- Favicons -->
@@ -195,11 +195,16 @@
             <p class="plan-azi-ziua" id="planZiua"></p>
             <div class="plan-azi-butoane" id="planButoane">
               <a class="btn" id="planCiteste" href="/plan-de-citire">Citește</a>
-              <button class="btn btn-transparent plan-bifa" id="planBifa" type="button" aria-pressed="false">
-                <svg class="bifa-goala" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
-                <svg class="bifa-pusa" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                Am citit
-              </button>
+              <div class="plan-azi-rand">
+                <button class="btn btn-transparent plan-bifa" id="planBifa" type="button" aria-pressed="false">
+                  <svg class="bifa-goala" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+                  <svg class="bifa-pusa" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  Am citit
+                </button>
+                <button id="planDistribuie" type="button" aria-label="Distribuie lectura de azi" data-ajutor="Distribuie">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -450,8 +455,9 @@
       </div>
     </div>
 
-    <script src="assets/js/biblia-comun.js?v=02" defer></script>
-    <script src="assets/js/plan-de-citire.js?v=01" defer></script>
+    <script src="assets/js/biblia-plan.js?v=01" defer></script>
+    <script src="assets/js/biblia-comun.js?v=04" defer></script>
+    <script src="assets/js/plan-de-citire.js?v=03" defer></script>
     <script src="assets/js/iconite.js?v=01" defer></script>
     <script src="assets/js/navigation.js?v=03" defer></script>
     <script src="assets/js/effects.js?v=01" defer></script>

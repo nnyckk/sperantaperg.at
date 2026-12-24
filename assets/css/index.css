@@ -940,6 +940,70 @@ section.banner-daruieste {
 }
 
 /* ==========================================
+    Lectura de azi din planul de citire (assets/js/lectura-azi.js)
+   ========================================== */
+/* Un card (.card-transparent, layout.css) sub „Versetul zilei”, pe acelasi
+   fundal: intre ele ramane doar spatiul de sub verset */
+.versetul-zilei:not([hidden]) + .lectura-azi.big-container {
+  padding-top: 0;
+}
+.lectura-azi-card {
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+.lectura-azi-card:active {
+  background: rgba(255, 255, 255, 0.09);
+}
+/* Eticheta, ca „Versetul zilei” */
+.lectura-azi-eticheta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.lectura-azi-card .lectura-azi-pasaj {
+  margin: 0.4rem 0 0.3rem;
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--white-text-color);
+  text-wrap: balance;
+}
+/* Tot cardul e legatura; butonul doar arata ce face */
+.lectura-azi-card .btn {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.lectura-azi-card svg {
+  display: none;
+}
+/* Ziua bifata: bifa si „Citit”, linistit */
+.lectura-azi-card.citit svg {
+  display: block;
+}
+.lectura-azi-card.citit .btn {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+@media (max-width: 600px) {
+  .lectura-azi-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.125rem;
+    padding: 1.25rem;
+  }
+}
+
+/* ==========================================
     Versetul zilei (assets/js/versetul-zilei.js)
    ========================================== */
 /* Acelasi spatiu ca toate sectiunile (--spatiu, sus in fisier) si in

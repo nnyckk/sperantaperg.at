@@ -4,56 +4,18 @@
 // pune totul in window.Biblia: cartile, textul capitolelor (in #bibliaText),
 // ferestrele, setarile de citit („Aa”) si alegerea versetelor, care se pot
 // insemna (cu sapte culori), distribui si copia.
+// Are nevoie de biblia-plan.js, incarcat inainte.
 //
 // Textul e Biblia Cornilescu din api/biblie/{COD}.json (o carte pe fisier,
 // coduri USFM: GEN, PSA, JHN ...), aceeasi ca la versetul zilei. O carte se
 // descarca doar cand e nevoie de ea si ramane in memorie.
 window.Biblia = (function () {
-  // [cod, nume, numar de capitole], in ordinea din Biblie; primele 39 sunt
-  // Vechiul Testament. Scrise aici ca lista sa apara fara sa descarcam
-  // toate cartile.
-  const CARTI = [
-    ['GEN', 'Geneza', 50], ['EXO', 'Exodul', 40], ['LEV', 'Leviticul', 27],
-    ['NUM', 'Numeri', 36], ['DEU', 'Deuteronomul', 34], ['JOS', 'Iosua', 24],
-    ['JDG', 'Judecătorii', 21], ['RUT', 'Rut', 4], ['1SA', '1 Samuel', 31],
-    ['2SA', '2 Samuel', 24], ['1KI', '1 Împărați', 22],
-    ['2KI', '2 Împărați', 25], ['1CH', '1 Cronici', 29],
-    ['2CH', '2 Cronici', 36], ['EZR', 'Ezra', 10], ['NEH', 'Neemia', 13],
-    ['EST', 'Estera', 10], ['JOB', 'Iov', 42], ['PSA', 'Psalmii', 150],
-    ['PRO', 'Proverbele', 31], ['ECC', 'Eclesiastul', 12],
-    ['SNG', 'Cântarea Cântărilor', 8], ['ISA', 'Isaia', 66],
-    ['JER', 'Ieremia', 52], ['LAM', 'Plângerile', 5], ['EZK', 'Ezechiel', 48],
-    ['DAN', 'Daniel', 12], ['HOS', 'Osea', 14], ['JOL', 'Ioel', 3],
-    ['AMO', 'Amos', 9], ['OBA', 'Obadia', 1], ['JON', 'Iona', 4],
-    ['MIC', 'Mica', 7], ['NAM', 'Naum', 3], ['HAB', 'Habacuc', 3],
-    ['ZEP', 'Țefania', 3], ['HAG', 'Hagai', 2], ['ZEC', 'Zaharia', 14],
-    ['MAL', 'Maleahi', 4], ['MAT', 'Matei', 28], ['MRK', 'Marcu', 16],
-    ['LUK', 'Luca', 24], ['JHN', 'Ioan', 21],
-    ['ACT', 'Faptele Apostolilor', 28], ['ROM', 'Romani', 16],
-    ['1CO', '1 Corinteni', 16], ['2CO', '2 Corinteni', 13],
-    ['GAL', 'Galateni', 6], ['EPH', 'Efeseni', 6], ['PHP', 'Filipeni', 4],
-    ['COL', 'Coloseni', 4], ['1TH', '1 Tesaloniceni', 5],
-    ['2TH', '2 Tesaloniceni', 3], ['1TI', '1 Timotei', 6],
-    ['2TI', '2 Timotei', 4], ['TIT', 'Tit', 3], ['PHM', 'Filimon', 1],
-    ['HEB', 'Evrei', 13], ['JAS', 'Iacov', 5], ['1PE', '1 Petru', 5],
-    ['2PE', '2 Petru', 3], ['1JN', '1 Ioan', 5], ['2JN', '2 Ioan', 1],
-    ['3JN', '3 Ioan', 1], ['JUD', 'Iuda', 1], ['REV', 'Apocalipsa', 22]
-  ];
+  // Cartile: lista e in biblia-plan.js; primele 39 sunt Vechiul Testament
+  const {
+    CARTI, indexCarte, numeCarte, nrCapitole, numeLaCapitol, titluCapitol, pagina,
+  } = window.BibliaPlan;
   const NR_VT = 39;
   const SITE = 'https://sperantaperg.at/biblia'; // linkul trimis cu versetele
-
-  const indexCarte = cod => CARTI.findIndex(c => c[0] === cod);
-  const numeCarte = cod => CARTI[indexCarte(cod)][1];
-  const nrCapitole = cod => CARTI[indexCarte(cod)][2];
-  // Numele cartii cand dupa el vine un capitol: „Psalmul 23”, nu „Psalmii 23”
-  const numeLaCapitol = cod => (cod === 'PSA' ? 'Psalmul' : numeCarte(cod));
-  // Titlul unui capitol: „Ioan 3”, „Psalmul 23”, „Obadia” (carte de un capitol)
-  const titluCapitol = (cod, cap) => nrCapitole(cod) === 1 ? numeCarte(cod)
-    : `${numeLaCapitol(cod)} ${cap}`;
-
-  // Legatura spre o pagina a site-ului: pe server adresa curata (/biblia),
-  // local (Live Server, fara .htaccess) cu .html, ca sa se poata testa
-  const pagina = nume => `/${nume}${location.pathname.endsWith('.html') ? '.html' : ''}`;
 
   // Marginea de jos a barei subtiri de sus: de la ea in jos se vede textul
   const baraDeSus = document.querySelector('.biblia-bara');
@@ -507,17 +469,22 @@ window.Biblia = (function () {
   async function distribuie() {
     if (!alese.length) return;
     const mesajul = `_„${textAles()}”_\n— *${referinta()}*\n\n${link()}`;
-    if (navigator.share) {
-      // Trimis: bara pleaca. Anulat: versetele raman alese.
-      try { await navigator.share({ title: referinta(), text: mesajul }); } catch (e) { return; }
-    } else {
+    // Trimis: bara pleaca. Anulat: versetele raman alese.
+    if (await trimite(referinta(), mesajul)) anuleazaSelectia();
+  }
+
+  // Meniul de distribuire al telefonului sau, unde nu exista, WhatsApp.
+  // Intoarce false daca a fost anulat.
+  async function trimite(titlu, mesajul) {
+    if (!navigator.share) {
       window.open('https://wa.me/?text=' + encodeURIComponent(mesajul), '_blank', 'noopener');
+      return true;
     }
-    anuleazaSelectia();
+    try { await navigator.share({ title: titlu, text: mesajul }); return true; } catch (e) { return false; }
   }
 
   return {
     CARTI, NR_VT, indexCarte, numeCarte, numeLaCapitol, nrCapitole, titluCapitol,
-    pagina, subBara, mesaj, text, carte, arata, calculator, faFereastra,
+    pagina, subBara, mesaj, text, carte, arata, calculator, faFereastra, trimite,
   };
 })();
