@@ -20,11 +20,11 @@
 }
 .plan-bifa[aria-pressed="true"] {
   color: var(--accent-hover);
-  background-color: hsla(204, 54%, 48%, 0.16);
+  background-color: hsla(var(--accent-cifre), 0.16);
   border-color: transparent;
 }
 .plan-bifa[aria-pressed="true"]:active {
-  background-color: hsla(204, 54%, 48%, 0.3);
+  background-color: hsla(var(--accent-cifre), 0.3);
 }
 /* Bifa se deseneaza, ca trasa cu pixul (si in notificare) */
 @media (prefers-reduced-motion: no-preference) {
@@ -664,12 +664,16 @@ a.plan-zi:active {
   color: var(--small-text-color-dark);
 }
 
-/* Bara de sus: „‹ Plan” si capitolul la care esti */
+/* Bara de sus: „‹ Plan”, capitolul la care esti si butoanele din dreapta (biblia.css) */
+.vedere-lectura .bara-dreapta {
+  margin-left: 0.25rem;
+}
 .lectura-inapoi {
   flex-shrink: 0;
   margin-left: -0.75rem; /* sageata in linie cu textul */
 }
 .lectura-unde {
+  margin-left: auto; /* langa butoane */
   overflow: hidden;
   font-size: var(--fs-small);
   font-weight: 700;

@@ -1,9 +1,9 @@
 // ── Biblia: textul, pentru ambele pagini ─────────────────────────────────
 // Folosit de /biblia (cititorul, assets/js/biblia.js) si de /plan-de-citire
 // (lectura zilei, assets/js/plan-de-citire.js). Se incarca inaintea lor si
-// pune totul in window.Biblia: cartile, textul capitolelor (in #bibliaText)
-// si alegerea versetelor, care se pot insemna (cu sapte culori), distribui si
-// copia.
+// pune totul in window.Biblia: cartile, textul capitolelor (in #bibliaText),
+// ferestrele, setarile de citit („Aa”) si alegerea versetelor, care se pot
+// insemna (cu sapte culori), distribui si copia.
 //
 // Textul e Biblia Cornilescu din api/biblie/{COD}.json (o carte pe fisier,
 // coduri USFM: GEN, PSA, JHN ...), aceeasi ca la versetul zilei. O carte se
@@ -59,6 +59,19 @@ window.Biblia = (function () {
   const baraDeSus = document.querySelector('.biblia-bara');
   const subBara = () => baraDeSus.getBoundingClientRect().bottom;
 
+  // Sageata din ea: inapoi la inceputul paginii. Merge doar cand bara s-a
+  // oprit sus, adica inceputul sectiunii a trecut de ea.
+  const spreInceput = document.getElementById('susButon');
+  const verificaInceputul = () => {
+    spreInceput.disabled = baraDeSus.parentNode.getBoundingClientRect().top >= baraDeSus.getBoundingClientRect().top;
+  };
+  window.addEventListener('scroll', verificaInceputul, { passive: true });
+  verificaInceputul();
+  spreInceput.addEventListener('click', () => {
+    const lin = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: lin ? 'smooth' : 'instant' });
+  });
+
   // Cand ceva nu s-a putut incarca: de ce, si butonul de reincercat
   function mesaj(zona, continut, reincearca) {
     const p = document.createElement('p');
@@ -71,6 +84,10 @@ window.Biblia = (function () {
     b.addEventListener('click', reincearca);
     zona.replaceChildren(p, b);
   }
+
+  // O iconita Feather, din liniile ei
+  const X = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+  const svg = (desen, cat = 18) => `<svg viewBox="0 0 24 24" width="${cat}" height="${cat}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${desen}</svg>`;
 
   // ── Textul ──────────────────────────────────────────────────────────
   const text = document.getElementById('bibliaText');
@@ -171,6 +188,155 @@ window.Biblia = (function () {
     if (v) v.scrollIntoView({ behavior: 'instant' });
   }
 
+  // ── Ferestrele ──────────────────────────────────────────────────────
+  // „Alege capitolul” (biblia.js) si setarile de citit se deschid la fel: pe
+  // telefon vin de jos si se trag inapoi cu degetul, pe calculator apar in
+  // mijloc, respectiv sub buton (.fereastra, biblia.css). maner = partea de
+  // care se trage.
+  const calculator = matchMedia('(min-width: 601px)');
+  function faFereastra(dialog, maner) {
+    if (!dialog.showModal) { // iPhone cu iOS mai vechi de 15.4
+      dialog.classList.add('fereastra-simpla');
+      dialog.showModal = () => dialog.setAttribute('open', '');
+      dialog.close = () => dialog.removeAttribute('open');
+    }
+    function deschide() {
+      dialog.showModal();
+      dialog.querySelector('.fereastra-titlu').focus(); // pentru cititoarele de ecran
+    }
+    // Pleaca lin (animatia din CSS), apoi se inchide de-adevaratelea
+    async function inchide() {
+      dialog.classList.add('pleaca');
+      await Promise.allSettled(dialog.getAnimations().map(a => a.finished));
+      dialog.close();
+      dialog.classList.remove('pleaca');
+      dialog.style.translate = '';
+    }
+    dialog.querySelector('.fereastra-inchide').addEventListener('click', inchide);
+    // Apasarea pe langa ea; Esc sau „Inapoi” pe Android
+    dialog.addEventListener('click', e => { if (e.target === dialog) inchide(); });
+    dialog.addEventListener('cancel', e => { e.preventDefault(); inchide(); });
+
+    // Pe telefon se trage in jos: mult sau repede se inchide, altfel revine la
+    // loc. Pana la 8px e doar o apasare.
+    let deLa = null; // unde si cand a pornit degetul
+    maner.addEventListener('pointerdown', e => {
+      // Sliderul se trage el, nu fereastra
+      deLa = calculator.matches || e.target.matches('input') ? null : { y: e.clientY, t: e.timeStamp };
+    });
+    maner.addEventListener('pointermove', e => {
+      if (!deLa || !e.buttons) return;
+      const tras = Math.max(e.clientY - deLa.y, 0);
+      if (!dialog.classList.contains('trasa')) {
+        if (tras < 8) return;
+        maner.setPointerCapture(e.pointerId);
+        dialog.classList.add('trasa');
+      }
+      dialog.style.translate = `0 ${tras}px`;
+    });
+    ['pointerup', 'pointercancel'].forEach(tip => maner.addEventListener(tip, e => {
+      if (!dialog.classList.contains('trasa')) return;
+      const tras = e.clientY - deLa.y;
+      const repede = tras > 30 && tras / (e.timeStamp - deLa.t) > 0.5; // px pe milisecunda
+      dialog.classList.remove('trasa');
+      if (tras > 90 || repede) inchide(); else dialog.style.translate = '';
+    }));
+    return { deschide, inchide };
+  }
+
+  // ── Setarile de citit („Aa”) ────────────────────────────────────────
+  // Marimea textului (de cate ori fata de cea obisnuita) si fundalul. Raman
+  // doar in browser (localStorage „bibliaCitire”, vezi /data-consent):
+  // { "marime": 1.15, "fundal": "bej" }. La deschidere le aplica scriptul din
+  // capul paginii, ca sa nu clipeasca; aici, cand se schimba.
+  const CHEIE_SETARI = 'bibliaCitire';
+  const MARIMI = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
+  const FUNDALURI = { alb: 'Alb', bej: 'Bej', maro: 'Maro', inchis: 'Închis' }; // culorile lor: biblia.css
+  const radacina = document.documentElement;
+  const setari = document.createElement('dialog');
+  setari.className = 'fereastra setari';
+  setari.setAttribute('aria-labelledby', 'setariTitlu');
+  setari.innerHTML = `
+    <div class="fereastra-cutie">
+      <div class="fereastra-cap">
+        <h2 class="fereastra-titlu" id="setariTitlu" tabindex="-1">Setări de citire</h2>
+        <button class="fereastra-inchide" type="button" aria-label="Închide">${svg(X, 22)}</button>
+      </div>
+      <div class="setari-corp">
+        <div class="setari-marime" role="group" aria-label="Mărimea textului">
+          <button type="button" data-pas="-1" aria-label="Text mai mic">A</button>
+          <div class="setari-slider"><input type="range" min="0" max="${MARIMI.length - 1}" aria-label="Mărimea textului"></div>
+          <button type="button" data-pas="1" aria-label="Text mai mare">A</button>
+        </div>
+        <div class="setari-fundaluri" role="group" aria-label="Fundalul">${Object.entries(FUNDALURI).map(([f, nume]) =>
+          `<button type="button" data-fundal="${f}"><span aria-hidden="true">Aa</span>${nume}</button>`).join('')}</div>
+        <button class="setari-reset" type="button">${svg('<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>')}Resetează</button>
+      </div>
+    </div>`;
+  text.closest('.biblia-cititor').after(setari);
+  const butonSetari = document.getElementById('setariButon');
+  const deschideSetarile = faFereastra(setari, setari.querySelector('.fereastra-cutie')).deschide;
+  // Pe calculator sta sub bara, in dreptul butonului (CSS), cat incape
+  function aseazaSetarile() {
+    const sus = Math.min(subBara() + 8, window.innerHeight - setari.offsetHeight - 8);
+    setari.style.setProperty('--sus', `${Math.max(sus, 8)}px`);
+    setari.style.setProperty('--dreapta', `${butonSetari.getBoundingClientRect().right}px`);
+  }
+  butonSetari.addEventListener('click', () => {
+    deschideSetarile();
+    aseazaSetarile();
+  });
+  ['scroll', 'resize'].forEach(tip => window.addEventListener(tip, () => {
+    if (setari.open) aseazaSetarile();
+  }, { passive: true }));
+
+  const slider = setari.querySelector('.setari-slider input'); // valoarea lui e treapta
+
+  let alegeri = {};
+  // A cata marime din lista e cea de acum
+  const treapta = () => (MARIMI.includes(alegeri.marime) ? MARIMI.indexOf(alegeri.marime) : MARIMI.indexOf(1));
+  function citesteSetarile() {
+    try { alegeri = JSON.parse(localStorage.getItem(CHEIE_SETARI)) || {}; } catch (e) { /* raman cele din memorie */ }
+    aplicaSetarile();
+  }
+  function aplicaSetarile() {
+    if (!('citire' in radacina.dataset)) return; // planul insusi ramane alb
+    const fundal = FUNDALURI[alegeri.fundal] ? alegeri.fundal : 'alb';
+    if (fundal === 'alb') delete radacina.dataset.fundal; else radacina.dataset.fundal = fundal;
+    radacina.style.setProperty('--marime', MARIMI[treapta()]);
+    slider.value = treapta();
+    slider.setAttribute('aria-valuetext', `${Math.round(MARIMI[treapta()] * 100)}%`);
+    slider.parentNode.style.setProperty('--cat', `${treapta() / (MARIMI.length - 1) * 100}%`);
+    setari.querySelectorAll('[data-pas]').forEach(b => { b.disabled = !MARIMI[treapta() + +b.dataset.pas]; });
+    setari.querySelectorAll('[data-fundal]').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.fundal === fundal));
+    });
+    setari.querySelector('.setari-reset').disabled = fundal === 'alb' && MARIMI[treapta()] === 1;
+  }
+  // ce = { marime } sau { fundal }; fara nimic, toate ca la inceput
+  function alege(ce) {
+    alegeri = ce ? { ...alegeri, ...ce } : {};
+    try { localStorage.setItem(CHEIE_SETARI, JSON.stringify(alegeri)); } catch (e) { /* raman cat e deschisa pagina */ }
+    // Versetul de sub bara ramane la locul lui, oricat ar creste textul
+    const sus = subBara();
+    const reper = [...text.querySelectorAll('.biblia-verset')].find(v => v.getBoundingClientRect().bottom > sus);
+    const de = reper && reper.getBoundingClientRect().top;
+    radacina.style.overflowAnchor = 'none'; // sa nu corecteze si browserul
+    aplicaSetarile();
+    if (reper) window.scrollBy({ top: reper.getBoundingClientRect().top - de, behavior: 'instant' });
+    requestAnimationFrame(() => { radacina.style.overflowAnchor = ''; });
+  }
+  slider.addEventListener('input', () => alege({ marime: MARIMI[slider.value] }));
+  setari.querySelector('.setari-corp').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    if (b.dataset.fundal) alege({ fundal: b.dataset.fundal });
+    else if (b.dataset.pas) alege({ marime: MARIMI[treapta() + +b.dataset.pas] });
+    else alege(); // „Resetează”
+  });
+
+  citesteSetarile();
+
   // ── Versetele subliniate ────────────────────────────────────────────
   // Sapte culori de marker (nuantele sunt in biblia.css). Raman doar in browser
   // (localStorage „bibliaSublinieri”, vezi /data-consent), pentru ambele
@@ -201,8 +367,15 @@ window.Biblia = (function () {
     anuleazaSelectia();
   }
   // Schimbate in alta fila, sau pagina pastrata de browser („Inapoi”)
-  window.addEventListener('storage', e => { if (e.key === CHEIE_SUBLINIERI) citesteSublinierile(); });
-  window.addEventListener('pageshow', e => { if (e.persisted) citesteSublinierile(); });
+  window.addEventListener('storage', e => {
+    if (e.key === CHEIE_SUBLINIERI) citesteSublinierile();
+    if (e.key === CHEIE_SETARI) citesteSetarile();
+  });
+  window.addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    citesteSublinierile();
+    citesteSetarile();
+  });
 
   // ── Versetele alese: insemneaza / distribuie / copiaza ──────────────
   // O apasare pe un verset il alege, inca una renunta la el; se pot alege
@@ -210,8 +383,6 @@ window.Biblia = (function () {
   // primul verset ales. Culorile stau stranse pana apesi pe „Însemnează”.
   // Iconitele sunt Feather (copy, share, x); markerul, pe care Feather nu il
   // are, e din Lucide, continuarea ei, desenat la fel.
-  const X = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
-  const svg = desen => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${desen}</svg>`;
   let alese = []; // elementele .biblia-verset, in ordinea din text
   let bara = null;
 
@@ -225,8 +396,8 @@ window.Biblia = (function () {
         `<button type="button" data-culoare="${c}" aria-label="Însemnează cu ${c}">${svg(X)}</button>`).join('')}</div></div>
       <button class="biblia-actiune biblia-actiune-marker" type="button" aria-expanded="false" aria-controls="bibliaCulori">${svg('<path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>')}Însemnează</button>
       <button class="biblia-actiune" type="button">${svg('<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>')}Distribuie</button>
-      <button class="biblia-actiune biblia-actiune-copiaza" type="button" aria-label="Copiază">${svg('<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>')}${svg('<polyline points="20 6 9 17 4 12"/>')}</button>
-      <button class="biblia-actiune biblia-actiune-inchide" type="button" aria-label="Renunță la versetele alese">${svg(X)}</button>`;
+      <button class="biblia-actiune biblia-actiune-copiaza" type="button" aria-label="Copiază" data-ajutor="Copiază">${svg('<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>')}${svg('<polyline points="20 6 9 17 4 12"/>')}</button>
+      <button class="biblia-actiune biblia-actiune-inchide" type="button" aria-label="Renunță la versetele alese" data-ajutor="Renunță">${svg(X)}</button>`;
     text.closest('.biblia-cititor').append(bara); // se opreste odata cu sectiunea (CSS)
     const [marker, butonDistribuie, butonCopiaza, inchide] = bara.querySelectorAll('.biblia-actiune');
     marker.addEventListener('click', () => arataCulorile(marker.getAttribute('aria-expanded') !== 'true'));
@@ -347,6 +518,6 @@ window.Biblia = (function () {
 
   return {
     CARTI, NR_VT, indexCarte, numeCarte, numeLaCapitol, nrCapitole, titluCapitol,
-    pagina, subBara, mesaj, text, carte, arata,
+    pagina, subBara, mesaj, text, carte, arata, calculator, faFereastra,
   };
 })();

@@ -16,15 +16,24 @@
     <meta property="og:url" content="https://sperantaperg.at/biblia" />
     <meta property="og:title" content="Biblia - Biserica Speranța Perg" />
     <meta property="og:description" content="Citește Biblia online, în traducerea Dumitru Cornilescu: toate cărțile și capitolele, cu versete pe care le poți copia sau trimite mai departe." />
-    <meta property="og:image" content="https://sperantaperg.at/assets/img/og/ce-credem.jpg" />
+    <meta property="og:image" content="https://sperantaperg.at/assets/img/og/biblia.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/assets/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Setarile de citit („Aa”, assets/js/biblia-comun.js), puse aici, inainte
+      // sa se vada ceva, ca pagina sa nu clipeasca
+      try {
+        const alegeri = JSON.parse(localStorage.getItem("bibliaCitire")) || {};
+        if (/^(bej|maro|inchis)$/.test(alegeri.fundal)) document.documentElement.dataset.fundal = alegeri.fundal;
+        document.documentElement.style.setProperty("--marime", alegeri.marime || 1);
+      } catch (e) { /* browser fara stocare */ }
+    </script>
     <link rel="stylesheet" href="assets/css/layout.css?v=10" />
-    <link rel="stylesheet" href="assets/css/biblia.css?v=01" />
+    <link rel="stylesheet" href="assets/css/biblia.css?v=02" />
     <link rel="stylesheet" href="assets/css/nav_footer.css?v=06" />
     <link rel="stylesheet" href="assets/css/cookie.css?v=03" />
     <!-- Favicons -->
@@ -150,21 +159,28 @@
     <section class="biblia-cititor" id="cititor" aria-label="Textul Bibliei">
       <div class="biblia-bara">
         <div class="container">
-          <button class="alege-buton" id="alegeButon" type="button" aria-haspopup="dialog">
+          <button class="alege-buton" id="alegeButon" type="button" aria-haspopup="dialog" data-ajutor="Alege capitolul">
             <span class="biblia-ascuns">Alege capitolul. Acum:</span>
             <span class="alege-buton-carte" id="butonCarte">&nbsp;</span>
             <span id="butonCap"></span>
           </button>
           <!-- Traducerea; un buton adevarat cand vor fi mai multe -->
-          <span class="biblia-traducere" title="Traducerea Dumitru Cornilescu">VDC</span>
+          <span class="biblia-traducere" data-ajutor="Traducerea Dumitru Cornilescu">VDC</span>
+          <!-- Setarile de citit si inceputul paginii (biblia-comun.js) -->
+          <div class="bara-dreapta">
+            <button id="setariButon" type="button" aria-label="Setări de citire" aria-haspopup="dialog" data-ajutor="Setări de citire">Aa</button>
+            <button id="susButon" type="button" aria-label="Înapoi la începutul paginii" data-ajutor="Înapoi sus">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </button>
+          </div>
         </div>
       </div>
       <div class="biblia-pagina">
         <!-- Sagetile stau in josul ecranului: langa text, iar pe telefon peste
              el, de unde pleaca la derulat in jos (biblia.js) -->
         <div class="biblia-margini">
-          <button class="btn-sageata btn-sageata-deschis btn-sageata-inapoi" type="button" data-pas="-1" aria-label="Capitolul anterior"><span aria-hidden="true"></span></button>
-          <button class="btn-sageata btn-sageata-deschis btn-sageata-inainte" type="button" data-pas="1" aria-label="Capitolul următor"><span aria-hidden="true"></span></button>
+          <button class="btn-sageata btn-sageata-deschis btn-sageata-inapoi" type="button" data-pas="-1" aria-label="Capitolul anterior" data-ajutor="Capitolul anterior"><span aria-hidden="true"></span></button>
+          <button class="btn-sageata btn-sageata-deschis btn-sageata-inainte" type="button" data-pas="1" aria-label="Capitolul următor" data-ajutor="Capitolul următor"><span aria-hidden="true"></span></button>
         </div>
         <div class="container">
           <div class="biblia-text" id="bibliaText"></div>
@@ -176,11 +192,11 @@
     <!-- Fereastra „Alege capitolul”: cartile si capitolele le scrie biblia.js.
          Pe telefon vine de jos, iar capitolele se desfac sub carte; pe
          calculator, cartile sunt in stanga si capitolele in dreapta. -->
-    <dialog class="alege" id="alege" aria-labelledby="alegeTitlu">
-      <div class="alege-cutie">
-        <div class="alege-cap">
-          <h2 class="alege-titlu" id="alegeTitlu" tabindex="-1">Alege capitolul</h2>
-          <button class="alege-inchide" id="alegeInchide" type="button" aria-label="Închide">
+    <dialog class="fereastra alege" id="alege" aria-labelledby="alegeTitlu">
+      <div class="fereastra-cutie">
+        <div class="fereastra-cap">
+          <h2 class="fereastra-titlu" id="alegeTitlu" tabindex="-1">Alege capitolul</h2>
+          <button class="fereastra-inchide" type="button" aria-label="Închide">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
           <div class="alege-testament" role="group" aria-label="Testamentul">
@@ -353,8 +369,8 @@
       </div>
     </div>
 
-    <script src="assets/js/biblia-comun.js?v=01" defer></script>
-    <script src="assets/js/biblia.js?v=01" defer></script>
+    <script src="assets/js/biblia-comun.js?v=02" defer></script>
+    <script src="assets/js/biblia.js?v=02" defer></script>
     <script src="assets/js/iconite.js?v=01" defer></script>
     <script src="assets/js/navigation.js?v=03" defer></script>
     <script src="assets/js/effects.js?v=01" defer></script>

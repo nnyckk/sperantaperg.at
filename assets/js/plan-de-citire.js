@@ -594,8 +594,7 @@
       const sus = B.subBara();
       let i = 0;
       capitole.forEach((c, k) => { if (c.getBoundingClientRect().top < sus + 120) i = k; });
-      const titlu = capitole[i].querySelector('.biblia-capitol-titlu').textContent;
-      $('lecturaUnde').textContent = capitole.length > 1 ? `${titlu} · ${i + 1} din ${capitole.length}` : titlu;
+      $('lecturaUnde').textContent = capitole[i].querySelector('.biblia-capitol-titlu').textContent;
       const t = B.text.getBoundingClientRect();
       const drum = t.height - (window.innerHeight - sus); // cat e de derulat
       const parcurs = drum > 0 ? Math.min(Math.max((sus - t.top) / drum, 0), 1) : 1;

@@ -14,7 +14,7 @@
     <meta property="og:url" content="https://sperantaperg.at/plan-de-citire" />
     <meta property="og:title" content="Plan de citire - Biserica Speranța Perg" />
     <meta property="og:description" content="Biblia într-un an, împreună cu Biserica Speranța Perg: lectura zilei, un calendar cu zilele citite și progresul tău. Aceeași lectură, în aceeași zi, pentru toată biserica." />
-    <meta property="og:image" content="https://sperantaperg.at/assets/img/og/ce-credem.jpg" />
+    <meta property="og:image" content="https://sperantaperg.at/assets/img/og/biblia.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -25,11 +25,19 @@
     <script>
       // ?zi=LL-ZZ: lectura unei zile, altfel planul. Hotarat aici, inainte sa
       // se vada ceva, ca pagina sa nu clipeasca (assets/js/plan-de-citire.js)
-      if (/[?&]zi=\d\d-\d\d/.test(location.search)) document.documentElement.dataset.citire = "";
+      if (/[?&]zi=\d\d-\d\d/.test(location.search)) {
+        document.documentElement.dataset.citire = "";
+        // Setarile de citit („Aa”, assets/js/biblia-comun.js)
+        try {
+          const alegeri = JSON.parse(localStorage.getItem("bibliaCitire")) || {};
+          if (/^(bej|maro|inchis)$/.test(alegeri.fundal)) document.documentElement.dataset.fundal = alegeri.fundal;
+          document.documentElement.style.setProperty("--marime", alegeri.marime || 1);
+        } catch (e) { /* browser fara stocare */ }
+      }
     </script>
     <link rel="stylesheet" href="assets/css/layout.css?v=10" />
-    <link rel="stylesheet" href="assets/css/biblia.css?v=01" />
-    <link rel="stylesheet" href="assets/css/plan-de-citire.css?v=01" />
+    <link rel="stylesheet" href="assets/css/biblia.css?v=02" />
+    <link rel="stylesheet" href="assets/css/plan-de-citire.css?v=02" />
     <link rel="stylesheet" href="assets/css/nav_footer.css?v=06" />
     <link rel="stylesheet" href="assets/css/cookie.css?v=03" />
     <!-- Favicons -->
@@ -258,6 +266,12 @@
             Plan
           </a>
           <span class="lectura-unde" id="lecturaUnde" aria-hidden="true"></span>
+          <div class="bara-dreapta">
+            <button id="setariButon" type="button" aria-label="Setări de citire" aria-haspopup="dialog" data-ajutor="Setări de citire">Aa</button>
+            <button id="susButon" type="button" aria-label="Înapoi la începutul paginii" data-ajutor="Înapoi sus">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </button>
+          </div>
         </div>
         <span class="lectura-linie" id="lecturaLinie"></span>
       </div>
@@ -436,7 +450,7 @@
       </div>
     </div>
 
-    <script src="assets/js/biblia-comun.js?v=01" defer></script>
+    <script src="assets/js/biblia-comun.js?v=02" defer></script>
     <script src="assets/js/plan-de-citire.js?v=01" defer></script>
     <script src="assets/js/iconite.js?v=01" defer></script>
     <script src="assets/js/navigation.js?v=03" defer></script>

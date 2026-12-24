@@ -13,7 +13,7 @@
 // cand vii printr-un link.
 (function () {
   const B = window.Biblia;
-  const { CARTI, NR_VT, indexCarte, numeLaCapitol, nrCapitole, titluCapitol } = B;
+  const { CARTI, NR_VT, indexCarte, numeLaCapitol, nrCapitole, titluCapitol, calculator } = B;
   const $ = id => document.getElementById(id);
   const CHEIE = 'bibliaLoc';
 
@@ -92,17 +92,12 @@
 
   // ── Fereastra: cartea, apoi capitolul ───────────────────────────────
   // Lista cartilor; celei apasate i se vad capitolele, iar capitolul apasat se
-  // deschide imediat. Pe telefon fereastra vine de jos, se poate trage inapoi,
-  // iar capitolele se desfac sub carte; pe calculator e o caseta in mijloc, cu
-  // cartile in stanga si capitolele in dreapta (CSS).
-  const fereastra = $('alege');
-  if (!fereastra.showModal) { // iPhone cu iOS mai vechi de 15.4
-    fereastra.classList.add('alege-simpla');
-    fereastra.showModal = () => fereastra.setAttribute('open', '');
-    fereastra.close = () => fereastra.removeAttribute('open');
-  }
+  // deschide imediat. Pe telefon capitolele se desfac sub carte, iar fereastra
+  // se trage inapoi de sus (maner, testamente); pe calculator cartile sunt in
+  // stanga si capitolele in dreapta (CSS). Cum se deschide si se inchide:
+  // faFereastra (biblia-comun.js).
+  const { deschide, inchide } = B.faFereastra($('alege'), $('alege').querySelector('.fereastra-cap'));
   const lista = $('alegeLista');
-  const calculator = matchMedia('(min-width: 601px)');
   const testamente = [...document.querySelectorAll('[data-testament]')];
   const randul = c => lista.querySelector(`[data-cod="${c}"]`);
   let desfacuta = ''; // cartea cu capitolele la vedere
@@ -199,49 +194,10 @@
     lista.querySelectorAll('[aria-current]').forEach(b => b.removeAttribute('aria-current'));
     buton.setAttribute('aria-current', 'true');
     buton.nextElementSibling.querySelectorAll('button')[cap - 1].setAttribute('aria-current', 'true');
-    fereastra.showModal();
+    deschide();
     // Pe calculator, deasupra lui ramane titlul testamentului (CSS)
     lista.scrollTop += locul(buton) - (calculator.matches ? 48 : AER);
-    $('alegeTitlu').focus(); // pentru cititoarele de ecran
   });
-
-  // Pleaca lin (animatia din CSS), apoi se inchide de-adevaratelea
-  async function inchide() {
-    fereastra.classList.add('pleaca');
-    await Promise.allSettled(fereastra.getAnimations().map(a => a.finished));
-    fereastra.close();
-    fereastra.classList.remove('pleaca');
-    fereastra.style.translate = '';
-  }
-  $('alegeInchide').addEventListener('click', inchide);
-  // Apasarea pe langa ea; Esc sau „Inapoi” pe Android
-  fereastra.addEventListener('click', e => { if (e.target === fereastra) inchide(); });
-  fereastra.addEventListener('cancel', e => { e.preventDefault(); inchide(); });
-
-  // Pe telefon se trage in jos de sus (maner, testamente): mult sau repede se
-  // inchide, altfel revine la loc. Pana la 8px e doar o apasare.
-  const maner = fereastra.querySelector('.alege-cap');
-  let deLa = null; // unde si cand a pornit degetul
-  maner.addEventListener('pointerdown', e => {
-    deLa = calculator.matches ? null : { y: e.clientY, t: e.timeStamp };
-  });
-  maner.addEventListener('pointermove', e => {
-    if (!deLa || !e.buttons) return;
-    const tras = Math.max(e.clientY - deLa.y, 0);
-    if (!fereastra.classList.contains('trasa')) {
-      if (tras < 8) return;
-      maner.setPointerCapture(e.pointerId);
-      fereastra.classList.add('trasa');
-    }
-    fereastra.style.translate = `0 ${tras}px`;
-  });
-  ['pointerup', 'pointercancel'].forEach(tip => maner.addEventListener(tip, e => {
-    if (!fereastra.classList.contains('trasa')) return;
-    const tras = e.clientY - deLa.y;
-    const repede = tras > 30 && tras / (e.timeStamp - deLa.t) > 0.5; // px pe milisecunda
-    fereastra.classList.remove('trasa');
-    if (tras > 90 || repede) inchide(); else fereastra.style.translate = '';
-  }));
 
   // ── Pornire: ce cere adresa ─────────────────────────────────────────
   const cerut = new URLSearchParams(location.search);
